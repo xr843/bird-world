@@ -128,4 +128,4 @@ OnUnitActiveSec=10min
 
 - 演示录音是人凑近录的清晰鸟鸣，真实窗外录音会难得多，`demo/` 里的数字不代表真实站的表现。
 - 模拟复核比真人死板：录音里真的混着别的鸟时，它也判「错」。
-- BirdNET-Go 装的是 BirdNET+ **v3.0.1**（Hugging Face `tphakala/BirdNET-Plus-V3.0`），`eval/` 测的是 Zenodo 上的 3.0 原版文件，两者同属一个发布（DOI 10.5281/zenodo.24362980）但不是同一个文件，82% 这个数字对 3.0.1 还没有重测。
+- BirdNET-Go 装的是 BirdNET+ **v3.0.1**（Hugging Face `tphakala/BirdNET-Plus-V3.0`），`eval/` 测的是 Zenodo 上的 3.0 原版文件，两者同属一个发布（DOI 10.5281/zenodo.24362980）但不是同一个文件，2026-11-29 已补测：3.0.1 第一答案正确率 83%，与 3.0 原版相同（见 eval/README.md）。

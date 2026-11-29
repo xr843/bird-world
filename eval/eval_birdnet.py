@@ -10,6 +10,10 @@ def main():
     lat, lon = (float(sys.argv[2]), float(sys.argv[3])) if len(sys.argv) > 3 else (None, None)
     if ver == "2.4":
         m = birdnet.load("acoustic", "2.4", "tf", library="litert")
+    elif ver == "3.0.1":  # BirdNET+ 3.0.1：BirdNET-Go 实际装的那个文件（station/.runtime，需先运行 station/scripts/install_models.py）
+        d = "../station/.runtime/models/birdnet-plus-v3.0/"
+        m = birdnet.load_custom("acoustic", "3.0", "onnx", d + "birdnet_plus_v3.0.1_fp32.onnx",
+                                d + "birdnet_plus_v3.0.1_labels.txt")
     else:
         m = birdnet.load("acoustic", "3.0", "onnx")
     species_filter = None
