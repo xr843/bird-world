@@ -517,7 +517,15 @@
       }
     ],
     "chinaObs": 6791,
-    "plate": null,
+    "plate": {
+      "file": "/media/plates/turdus-mandarinus.webp",
+      "artist": "J. G. Keulemans",
+      "work": "A Monograph of the Turdidae (Henry Seebohm, ed. R. B. Sharpe), vol. 2, pl. LXXX",
+      "year": "1899–1902",
+      "license": "public-domain",
+      "sourceUrl": "https://archive.org/details/mobot31753003757637/page/n270/mode/1up",
+      "via": "Internet Archive（Biodiversity Heritage Library 扫描）"
+    },
     "recordings": [
       {
         "file": "/media/audio/turdus-mandarinus-1.mp3",
@@ -2047,7 +2055,15 @@
       }
     ],
     "chinaObs": 3037,
-    "plate": null,
+    "plate": {
+      "file": "/media/plates/phoenicurus-fuliginosus.webp",
+      "artist": "J. G. Keulemans",
+      "work": "Lahore to Yarkand (George Henderson & Allan O. Hume)",
+      "year": "1873",
+      "license": "public-domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lahore_to_Y%C4%81rkand_(17821130292).jpg",
+      "via": "Wikimedia Commons"
+    },
     "recordings": [
       {
         "file": "/media/audio/phoenicurus-fuliginosus-1.mp3",
@@ -2151,7 +2167,15 @@
       }
     ],
     "chinaObs": 3026,
-    "plate": null,
+    "plate": {
+      "file": "/media/plates/urocissa-erythroryncha.webp",
+      "artist": "John Gould, H. C. Richter",
+      "work": "The Birds of Asia, vol. 5",
+      "year": "1850–1883",
+      "license": "public-domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:BirdsAsiaJohnGoVGoul_0200.jpg",
+      "via": "Wikimedia Commons"
+    },
     "recordings": [
       {
         "file": "/media/audio/urocissa-erythroryncha-1.mp3",
@@ -2468,7 +2492,15 @@
       }
     ],
     "chinaObs": 2365,
-    "plate": null,
+    "plate": {
+      "file": "/media/plates/eophona-migratoria.webp",
+      "artist": "John Gould, H. C. Richter",
+      "work": "The Birds of Asia, vol. 5",
+      "year": "1850–1883",
+      "license": "public-domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:BirdsAsiaJohnGoVGoul_0084.jpg",
+      "via": "Wikimedia Commons"
+    },
     "recordings": [
       {
         "file": "/media/audio/eophona-migratoria-1.mp3",
@@ -2798,7 +2830,15 @@
       }
     ],
     "chinaObs": 2215,
-    "plate": null,
+    "plate": {
+      "file": "/media/plates/aegithalos-concinnus.webp",
+      "artist": "John Gould, H. C. Richter",
+      "work": "The Birds of Asia",
+      "year": "1850–1883",
+      "license": "public-domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:PsaltriaConcinnaGould.jpg",
+      "via": "Wikimedia Commons"
+    },
     "recordings": [
       {
         "file": "/media/audio/aegithalos-concinnus-1.mp3",
@@ -2902,7 +2942,15 @@
       }
     ],
     "chinaObs": 2210,
-    "plate": null,
+    "plate": {
+      "file": "/media/plates/spodiopsar-sericeus.webp",
+      "artist": "William Swainson",
+      "work": "A Fasciculus of the Birds of China (G. R. Gray), pl. 5",
+      "year": "1871",
+      "license": "public-domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Red-billed_Starling_(Spodiopsar_sericeus)_-_A_fasciculus_of_the_birds_of_China_(Pl._5).jpg",
+      "via": "Wikimedia Commons"
+    },
     "recordings": [
       {
         "file": "/media/audio/spodiopsar-sericeus-1.mp3",
@@ -3422,7 +3470,15 @@
       }
     ],
     "chinaObs": 1851,
-    "plate": null,
+    "plate": {
+      "file": "/media/plates/schoeniclus-spodocephalus.webp",
+      "artist": "Philipp Franz von Siebold, C. J. Temminck, H. Schlegel (eds.)",
+      "work": "Fauna Japonica, Aves",
+      "year": "1844–1850",
+      "license": "public-domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Emberiza_personata_Fauna_Japonica.jpg",
+      "via": "Wikimedia Commons"
+    },
     "recordings": [
       {
         "file": "/media/audio/schoeniclus-spodocephalus-1.mp3",
@@ -3458,7 +3514,7 @@
         "modelConfidence": 0.6
       }
     ],
-    "nameNote": "BirdNET 标签里写作 Emberiza spodocephala（旧名或同义名）。"
+    "nameNote": "BirdNET 标签里写作 Emberiza spodocephala（旧名或同义名）。 插图画的是日本亚种 personata（旧作独立种 Emberiza personata），与华东常见的指名亚种在头胸颜色上略有差别。"
   },
   {
     "id": "pterorhinus-perspicillatus",
@@ -3639,7 +3695,15 @@
       }
     ],
     "chinaObs": 1796,
-    "plate": null,
+    "plate": {
+      "file": "/media/plates/aegithalos-glaucogularis.webp",
+      "artist": "John Gould, H. C. Richter",
+      "work": "The Birds of Asia, vol. 2",
+      "year": "1850–1883",
+      "license": "public-domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:MecisturaGlaucogularisGould.jpg",
+      "via": "Wikimedia Commons"
+    },
     "recordings": [
       {
         "file": "/media/audio/aegithalos-glaucogularis-1.mp3",
@@ -4038,7 +4102,15 @@
       }
     ],
     "chinaObs": 1445,
-    "plate": null,
+    "plate": {
+      "file": "/media/plates/hypsipetes-leucocephalus.webp",
+      "artist": "John Gould, H. C. Richter",
+      "work": "The Birds of Asia, vol. 3",
+      "year": "1850–1883",
+      "license": "public-domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HypsipetesNigerrimaGould.jpg",
+      "via": "Wikimedia Commons"
+    },
     "recordings": [
       {
         "file": "/media/audio/hypsipetes-leucocephalus-1.mp3",
@@ -4073,7 +4145,8 @@
         "month": 11,
         "modelConfidence": 0.68
       }
-    ]
+    ],
+    "nameNote": "插图画的是台湾亚种 nigerrimus（Gould 当时定为独立种 Hypsipetes nigerrima），通体黑色；华东常见的亚种头颈白色。"
   },
   {
     "id": "phasianus-colchicus",
@@ -4703,7 +4776,15 @@
       }
     ],
     "chinaObs": 1028,
-    "plate": null,
+    "plate": {
+      "file": "/media/plates/schoeniclus-elegans.webp",
+      "artist": "John Gould, H. C. Richter",
+      "work": "The Birds of Asia, vol. 5",
+      "year": "1850–1883",
+      "license": "public-domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:BirdsAsiaJohnGoVGoul_0056.jpg",
+      "via": "Wikimedia Commons"
+    },
     "recordings": [
       {
         "file": "/media/audio/schoeniclus-elegans-1.mp3",
@@ -4912,7 +4993,15 @@
       }
     ],
     "chinaObs": 985,
-    "plate": null,
+    "plate": {
+      "file": "/media/plates/hemixos-castanonotus.webp",
+      "artist": "Joseph Smit",
+      "work": "Proceedings of the Zoological Society of London (1890)",
+      "year": "1890",
+      "license": "public-domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:HemixosSmit.jpg",
+      "via": "Wikimedia Commons"
+    },
     "recordings": [
       {
         "file": "/media/audio/hemixos-castanonotus-1.mp3",
@@ -5016,7 +5105,15 @@
       }
     ],
     "chinaObs": 945,
-    "plate": null,
+    "plate": {
+      "file": "/media/plates/turdus-hortulorum.webp",
+      "artist": "J. G. Keulemans",
+      "work": "A Monograph of the Turdidae (Henry Seebohm, ed. R. B. Sharpe), vol. 2, pl. CXXXIV",
+      "year": "1899–1902",
+      "license": "public-domain",
+      "sourceUrl": "https://archive.org/details/mobot31753003757637/page/n378/mode/1up",
+      "via": "Internet Archive（Biodiversity Heritage Library 扫描）"
+    },
     "recordings": [
       {
         "file": "/media/audio/turdus-hortulorum-1.mp3",
@@ -5120,7 +5217,15 @@
       }
     ],
     "chinaObs": 871,
-    "plate": null,
+    "plate": {
+      "file": "/media/plates/dendrocitta-formosae.webp",
+      "artist": "Thomas Hardwicke (collection)",
+      "work": "Illustrations of Indian Zoology (J. E. Gray), vol. 1",
+      "year": "1830–1832",
+      "license": "public-domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dendrocitta_formosae_Hardwicke.jpg",
+      "via": "Wikimedia Commons"
+    },
     "recordings": [
       {
         "file": "/media/audio/dendrocitta-formosae-1.mp3",
@@ -5155,7 +5260,8 @@
         "month": 5,
         "modelConfidence": 0.95
       }
-    ]
+    ],
+    "nameNote": "插图依据的是喜马拉雅地区的标本（当时题名 Pica ginensis），与华东的亚种同属本种。"
   },
   {
     "id": "amaurornis-phoenicurus",
@@ -5336,7 +5442,15 @@
       }
     ],
     "chinaObs": 726,
-    "plate": null,
+    "plate": {
+      "file": "/media/plates/leiothrix-lutea.webp",
+      "artist": "John Gould, H. C. Richter",
+      "work": "The Birds of Asia, vol. 4",
+      "year": "1850–1883",
+      "license": "public-domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:BirdsAsiaJohnGoIVGoul_0068.jpg",
+      "via": "Wikimedia Commons"
+    },
     "recordings": [
       {
         "file": "/media/audio/leiothrix-lutea-1.mp3",
@@ -5656,7 +5770,15 @@
       }
     ],
     "chinaObs": 573,
-    "plate": null,
+    "plate": {
+      "file": "/media/plates/picumnus-innominatus.webp",
+      "artist": "John Gould, H. C. Richter",
+      "work": "The Birds of Asia, vol. 6",
+      "year": "1850–1883",
+      "license": "public-domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:BirdsAsiaJohnGoVIGoul_0164.jpg",
+      "via": "Wikimedia Commons"
+    },
     "recordings": [
       {
         "file": "/media/audio/picumnus-innominatus-1.mp3",
@@ -5872,7 +5994,15 @@
       }
     ],
     "chinaObs": 484,
-    "plate": null,
+    "plate": {
+      "file": "/media/plates/psilopogon-virens.webp",
+      "artist": "J. G. Keulemans",
+      "work": "A Monograph of the Capitonidae, or Scansorial Barbets (C. H. T. & G. F. L. Marshall)",
+      "year": "1870–1871",
+      "license": "public-domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Megalaima_virens_-_1870-1871_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ18800025.tif",
+      "via": "Wikimedia Commons"
+    },
     "recordings": [
       {
         "file": "/media/audio/psilopogon-virens-1.mp3",
@@ -5976,7 +6106,15 @@
       }
     ],
     "chinaObs": 467,
-    "plate": null,
+    "plate": {
+      "file": "/media/plates/otus-sunia.webp",
+      "artist": "T. C. Jerdon (ed.)",
+      "work": "Illustrations of Indian Ornithology",
+      "year": "1847",
+      "license": "public-domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:ScopsTuniaJerdon.jpg",
+      "via": "Wikimedia Commons"
+    },
     "recordings": [
       {
         "file": "/media/audio/otus-sunia-1.mp3",
@@ -6011,7 +6149,8 @@
         "month": 4,
         "modelConfidence": 0.94
       }
-    ]
+    ],
+    "nameNote": "插图画的是印度的指名亚种；不是日本领角鸮或欧亚角鸮。"
   },
   {
     "id": "abroscopus-albogularis",
@@ -6400,7 +6539,15 @@
       }
     ],
     "chinaObs": 304,
-    "plate": null,
+    "plate": {
+      "file": "/media/plates/caprimulgus-jotaka.webp",
+      "artist": "Philipp Franz von Siebold, C. J. Temminck, H. Schlegel (eds.)",
+      "work": "Fauna Japonica, Aves",
+      "year": "1844–1850",
+      "license": "public-domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Caprimulgus_jotaka_(mas)_Fauna_Japonica.jpg",
+      "via": "Wikimedia Commons"
+    },
     "recordings": [
       {
         "file": "/media/audio/caprimulgus-jotaka-1.mp3",

@@ -47,7 +47,7 @@ uv run python scripts/dump_birdnet_labels.py
 4. **BirdNET 标签**（`pipeline/birdnet_labels.py`）：本名、手写的同义名表 `SYNONYMS`、以及 BirdNET 3.0 标签自带的 iNaturalist 编号，三路匹配，2.4 和 3.0 两版都查。
 5. **季节与分布**：iNaturalist 研究级观察，地点为「中国」（place_id 6903）。月份用 `/observations/histogram`，省份逐省查 `/observations/species_counts`。
 6. **插图**（`pipeline/plates.py`）：先找 [Fugleramme](https://github.com/arnegiacomo/fugleramme) 的 classic 切图（学名完全一致才用），
-   再到 Wikimedia Commons 找 19 世纪、标为公有领域、作者是已知鸟类画家的图版。都没有就 `plate: null`。
+   再用人工核对过的补充清单 `data/plates_extra.yaml`（Commons 或 Internet Archive/BHL 的公有领域图版，逐条写明图版上印的学名、对应的现行种、出处和裁切框，由 `pipeline/plates_extra.py` 下载、核实许可、裁切），最后到 Wikimedia Commons 自动找 19 世纪、标为公有领域、作者是已知鸟类画家的图版。都没有就 `plate: null`。
 7. **录音**（`pipeline/recordings.py`、`pipeline/detect.py`）：从 iNaturalist 中国境内研究级、开放许可的有声观察里找候选
    （沪苏浙优先，同一录音者只取一条），整段跑 BirdNET 3.0（onnx 后端），在 3 秒网格上挑出目标鸟（任一 `birdnetLabels`）
    置信度最高的 ≤20 秒窗口；最高置信度 < 0.3 的候选不要，继续试下一条（每种最多试 14 条）。
@@ -84,7 +84,7 @@ uv run python scripts/dump_birdnet_labels.py
 ## 测试
 
 `uv run pytest` 检查：许可过滤拒收 ND 和空许可；`species.json` 每条都符合 `types.ts` 的字段（必填齐全、没有多余字段）；
-引用的媒体文件都存在且没有孤儿文件；每条录音都有 `modelConfidence` 且 ≥90% 不低于 0.3；id 不重复；每种至少有一个标签在 BirdNET 3.0 里；评测表的 20 种都在；媒体总量 < 60 MB。
+引用的媒体文件都存在且没有孤儿文件；每张插图都有画家、出处、许可、原图链接且许可在允许范围内；补充插图清单格式正确；每条录音都有 `modelConfidence` 且 ≥90% 不低于 0.3；id 不重复；每种至少有一个标签在 BirdNET 3.0 里；评测表的 20 种都在；媒体总量 < 60 MB。
 
 ## 已知局限
 

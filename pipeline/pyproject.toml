@@ -8,6 +8,7 @@ dependencies = [
     "pillow>=10.0",
     "opencc-python-reimplemented>=0.1.7",
     "birdnet==1.6.0",
+    "pyyaml>=6.0.4",
 ]
 
 [dependency-groups]

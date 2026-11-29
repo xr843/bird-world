@@ -1,0 +1,189 @@
+# 人工核对过的补充插图（Fugleramme 没有的种）。
+#
+# 每条都逐一看过原图、核对过图版上的印刷学名，并确认公有领域：
+#   - 画家/石印师已去世 70 年以上；
+#   - 来源页面标注为公有领域（Wikimedia Commons 的 PD 模板，或 BHL/Internet Archive 的
+#     "Public domain. The BHL considers that this work is no longer under copyright protection."）。
+#
+# 字段：
+#   source: commons（title = Commons 文件名）或 ia（item = Internet Archive 条目，page = 页序号 n）
+#   caption: 图版上（或 Commons 描述里）印的学名，以及它对应到现行哪个种
+#   crop: 裁切框，按原图宽高的比例 [左, 上, 右, 下]，只留鸟和少量背景，去掉页边文字
+#   nameNote: 可选，写进 species.json 的 nameNote（例如图上画的是某个亚种）
+#
+# 管线（pipeline/plates_extra.py）按这里下载、裁切、缩到 ≤600 像素宽的 WebP。
+
+Phoenicurus fuliginosus:
+  source: commons
+  title: "File:Lahore to Yārkand (17821130292).jpg"
+  caption: "RUTICILLA FULIGINOSA = Phoenicurus fuliginosus（指名亚种，拉达克标本）"
+  artist: "J. G. Keulemans"
+  work: "Lahore to Yarkand (George Henderson & Allan O. Hume)"
+  year: "1873"
+  crop: [0.05, 0.15, 0.95, 0.78]
+
+Urocissa erythroryncha:
+  source: commons
+  title: "File:BirdsAsiaJohnGoVGoul 0200.jpg"
+  caption: "Urocissa sinensis = Urocissa erythroryncha（指名亚种）"
+  artist: "John Gould, H. C. Richter"
+  work: "The Birds of Asia, vol. 5"
+  year: "1850–1883"
+  crop: [0.12, 0.07, 0.95, 0.85]
+
+Eophona migratoria:
+  source: commons
+  title: "File:BirdsAsiaJohnGoVGoul 0084.jpg"
+  caption: "Eophona melanura = Eophona migratoria"
+  artist: "John Gould, H. C. Richter"
+  work: "The Birds of Asia, vol. 5"
+  year: "1850–1883"
+  crop: [0.18, 0.15, 0.9, 0.82]
+
+Aegithalos concinnus:
+  source: commons
+  title: "File:PsaltriaConcinnaGould.jpg"
+  caption: "Psaltria concinna = Aegithalos concinnus"
+  artist: "John Gould, H. C. Richter"
+  work: "The Birds of Asia"
+  year: "1850–1883"
+  crop: [0.18, 0.08, 0.82, 0.85]
+
+Spodiopsar sericeus:
+  source: commons
+  title: "File:Red-billed Starling (Spodiopsar sericeus) - A fasciculus of the birds of China (Pl. 5).jpg"
+  caption: "Pastor sericeus = Spodiopsar sericeus"
+  artist: "William Swainson"
+  work: "A Fasciculus of the Birds of China (G. R. Gray), pl. 5"
+  year: "1871"
+  crop: [0.03, 0.08, 1.0, 0.85]
+
+Schoeniclus spodocephalus:
+  source: commons
+  title: "File:Emberiza personata Fauna Japonica.jpg"
+  caption: "Emberiza personata = Emberiza spodocephala personata（灰头鹀日本亚种）"
+  artist: "Philipp Franz von Siebold, C. J. Temminck, H. Schlegel (eds.)"
+  work: "Fauna Japonica, Aves"
+  year: "1844–1850"
+  crop: [0.15, 0.15, 0.88, 0.78]
+  nameNote: "插图画的是日本亚种 personata（旧作独立种 Emberiza personata），与华东常见的指名亚种在头胸颜色上略有差别。"
+
+Aegithalos glaucogularis:
+  source: commons
+  title: "File:MecisturaGlaucogularisGould.jpg"
+  caption: "Mecistura glaucogularis = Aegithalos glaucogularis"
+  artist: "John Gould, H. C. Richter"
+  work: "The Birds of Asia, vol. 2"
+  year: "1850–1883"
+  crop: [0.12, 0.15, 0.95, 0.88]
+
+Hypsipetes leucocephalus:
+  source: commons
+  title: "File:HypsipetesNigerrimaGould.jpg"
+  caption: "HYPSIPETES NIGERRIMA = Hypsipetes leucocephalus nigerrimus（台湾亚种，通体黑色）"
+  artist: "John Gould, H. C. Richter"
+  work: "The Birds of Asia, vol. 3"
+  year: "1850–1883"
+  crop: [0.03, 0.02, 0.95, 0.88]
+  nameNote: "插图画的是台湾亚种 nigerrimus（Gould 当时定为独立种 Hypsipetes nigerrima），通体黑色；华东常见的亚种头颈白色。"
+
+Schoeniclus elegans:
+  source: commons
+  title: "File:BirdsAsiaJohnGoVGoul 0056.jpg"
+  caption: "Euspiza elegans = Emberiza elegans"
+  artist: "John Gould, H. C. Richter"
+  work: "The Birds of Asia, vol. 5"
+  year: "1850–1883"
+  crop: [0.18, 0.15, 0.98, 0.82]
+
+Hemixos castanonotus:
+  source: commons
+  title: "File:HemixosSmit.jpg"
+  caption: "Chestnut Bulbul = Hemixos castanonotus"
+  artist: "Joseph Smit"
+  work: "Proceedings of the Zoological Society of London (1890)"
+  year: "1890"
+  crop: [0.0, 0.06, 1.0, 0.88]
+
+Dendrocitta formosae:
+  source: commons
+  title: "File:Dendrocitta formosae Hardwicke.jpg"
+  caption: "Pica ginensis = Dendrocitta formosae（喜马拉雅亚种）"
+  artist: "Thomas Hardwicke (collection)"
+  work: "Illustrations of Indian Zoology (J. E. Gray), vol. 1"
+  year: "1830–1832"
+  crop: [0, 0, 1, 1]
+  nameNote: "插图依据的是喜马拉雅地区的标本（当时题名 Pica ginensis），与华东的亚种同属本种。"
+
+Leiothrix lutea:
+  source: commons
+  title: "File:BirdsAsiaJohnGoIVGoul 0068.jpg"
+  caption: "Leiothrix lutea"
+  artist: "John Gould, H. C. Richter"
+  work: "The Birds of Asia, vol. 4"
+  year: "1850–1883"
+  crop: [0.15, 0.28, 0.98, 0.62]
+
+Picumnus innominatus:
+  source: commons
+  title: "File:BirdsAsiaJohnGoVIGoul 0164.jpg"
+  caption: "Vivia innominata = Picumnus innominatus"
+  artist: "John Gould, H. C. Richter"
+  work: "The Birds of Asia, vol. 6"
+  year: "1850–1883"
+  crop: [0.18, 0.22, 0.95, 0.75]
+
+Psilopogon virens:
+  source: commons
+  title: "File:Megalaima virens - 1870-1871 - Print - Iconographia Zoologica - Special Collections University of Amsterdam - UBA01 IZ18800025.tif"
+  caption: "Megalaima virens = Psilopogon virens"
+  artist: "J. G. Keulemans"
+  work: "A Monograph of the Capitonidae, or Scansorial Barbets (C. H. T. & G. F. L. Marshall)"
+  year: "1870–1871"
+  crop: [0.08, 0.12, 0.85, 0.84]
+
+Otus sunia:
+  source: commons
+  title: "File:ScopsTuniaJerdon.jpg"
+  caption: "Scops sunia = Otus sunia（印度指名亚种）"
+  artist: "T. C. Jerdon (ed.)"
+  work: "Illustrations of Indian Ornithology"
+  year: "1847"
+  crop: [0.05, 0.06, 0.95, 0.92]
+  nameNote: "插图画的是印度的指名亚种；不是日本领角鸮或欧亚角鸮。"
+
+Caprimulgus jotaka:
+  source: commons
+  title: "File:Caprimulgus jotaka (mas) Fauna Japonica.jpg"
+  caption: "Caprimulgus jotaka（雄鸟）"
+  artist: "Philipp Franz von Siebold, C. J. Temminck, H. Schlegel (eds.)"
+  work: "Fauna Japonica, Aves"
+  year: "1844–1850"
+  crop: [0.08, 0.12, 0.97, 0.82]
+
+Turdus mandarinus:
+  source: ia
+  item: mobot31753003757637
+  page: 270
+  caption: "MERULA MANDARINA（Seebohm Turdidae 图版 LXXX）= Turdus mandarinus，不是欧乌鸫"
+  artist: "J. G. Keulemans"
+  work: "A Monograph of the Turdidae (Henry Seebohm, ed. R. B. Sharpe), vol. 2, pl. LXXX"
+  year: "1899–1902"
+  crop: [0.1, 0.2, 0.68, 0.78]
+
+Turdus hortulorum:
+  source: ia
+  item: mobot31753003757637
+  page: 378
+  caption: "MERULA HORTULORUM（Seebohm Turdidae 图版 CXXXIV）= Turdus hortulorum"
+  artist: "J. G. Keulemans"
+  work: "A Monograph of the Turdidae (Henry Seebohm, ed. R. B. Sharpe), vol. 2, pl. CXXXIV"
+  year: "1899–1902"
+  crop: [0.1, 0.22, 0.72, 0.75]
+
+# 查过但没收的：
+#   画眉 Garrulax canorus —— Commons 上 Edwards 图版（Iconographia Zoologica UBA01 IZ16400071）印的是
+#     "Turdus fuscus Bengalensis, non maculatus / Die braune indianische Drossel"（孟加拉来的褐色鸫），
+#     只有后人铅笔批注 "Garrulax canorus"，画上也看不出画眉的白色眼纹，不能确认是本种。
+#   黑领椋鸟、绿翅短脚鹎、棕脸鹟莺、强脚树莺 —— Commons、Gould《Birds of Asia》、Fauna Japonica、
+#     A Fasciculus of the Birds of China 里都没找到印有本种学名（或可明确对应的旧名）的公有领域图版。

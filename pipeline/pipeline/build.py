@@ -120,6 +120,8 @@ def build(limit: int | None = None) -> list[dict]:
             fam_rows.append((fam_zh["name"], fam_zh.get("preferred_common_name", ""), other_fam))
 
         plate = plates.build_plate(sid, sci, MEDIA)
+        if plate and plate.get("_nameNote"):
+            notes.append(plate["_nameNote"])
         rec_specs.append({"sid": sid, "tid": tid, "labels": bn["all"]})
 
         sp = {

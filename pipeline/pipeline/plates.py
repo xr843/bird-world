@@ -223,6 +223,10 @@ def build_plate(species_id: str, sci: str, media_dir) -> dict | None:
         return {"file": f"/media/plates/{species_id}.webp", "artist": w.artist, "work": w.work,
                 "year": w.year, "license": "cc-by-sa-4.0", "sourceUrl": c["url"], "via": "Fugleramme",
                 "_viaFile": f"https://github.com/{FUGLERAMME_REPO}/blob/{FUGLERAMME_REF}/assets/artwork/classic/{c['key']}"}
+    from . import plates_extra
+    extra = plates_extra.build(species_id, sci, media_dir)
+    if extra:
+        return extra
     cc = commons_candidate(sci)
     if cc:
         src = get_file(cc["thumb"], sub="commons/files")

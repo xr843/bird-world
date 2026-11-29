@@ -164,3 +164,32 @@ def test_zh_source_is_honest():
     """不许声称出自郑光美名录——管线没有用到它。"""
     for s in SPECIES:
         assert "郑光美" not in s["zhSource"] and "中国鸟类分类与分布名录" not in s["zhSource"]
+
+
+ALLOWED_PLATE_LICENSES = {"public-domain", "cc-by-sa-4.0"}
+
+
+def test_every_plate_has_attribution_and_allowed_license():
+    for s in SPECIES:
+        p = s["plate"]
+        if p is None:
+            continue
+        for k in ("file", "artist", "work", "license", "sourceUrl"):
+            assert isinstance(p.get(k), str) and p[k].strip(), f"{s['id']} 插图缺 {k}"
+        assert p["license"] in ALLOWED_PLATE_LICENSES, f"{s['id']} 插图许可 {p['license']}"
+        assert p["sourceUrl"].startswith("https://")
+
+
+def test_plates_extra_manifest_well_formed():
+    import yaml
+    m = yaml.safe_load((PIPELINE / "data" / "plates_extra.yaml").read_text(encoding="utf-8"))
+    by_sci = {s["sci"]: s for s in SPECIES}
+    for sci, e in m.items():
+        assert sci in by_sci, f"清单里的 {sci} 不在物种表里"
+        assert e["source"] in ("commons", "ia")
+        for k in ("artist", "work", "year", "caption"):
+            assert str(e.get(k, "")).strip(), f"{sci} 缺 {k}"
+        x0, y0, x1, y1 = e["crop"]
+        assert 0 <= x0 < x1 <= 1 and 0 <= y0 < y1 <= 1
+        p = by_sci[sci]["plate"]
+        assert p and p["license"] == "public-domain" and p["via"] in ("Wikimedia Commons", "Internet Archive（Biodiversity Heritage Library 扫描）")
