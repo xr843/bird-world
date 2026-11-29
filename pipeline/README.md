@@ -42,9 +42,10 @@ uv run python scripts/dump_birdnet_labels.py
 1. **选种**（`pipeline/select_species.py`）：取 iNaturalist 上海、江苏、浙江研究级鸟类观察数前 300 的物种，
    去掉 BirdNET 3.0 认不了的、雁鸭鹭鸥鹰隼这类「看得到、少听到」的类群（小䴙䴘、夜鹭例外）、
    全国开放许可录音不足 2 条的，按「华东观察数 × √(1 + 全国录音数)」排序，加上 `eval/species_shanghai20.tsv` 的 20 种必收，凑满 60 种。
-   **华南补充**：在上面 60 种之外，取华南 40 公里内研究级观察前 200 种，
-   按同样的规则过滤（白鹇另行排除：开放许可录音太少），按「华南观察数 × √(1 + 全国录音数)」再补 18 种。
-   每次运行生成 `reports/species_selection.md`，「来源」一列标明哪些是为华南补的（数据契约里不加字段）。
+   **华南补充**：在上面 60 种之外，再补 18 种华南城市常见、叫声常被录到的鸣禽，名单固定在 `data/extra_species.tsv`。
+   需要重新选时，在本机设环境变量 `BW_EXTRA_LAT` / `BW_EXTRA_LNG`（可选 `BW_EXTRA_RADIUS`），按同样的规则过滤
+   （白鹇另行排除：开放许可录音太少），按「当地观察数 × √(1 + 全国录音数)」取前 18 种并改写名单；坐标不进仓库。
+   每次运行生成 `reports/species_selection.md`，「来源」一列标明哪些是华南补充的（数据契约里不加字段）。
 2. **中文名**（`pipeline/names.py`）：见下一节。
 3. **目、科**：iNaturalist 分类树的 zh-CN 名称。
 4. **BirdNET 标签**（`pipeline/birdnet_labels.py`）：本名、手写的同义名表 `SYNONYMS`、以及 BirdNET 3.0 标签自带的 iNaturalist 编号，三路匹配，2.4 和 3.0 两版都查。

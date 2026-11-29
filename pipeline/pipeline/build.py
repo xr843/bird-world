@@ -79,7 +79,7 @@ def build(limit: int | None = None) -> list[dict]:
     log(f"选出 {len(picked)} 种")
     REPORTS.mkdir(exist_ok=True)
     rows = ["# 物种选择", "", "由 `pipeline/select_species.py` 生成。来源「华东」= 沪苏浙常见种（含评测表 20 种必收）；"
-            "「华南」= 补充的华南城市常见鸣禽。", "",
+            "「华南」= 补充的华南城市常见鸣禽（名单见 data/extra_species.tsv）。", "",
             "| # | 来源 | 学名 | iNaturalist 编号 | 华东/华南观察数 | 全国开放许可录音数 | 必收 |", "|---|---|---|---|---|---|---|"]
     for i, p in enumerate(picked, 1):
         n = p.get("extra_obs", p["east_obs"])

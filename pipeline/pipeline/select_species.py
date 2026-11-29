@@ -9,15 +9,18 @@
 5. 中国境内开放许可的录音少于 2 条的不收（图鉴页需要能放出鸣声）。
 6. 按「华东观察数 × √(1 + 中国境内开放许可录音数)」排序取足 60 种：
    观察多代表常见，录音多代表人们常听到它叫。
-7. 华南补充：取某个华南城市
-   40 公里内研究级观察前 200 种，按同样的 3–5 条规则过滤，去掉已选的，
-   按「华南观察数 × √(1 + 录音数)」再取 EXTRA_ADDITIONS 种。哪些种是为华南补的，
-   见每次生成的 reports/species_selection.md（「来源」一列）。
+7. 华南补充：在上面 60 种之外，补一批华南城市常见、叫声常被录到的鸣禽（EXTRA_ADDITIONS 种）。
+   名单固定在 data/extra_species.tsv，构建时直接读取。
+   需要重新选时，在本机设环境变量 BW_EXTRA_LAT / BW_EXTRA_LNG（可选 BW_EXTRA_RADIUS，默认 40 公里）：
+   取该点附近研究级观察前 200 种，按同样的 3–5 条规则过滤、去掉已选的，
+   按「当地观察数 × √(1 + 录音数)」取前 EXTRA_ADDITIONS 种并改写名单。
+   坐标只存在本机环境变量里，不进仓库。
 """
 from __future__ import annotations
 
 import csv
 import math
+import os
 from pathlib import Path
 
 from . import birdnet_labels, inat
@@ -25,8 +28,16 @@ from . import birdnet_labels, inat
 REPO = Path(__file__).resolve().parents[2]
 EVAL_TSV = REPO / "eval" / "species_shanghai20.tsv"
 TARGET = 60
-EXTRA = {"lat": None, "lng": None, "radius": 40}  # 坐标不进仓库
+EXTRA_TSV = Path(__file__).resolve().parents[1] / "data" / "extra_species.tsv"
 EXTRA_ADDITIONS = 18
+EXTRA_REGION = "华南"
+
+
+def _extra_point() -> dict | None:
+    lat, lng = os.environ.get("BW_EXTRA_LAT"), os.environ.get("BW_EXTRA_LNG")
+    if not (lat and lng):
+        return None
+    return {"lat": float(lat), "lng": float(lng), "radius": int(os.environ.get("BW_EXTRA_RADIUS", "40"))}
 
 EXCLUDED_ORDERS = {
     "Anseriformes", "Podicipediformes", "Pelecaniformes", "Suliformes", "Charadriiformes",
@@ -107,7 +118,18 @@ def select() -> list[dict]:
 
 
 def extra_additions(have: set[int], sound_n: dict[int, int]) -> list[dict]:
-    rows = inat.species_counts_near(**EXTRA, max_pages=2, per_page=100)
+    point = _extra_point()
+    if point is None:  # 默认：读固定名单
+        out = []
+        with open(EXTRA_TSV, encoding="utf-8") as f:
+            for row in csv.DictReader(f, delimiter="\t"):
+                iid = int(row["inat_id"])
+                if iid in have:
+                    continue
+                out.append({"sci": row["sci"], "inat_id": iid, "east_obs": 0, "extra_obs": int(row["obs"]),
+                            "china_sounds": sound_n.get(iid, 0), "mandatory": False, "region": EXTRA_REGION})
+        return out
+    rows = inat.species_counts_near(**point, max_pages=2, per_page=100)
     rows = [r for r in rows if r["taxon"]["rank"] == "species"]
     details = inat.taxa([r["taxon"]["id"] for r in rows], "en")
     pool = []
@@ -123,10 +145,15 @@ def extra_additions(have: set[int], sound_n: dict[int, int]) -> list[dict]:
         if ns < 2:
             continue
         pool.append({"sci": t["name"], "inat_id": t["id"], "east_obs": 0, "extra_obs": r["count"],
-                     "china_sounds": ns, "mandatory": False, "region": "华南",
+                     "china_sounds": ns, "mandatory": False, "region": EXTRA_REGION,
                      "score": r["count"] * math.sqrt(1 + ns)})
     pool.sort(key=lambda x: -x["score"])
-    return pool[:EXTRA_ADDITIONS]
+    picked = pool[:EXTRA_ADDITIONS]
+    with open(EXTRA_TSV, "w", encoding="utf-8") as f:
+        f.write("sci\tinat_id\tobs\n")
+        for p in picked:
+            f.write(f"{p['sci']}\t{p['inat_id']}\t{p['extra_obs']}\n")
+    return picked
 
 
 if __name__ == "__main__":
