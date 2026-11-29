@@ -1,0 +1,11 @@
+# SPA 兜底：只改写前端路由，不用 /* 通配 ——
+# 通配会把不存在的 /station/feed.json 也改写成首页（200 + HTML），
+# 让电台页误以为拿到了数据。前端也做了同样的防御（见 src/lib/station.ts）。
+#
+# 目标必须写 `/` 而不是 `/index.html`：Pages 会把 /index.html 去后缀重定向到 /，
+# wrangler pages dev 实测把写 /index.html 的规则判为「死循环」并直接忽略（2026-11-29）。
+/station    /  200
+/station/   /  200
+/about      /  200
+/about/     /  200
+/species/*  /  200

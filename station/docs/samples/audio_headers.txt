@@ -1,0 +1,16 @@
+HTTP/1.1 200 OK
+Accept-Ranges: bytes
+Content-Disposition: inline; filename*=UTF-8''gracupica_nigricollis_83p_20261129T132715.wav
+Content-Length: 922410
+Content-Security-Policy: frame-ancestors 'self'
+Content-Type: audio/wav
+Cross-Origin-Opener-Policy: same-origin
+Etag: "18ec6ce3428a5c14-e132a"
+Last-Modified: Sun, 29 Nov 2026 05:27:54 GMT
+Referrer-Policy: strict-origin-when-cross-origin
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-Xss-Protection: 0
+Date: Sun, 29 Nov 2026 05:30:28 GMT
+

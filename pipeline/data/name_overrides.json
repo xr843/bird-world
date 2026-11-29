@@ -1,0 +1,8 @@
+{
+  "Parus minor": {
+    "zh": "大山雀",
+    "en": "Japanese Tit",
+    "zhSource": "中国观鸟年报-中国鸟类名录 v10.0",
+    "nameNote": "iNaturalist 没有把本种单列，而是并入 Parus cinereus（iNaturalist 编号 339691，中文名同为「大山雀」），所以本页的月份、省份统计和录音都来自这个合并类群，其中可能混有西南、华南的苍背山雀 Parus cinereus。BirdNET 2.4 写作 Parus minor，3.0 没有 Parus minor，东亚的大山雀并在 Parus cinereus 下。本种旧称「远东山雀」，中国观鸟年报名录 v10.0 已恢复为「大山雀」。"
+  }
+}

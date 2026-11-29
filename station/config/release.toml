@@ -1,0 +1,36 @@
+# 自动放行规则 —— 电台公开页上「不经人工就上墙」的唯一依据。
+#
+# 一条识别要自动放行，必须同时满足：
+#   1. 置信度 >= min_confidence
+#   2. 物种在下面的 common（本地常见种）名单里
+# 不在名单上的物种（罕见种、迷鸟、会模仿别的鸟叫的种），置信度再高也必须人工确认。
+# 反例：参考站首页把「雪雁」以 96% 的置信度放在正中——繁殖于北美，晚上只听到一声。
+#
+# 人工标「错」或「不确定」的记录，即使满足规则也不放行。
+
+min_confidence = 0.85
+
+# 物种 id = 学名小写连字符（与 src/data/species.json 的 id 一致）。
+# 先放上海城市公园最常见、且 eval/ 实测 BirdNET 3.0 认得准的种；
+# 故意不放：棕背伯劳 lanius-schach（会模仿别的鸟叫，实测 5 条只认对 1 条）；
+# 黄腰柳莺 phylloscopus-proregulus（只在冬季和迁徙季出现，等真实站有数据再定）。
+common = [
+  "pycnonotus-sinensis",       # 白头鹎
+  "spilopelia-chinensis",      # 珠颈斑鸠
+  "motacilla-alba",            # 白鹡鸰
+  "zosterops-simplex",         # 暗绿绣眼鸟
+  "turdus-mandarinus",         # 乌鸫
+  "cyanopica-cyanus",          # 灰喜鹊
+  "pica-serica",               # 喜鹊
+  "copsychus-saularis",        # 鹊鸲
+  "phoenicurus-auroreus",      # 北红尾鸲
+  "alcedo-atthis",             # 普通翠鸟
+  "passer-montanus",           # 麻雀
+  "acridotheres-cristatellus", # 八哥
+  "spodiopsar-sericeus",       # 丝光椋鸟
+  "eophona-migratoria",        # 黑尾蜡嘴雀
+  "chloris-sinica",            # 金翅雀
+  "parus-minor",               # 远东山雀
+  "aegithalos-concinnus",      # 红头长尾山雀
+  "corvus-macrorhynchos",      # 大嘴乌鸦
+]

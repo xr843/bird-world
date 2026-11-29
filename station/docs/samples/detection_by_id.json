@@ -1,0 +1,41 @@
+{
+    "id": 3,
+    "date": "2026-11-29",
+    "time": "13:27:13",
+    "timestamp": "2026-11-29T13:27:13+08:00",
+    "source": {
+        "id": "udp://127.0.0.1:5600",
+        "type": "unknown",
+        "displayName": "sim-window"
+    },
+    "beginTime": "2026-11-29T13:27:04+08:00",
+    "endTime": "2026-11-29T13:27:16+08:00",
+    "speciesCode": "bkcsta1",
+    "scientificName": "Gracupica nigricollis",
+    "commonName": "黑领椋鸟",
+    "confidence": 0.83,
+    "clipName": "gracupica_nigricollis_83p_20261129T132715Z.wav",
+    "modelType": "multi",
+    "clipSampleRate": 48000,
+    "modelContributions": [
+        {
+            "modelName": "BirdNET+",
+            "modelVersion": "3.0",
+            "modelVariant": "default",
+            "modelType": "multi",
+            "hitCount": 2,
+            "maxConfidence": 0.83,
+            "minConfidence": 0.75,
+            "meanConfidence": 0.79,
+            "firstHitAt": "2026-11-29T13:27:12+08:00",
+            "lastHitAt": "2026-11-29T13:27:14+08:00"
+        }
+    ],
+    "verified": "unverified",
+    "locked": false,
+    "timeOfDay": "day",
+    "isNewSpecies": true,
+    "isNewThisYear": true,
+    "isNewThisSeason": true,
+    "currentSeason": "fall"
+}

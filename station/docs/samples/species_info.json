@@ -1,0 +1,28 @@
+{
+    "scientific_name": "Acridotheres cristatellus",
+    "common_name": "Crested Myna",
+    "rarity": {
+        "status": "common",
+        "score": 0.786216139793396,
+        "location_based": true,
+        "latitude": 31.23,
+        "longitude": 121.47,
+        "date": "2026-11-29",
+        "threshold_applied": 0.009999999776482582
+    },
+    "taxonomy": {
+        "kingdom": "Animalia",
+        "phylum": "Chordata",
+        "class": "Aves",
+        "order": "Passeriformes",
+        "family": "Sturnidae",
+        "family_common": "Starlings",
+        "genus": "Acridotheres",
+        "species": "Acridotheres cristatellus",
+        "species_common": "",
+        "updated_at": "2026-05-20T17:57:27Z"
+    },
+    "metadata": {
+        "source": "local"
+    }
+}

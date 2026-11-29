@@ -1,0 +1,19 @@
+{
+    "detectionId": 3,
+    "modelPredictions": [
+        {
+            "modelName": "BirdNET+",
+            "modelVersion": "3.0",
+            "modelVariant": "default",
+            "modelType": "multi",
+            "predictions": [
+                {
+                    "scientificName": "Acridotheres cristatellus",
+                    "commonName": "八哥",
+                    "speciesCode": "cremyn",
+                    "confidence": 0.4316357374191284
+                }
+            ]
+        }
+    ]
+}

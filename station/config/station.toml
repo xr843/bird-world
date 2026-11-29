@@ -1,0 +1,36 @@
+# 复核台配置。相对路径以本文件所在目录（station/config/）为基准。
+
+[station]
+# 公开名称。库里有模拟复核数据时，名称必须含「演示」才允许导出（防止演示数据冒充真实记录）。
+name = "bird-world 电台"
+# 公开位置只到城市一级。不要写区、街道或经纬度。
+city = "上海"
+since = "2026-11-29"
+# 识别模型的公开描述；复核台拉取数据时会用 BirdNET-Go 的已装模型信息覆盖它。
+model = "BirdNET+ v3.0（BirdNET-Go）+ 地理过滤"
+
+[birdnetgo]
+base_url = "http://127.0.0.1:8765"
+
+[server]
+host = "127.0.0.1"
+port = 8766
+
+[paths]
+db = "../var/reviewdesk.db"
+species_json = "../../src/data/species.json"
+release_rule = "release.toml"
+feed = "../../public/station/feed.json"
+
+[export]
+# 公开数据最多保留最近多少条
+max_detections = 500
+
+# species.json 还没生成时用的学名对照：BirdNET 标签学名 -> 名录学名
+[synonyms]
+"Streptopelia chinensis" = "Spilopelia chinensis"
+"Turdus merula" = "Turdus mandarinus"
+"Sturnus sericeus" = "Spodiopsar sericeus"
+"Pica pica" = "Pica serica"
+# BirdNET+ v3.0 标签里没有远东山雀，华东的大山雀类一律标成 Parus cinereus
+"Parus cinereus" = "Parus minor"

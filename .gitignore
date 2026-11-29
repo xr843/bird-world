@@ -7,3 +7,14 @@ eval/result_*.json
 node_modules/
 dist/
 .DS_Store
+# 电台：本机 BirdNET-Go 运行时（二进制、模型、数据库、录音片段）与复核台本地数据
+station/.runtime/
+station/.venv/
+station/var/
+station/**/__pycache__/
+station/.pytest_cache/
+# 数据管线：原始下载缓存与虚拟环境
+pipeline/.cache/
+pipeline/.venv/
+pipeline/**/__pycache__/
+.wrangler/

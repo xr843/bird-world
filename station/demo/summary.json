@@ -1,0 +1,331 @@
+{
+ "note": "演示数据：音源是 eval/ 的 iNaturalist 录音，复核是脚本按文件名模拟的，不是真实监测站数据。",
+ "clipsFed": 88,
+ "ingested": 100,
+ "queuesBeforeReview": {
+  "pending": 70,
+  "auto": 30,
+  "done": 0
+ },
+ "simulatedReviews": {
+  "auto/correct": 5,
+  "pending/correct": 11,
+  "pending/wrong": 9
+ },
+ "pipelineTop1": {
+  "clipsWithDetection": 61,
+  "top1Correct": 47,
+  "clips": 88
+ },
+ "feed": {
+  "detections": 41,
+  "confirmed": 16,
+  "auto": 25
+ },
+ "speciesAccuracy": [
+  {
+   "speciesId": "cyanoderma-ruficeps",
+   "confirmed": 0,
+   "rejected": 1,
+   "zh": "红头穗鹛",
+   "accuracy": 0.0
+  },
+  {
+   "speciesId": "passer-montanus",
+   "confirmed": 0,
+   "rejected": 3,
+   "zh": "麻雀",
+   "accuracy": 0.0
+  },
+  {
+   "speciesId": "phylloscopus-inornatus",
+   "confirmed": 0,
+   "rejected": 1,
+   "zh": "黄眉柳莺",
+   "accuracy": 0.0
+  },
+  {
+   "speciesId": "phylloscopus-proregulus",
+   "confirmed": 2,
+   "rejected": 0,
+   "zh": "黄腰柳莺",
+   "accuracy": 1.0
+  },
+  {
+   "speciesId": "pica-serica",
+   "confirmed": 1,
+   "rejected": 0,
+   "zh": "喜鹊",
+   "accuracy": 1.0
+  },
+  {
+   "speciesId": "pycnonotus-sinensis",
+   "confirmed": 3,
+   "rejected": 1,
+   "zh": "白头鹎",
+   "accuracy": 0.75
+  },
+  {
+   "speciesId": "spilopelia-chinensis",
+   "confirmed": 2,
+   "rejected": 2,
+   "zh": "珠颈斑鸠",
+   "accuracy": 0.5
+  },
+  {
+   "speciesId": "spodiopsar-cineraceus",
+   "confirmed": 0,
+   "rejected": 1,
+   "zh": "灰椋鸟",
+   "accuracy": 0.0
+  },
+  {
+   "speciesId": "spodiopsar-sericeus",
+   "confirmed": 1,
+   "rejected": 0,
+   "zh": "丝光椋鸟",
+   "accuracy": 1.0
+  },
+  {
+   "speciesId": "turdus-mandarinus",
+   "confirmed": 4,
+   "rejected": 0,
+   "zh": "乌鸫",
+   "accuracy": 1.0
+  },
+  {
+   "speciesId": "zosterops-simplex",
+   "confirmed": 3,
+   "rejected": 0,
+   "zh": "暗绿绣眼鸟",
+   "accuracy": 1.0
+  }
+ ],
+ "reviews": [
+  {
+   "id": 99,
+   "queue": "pending",
+   "sci": "Zosterops simplex",
+   "confidence": 0.82,
+   "truth": "Zosterops simplex",
+   "decision": "correct",
+   "rule": "置信 82% 低于 85%，需人工确认"
+  },
+  {
+   "id": 98,
+   "queue": "pending",
+   "sci": "Phylloscopus inornatus",
+   "confidence": 0.84,
+   "truth": "Zosterops simplex",
+   "decision": "wrong",
+   "rule": "不在本地常见种名单，必须人工确认"
+  },
+  {
+   "id": 97,
+   "queue": "pending",
+   "sci": "Zosterops simplex",
+   "confidence": 0.77,
+   "truth": "Zosterops simplex",
+   "decision": "correct",
+   "rule": "置信 77% 低于 85%，需人工确认"
+  },
+  {
+   "id": 96,
+   "queue": "pending",
+   "sci": "Spilopelia chinensis",
+   "confidence": 0.53,
+   "truth": "Turdus mandarinus",
+   "decision": "wrong",
+   "rule": "置信 53% 低于 85%，需人工确认"
+  },
+  {
+   "id": 95,
+   "queue": "pending",
+   "sci": "Turdus mandarinus",
+   "confidence": 0.66,
+   "truth": "Turdus mandarinus",
+   "decision": "correct",
+   "rule": "置信 66% 低于 85%，需人工确认"
+  },
+  {
+   "id": 94,
+   "queue": "pending",
+   "sci": "Pycnonotus sinensis",
+   "confidence": 0.54,
+   "truth": "Turdus mandarinus",
+   "decision": "wrong",
+   "rule": "置信 54% 低于 85%，需人工确认"
+  },
+  {
+   "id": 92,
+   "queue": "pending",
+   "sci": "Turdus mandarinus",
+   "confidence": 0.81,
+   "truth": "Turdus mandarinus",
+   "decision": "correct",
+   "rule": "置信 81% 低于 85%，需人工确认"
+  },
+  {
+   "id": 90,
+   "queue": "pending",
+   "sci": "Spodiopsar sericeus",
+   "confidence": 0.52,
+   "truth": "Spodiopsar sericeus",
+   "decision": "correct",
+   "rule": "置信 52% 低于 85%，需人工确认"
+  },
+  {
+   "id": 89,
+   "queue": "pending",
+   "sci": "Spodiopsar cineraceus",
+   "confidence": 0.63,
+   "truth": "Spodiopsar sericeus",
+   "decision": "wrong",
+   "rule": "不在本地常见种名单，必须人工确认"
+  },
+  {
+   "id": 88,
+   "queue": "pending",
+   "sci": "Spilopelia chinensis",
+   "confidence": 0.8,
+   "truth": "Spilopelia chinensis",
+   "decision": "correct",
+   "rule": "置信 80% 低于 85%，需人工确认"
+  },
+  {
+   "id": 87,
+   "queue": "pending",
+   "sci": "Passer montanus",
+   "confidence": 0.71,
+   "truth": "Spilopelia chinensis",
+   "decision": "wrong",
+   "rule": "置信 71% 低于 85%，需人工确认"
+  },
+  {
+   "id": 85,
+   "queue": "pending",
+   "sci": "Spilopelia chinensis",
+   "confidence": 0.81,
+   "truth": "Pycnonotus sinensis",
+   "decision": "wrong",
+   "rule": "置信 81% 低于 85%，需人工确认"
+  },
+  {
+   "id": 83,
+   "queue": "pending",
+   "sci": "Pycnonotus sinensis",
+   "confidence": 0.71,
+   "truth": "Pycnonotus sinensis",
+   "decision": "correct",
+   "rule": "置信 71% 低于 85%，需人工确认"
+  },
+  {
+   "id": 82,
+   "queue": "pending",
+   "sci": "Pycnonotus sinensis",
+   "confidence": 0.68,
+   "truth": "Pycnonotus sinensis",
+   "decision": "correct",
+   "rule": "置信 68% 低于 85%，需人工确认"
+  },
+  {
+   "id": 81,
+   "queue": "pending",
+   "sci": "Passer montanus",
+   "confidence": 0.78,
+   "truth": "Pycnonotus sinensis",
+   "decision": "wrong",
+   "rule": "置信 78% 低于 85%，需人工确认"
+  },
+  {
+   "id": 79,
+   "queue": "pending",
+   "sci": "Pica serica",
+   "confidence": 0.74,
+   "truth": "Pica serica",
+   "decision": "correct",
+   "rule": "置信 74% 低于 85%，需人工确认"
+  },
+  {
+   "id": 77,
+   "queue": "pending",
+   "sci": "Passer montanus",
+   "confidence": 0.76,
+   "truth": "Phylloscopus proregulus",
+   "decision": "wrong",
+   "rule": "置信 76% 低于 85%，需人工确认"
+  },
+  {
+   "id": 76,
+   "queue": "pending",
+   "sci": "Cyanoderma ruficeps",
+   "confidence": 0.59,
+   "truth": "Phylloscopus proregulus",
+   "decision": "wrong",
+   "rule": "不在本地常见种名单，必须人工确认"
+  },
+  {
+   "id": 75,
+   "queue": "pending",
+   "sci": "Phylloscopus proregulus",
+   "confidence": 0.93,
+   "truth": "Phylloscopus proregulus",
+   "decision": "correct",
+   "rule": "不在本地常见种名单，必须人工确认"
+  },
+  {
+   "id": 74,
+   "queue": "pending",
+   "sci": "Phylloscopus proregulus",
+   "confidence": 0.83,
+   "truth": "Phylloscopus proregulus",
+   "decision": "correct",
+   "rule": "不在本地常见种名单，必须人工确认"
+  },
+  {
+   "id": 100,
+   "queue": "auto",
+   "sci": "Zosterops simplex",
+   "confidence": 0.87,
+   "truth": "Zosterops simplex",
+   "decision": "correct",
+   "rule": "本地常见且高置信，自动放行"
+  },
+  {
+   "id": 93,
+   "queue": "auto",
+   "sci": "Turdus mandarinus",
+   "confidence": 0.97,
+   "truth": "Turdus mandarinus",
+   "decision": "correct",
+   "rule": "本地常见且高置信，自动放行"
+  },
+  {
+   "id": 91,
+   "queue": "auto",
+   "sci": "Turdus mandarinus",
+   "confidence": 0.9,
+   "truth": "Turdus mandarinus",
+   "decision": "correct",
+   "rule": "本地常见且高置信，自动放行"
+  },
+  {
+   "id": 86,
+   "queue": "auto",
+   "sci": "Spilopelia chinensis",
+   "confidence": 0.85,
+   "truth": "Spilopelia chinensis",
+   "decision": "correct",
+   "rule": "本地常见且高置信，自动放行"
+  },
+  {
+   "id": 84,
+   "queue": "auto",
+   "sci": "Pycnonotus sinensis",
+   "confidence": 0.85,
+   "truth": "Pycnonotus sinensis",
+   "decision": "correct",
+   "rule": "本地常见且高置信，自动放行"
+  }
+ ]
+}

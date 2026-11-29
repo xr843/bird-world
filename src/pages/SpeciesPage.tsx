@@ -1,0 +1,114 @@
+import type { Species } from '../data/types'
+import { formatPlateNo, plateNumber } from '../data/load'
+import { formatInt } from '../lib/format'
+import { Link } from '../router'
+import { PlateCredit, PlateImage } from '../components/Plate'
+import { MonthChart } from '../components/MonthChart'
+import { AI_CHECK_NOTE, RecordingItem } from '../components/RecordingItem'
+
+export function SpeciesPage({ species, monthIndex }: { species: Species; monthIndex: number }) {
+  const s = species
+  const maxProv = Math.max(1, ...s.provinces.map((p) => p.count))
+  return (
+    <article className="sp">
+      <nav className="crumbs" aria-label="面包屑">
+        <Link href="/">图鉴墙</Link>
+        <span aria-hidden="true"> / </span>
+        <span>{s.family.zh}</span>
+      </nav>
+
+      <div className="sp__top">
+        <figure className="sp__plate">
+          <div className="sp__plate-frame">
+            <PlateImage species={s} large />
+          </div>
+          <figcaption>
+            {s.plate ? <PlateCredit plate={s.plate} /> : <p className="credit">本种暂无公有领域插图。本站不用 AI 生成图补缺。</p>}
+          </figcaption>
+        </figure>
+
+        <div className="sp__info">
+          <p className="eyebrow">{s.plate ? formatPlateNo(plateNumber(s.id)) : '暂无图版'}</p>
+          <h1 id="page-title" className="sp__zh">{s.zh}</h1>
+          <p className="sp__sci" lang="la">{s.sci}</p>
+          <p className="sp__en" lang="en">{s.en}</p>
+
+          <dl className="facts">
+            <div>
+              <dt>目</dt>
+              <dd>{s.order.zh} <i lang="la">{s.order.sci}</i></dd>
+            </div>
+            <div>
+              <dt>科</dt>
+              <dd>{s.family.zh} <i lang="la">{s.family.sci}</i></dd>
+            </div>
+            <div>
+              <dt>中文名出处</dt>
+              <dd>{s.zhSource}</dd>
+            </div>
+            <div>
+              <dt>中国境内记录</dt>
+              <dd>{formatInt(s.chinaObs)} 条研究级观察</dd>
+            </div>
+          </dl>
+
+          {s.nameNote ? (
+            <aside className="note" aria-label="名称说明">
+              <strong>名称说明</strong>
+              {s.nameNote}
+            </aside>
+          ) : null}
+
+          <p>
+            <a className="extlink" href={`https://www.inaturalist.org/taxa/${s.inatTaxonId}`} target="_blank" rel="noopener noreferrer">
+              在 iNaturalist 查看本种<span className="sr-only">（新窗口）</span> ↗
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <section className="sp__sec" aria-labelledby="sec-sound">
+        <h2 id="sec-sound">鸣声</h2>
+        {s.recordings.length === 0 ? (
+          <p className="muted">暂无录音。</p>
+        ) : (
+          <ol className="recs">
+            {s.recordings.map((r, i) => (
+              <RecordingItem key={r.file} rec={r} index={i} speciesZh={s.zh} />
+            ))}
+          </ol>
+        )}
+        {s.recordings.some((r) => typeof r.modelConfidence === 'number') ? (
+          <p className="fine">{AI_CHECK_NOTE}</p>
+        ) : null}
+      </section>
+
+      <div className="sp__grid">
+        <section className="sp__sec" aria-labelledby="sec-months">
+          <h2 id="sec-months">一年中的记录</h2>
+          <MonthChart months={s.months} current={monthIndex} />
+        </section>
+
+        <section className="sp__sec" aria-labelledby="sec-prov">
+          <h2 id="sec-prov">记录最多的省份</h2>
+          {s.provinces.length === 0 ? (
+            <p className="muted">暂无数据。</p>
+          ) : (
+            <ol className="provs">
+              {s.provinces.map((p) => (
+                <li key={p.name}>
+                  <span className="provs__name">{p.name}</span>
+                  <span className="provs__bar" aria-hidden="true">
+                    <span style={{ width: `${(p.count / maxProv) * 100}%` }} />
+                  </span>
+                  <span className="provs__n">{formatInt(p.count)}</span>
+                </li>
+              ))}
+            </ol>
+          )}
+          <p className="fine">数据：iNaturalist 中国境内研究级观察。同样只反映记录多少。</p>
+        </section>
+      </div>
+    </article>
+  )
+}

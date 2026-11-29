@@ -1,0 +1,93 @@
+"""SQLite 存储：BirdNET-Go 的识别记录副本 + 人工复核结果。"""
+from __future__ import annotations
+
+import sqlite3
+from datetime import datetime, timezone
+from pathlib import Path
+
+DECISIONS = ("correct", "wrong", "unsure")   # 对 / 错 / 不确定
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS detections (
+  id            INTEGER PRIMARY KEY,     -- BirdNET-Go 的 detection id
+  birdnet_sci   TEXT NOT NULL,           -- BirdNET 原始学名
+  species_id    TEXT NOT NULL,           -- bird-world 物种 id
+  sci           TEXT NOT NULL,           -- 名录学名
+  zh            TEXT,                    -- 中文名（species.json 或 BirdNET-Go 的中文俗名）
+  time          TEXT NOT NULL,           -- ISO 时间（BirdNET-Go timestamp）
+  begin_time    TEXT,
+  end_time      TEXT,
+  confidence    REAL NOT NULL,
+  clip_name     TEXT,
+  model         TEXT,
+  ingested_at   TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS detections_time ON detections(time);
+CREATE TABLE IF NOT EXISTS reviews (
+  detection_id  INTEGER PRIMARY KEY REFERENCES detections(id),
+  decision      TEXT NOT NULL CHECK (decision IN ('correct','wrong','unsure')),
+  reviewer      TEXT NOT NULL DEFAULT '站长',
+  simulated     INTEGER NOT NULL DEFAULT 0,  -- 1 = 演示用的模拟复核，不是真人听过
+  note          TEXT,
+  decided_at    TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
+"""
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def connect(path: Path | str) -> sqlite3.Connection:
+    if str(path) != ":memory:":
+        Path(path).parent.mkdir(parents=True, exist_ok=True)
+    con = sqlite3.connect(str(path), check_same_thread=False)
+    con.row_factory = sqlite3.Row
+    con.execute("PRAGMA journal_mode=WAL")
+    con.executescript(SCHEMA)
+    return con
+
+
+def upsert_detection(con: sqlite3.Connection, d: dict) -> bool:
+    """插入一条识别；已存在就跳过。返回是否新插入。"""
+    cur = con.execute(
+        """INSERT OR IGNORE INTO detections
+           (id, birdnet_sci, species_id, sci, zh, time, begin_time, end_time, confidence, clip_name, model, ingested_at)
+           VALUES (:id, :birdnet_sci, :species_id, :sci, :zh, :time, :begin_time, :end_time, :confidence,
+                   :clip_name, :model, :ingested_at)""",
+        {**d, "ingested_at": now()})
+    return cur.rowcount == 1
+
+
+def set_review(con: sqlite3.Connection, detection_id: int, decision: str, reviewer: str = "站长",
+               simulated: bool = False, note: str | None = None) -> None:
+    if decision not in DECISIONS:
+        raise ValueError(f"decision 只能是 {DECISIONS}")
+    if not con.execute("SELECT 1 FROM detections WHERE id=?", (detection_id,)).fetchone():
+        raise KeyError(detection_id)
+    con.execute(
+        """INSERT INTO reviews (detection_id, decision, reviewer, simulated, note, decided_at)
+           VALUES (?,?,?,?,?,?)
+           ON CONFLICT(detection_id) DO UPDATE SET decision=excluded.decision, reviewer=excluded.reviewer,
+             simulated=excluded.simulated, note=excluded.note, decided_at=excluded.decided_at""",
+        (detection_id, decision, reviewer, int(simulated), note, now()))
+    con.commit()
+
+
+def get_meta(con: sqlite3.Connection, key: str) -> str | None:
+    r = con.execute("SELECT value FROM meta WHERE key=?", (key,)).fetchone()
+    return r[0] if r else None
+
+
+def set_meta(con: sqlite3.Connection, key: str, value: str) -> None:
+    con.execute("INSERT INTO meta(key,value) VALUES(?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",
+                (key, value))
+    con.commit()
+
+
+def all_rows(con: sqlite3.Connection) -> list[sqlite3.Row]:
+    return con.execute(
+        """SELECT d.*, r.decision, r.reviewer, r.simulated, r.decided_at
+           FROM detections d LEFT JOIN reviews r ON r.detection_id = d.id
+           ORDER BY d.time DESC, d.id DESC""").fetchall()

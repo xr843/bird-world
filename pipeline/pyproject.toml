@@ -1,0 +1,21 @@
+[project]
+name = "bird-world-pipeline"
+version = "0.1.0"
+description = "bird-world 数据管线：物种名表、插图、鸣声录音与频谱图"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pillow>=10.0",
+    "opencc-python-reimplemented>=0.1.7",
+    "birdnet==1.6.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

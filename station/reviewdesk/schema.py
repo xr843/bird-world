@@ -1,0 +1,51 @@
+"""按 src/data/types.ts 的 StationFeed / StationDetection 校验 feed.json。
+
+types.ts 是三方共用的契约；tests/test_feed.py 会解析 types.ts，确认这里的字段表没跟它脱节。
+"""
+from __future__ import annotations
+
+from datetime import datetime
+
+# 字段名 -> (类型, 是否必填)
+STATION = {"name": (str, True), "city": (str, True), "since": (str, True), "model": (str, True),
+           "demo": (bool, False)}
+FEED = {"station": (dict, True), "generatedAt": (str, True), "detections": (list, True),
+        "speciesAccuracy": (list, True)}
+DETECTION = {"speciesId": (str, True), "sci": (str, True), "time": (str, True),
+             "confidence": ((int, float), True), "review": (str, True), "clip": (str, False)}
+ACCURACY = {"speciesId": (str, True), "confirmed": (int, True), "rejected": (int, True)}
+REVIEW_VALUES = {"confirmed", "auto"}
+
+
+class SchemaError(ValueError):
+    pass
+
+
+def _obj(o, spec: dict, where: str) -> None:
+    if not isinstance(o, dict):
+        raise SchemaError(f"{where} 应是对象")
+    extra = set(o) - set(spec)
+    if extra:
+        raise SchemaError(f"{where} 有契约外字段：{sorted(extra)}")
+    for k, (t, req) in spec.items():
+        if k not in o:
+            if req:
+                raise SchemaError(f"{where} 缺字段 {k}")
+            continue
+        if (isinstance(o[k], bool) and t is not bool) or not isinstance(o[k], t):
+            raise SchemaError(f"{where}.{k} 类型不对：{type(o[k]).__name__}")
+
+
+def validate_feed(f: dict) -> None:
+    _obj(f, FEED, "feed")
+    _obj(f["station"], STATION, "station")
+    datetime.fromisoformat(f["generatedAt"])
+    for i, d in enumerate(f["detections"]):
+        _obj(d, DETECTION, f"detections[{i}]")
+        if d["review"] not in REVIEW_VALUES:
+            raise SchemaError(f"detections[{i}].review 只能是 confirmed/auto")
+        if not 0 <= d["confidence"] <= 1:
+            raise SchemaError(f"detections[{i}].confidence 越界")
+        datetime.fromisoformat(d["time"])
+    for i, a in enumerate(f["speciesAccuracy"]):
+        _obj(a, ACCURACY, f"speciesAccuracy[{i}]")

@@ -1,0 +1,91 @@
+"""导出公开数据 public/station/feed.json（结构见 src/data/types.ts 的 StationFeed）。
+
+上墙的只有两类：人工标「对」的（review=confirmed），以及没人复核过、但满足自动放行规则的（review=auto）。
+人工标「错」或「不确定」的，一律不上墙。位置只写城市；不输出经纬度、录音设备地址等任何细节。
+"""
+from __future__ import annotations
+
+import json
+import re
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+
+from . import db
+from .rule import ReleaseRule
+
+CITY_RE = re.compile(r"^[一-鿿A-Za-z ·'-]{1,20}$")
+FINE_PLACE = re.compile(r"(区|县|镇|乡|街道|路|号|弄|村|小区|公园)$")
+
+
+class FeedError(ValueError):
+    pass
+
+
+def check_city(city: str) -> str:
+    c = (city or "").strip()
+    if not CITY_RE.match(c) or FINE_PLACE.search(c):
+        raise FeedError(f"station.city 只能写到城市一级（如「上海」），不能含数字、经纬度或更细的地名：{city!r}")
+    return c
+
+
+def species_accuracy(rows) -> list[dict]:
+    """每个物种的人工复核结果：confirmed=标「对」的条数，rejected=标「错」的条数（「不确定」不计）。"""
+    ok, bad = Counter(), Counter()
+    for r in rows:
+        if r["decision"] == "correct":
+            ok[r["species_id"]] += 1
+        elif r["decision"] == "wrong":
+            bad[r["species_id"]] += 1
+    return [{"speciesId": s, "confirmed": ok[s], "rejected": bad[s]} for s in sorted(set(ok) | set(bad))]
+
+
+def classify(row, rule: ReleaseRule) -> str | None:
+    """返回 'confirmed' / 'auto' / None（不上墙）。"""
+    d = row["decision"]
+    if d == "correct":
+        return "confirmed"
+    if d is None and rule.auto_release(row["species_id"], row["confidence"]):
+        return "auto"
+    return None
+
+
+def build_feed(con, rule: ReleaseRule, station: dict, max_detections: int = 500) -> dict:
+    rows = db.all_rows(con)
+    simulated = any(r["simulated"] for r in rows if r["decision"] is not None)
+    demo = simulated or db.get_meta(con, "demo") == "1"
+    name = station["name"]
+    if demo and "演示" not in name:
+        raise FeedError("库里有模拟复核数据，station.name 必须含「演示」才能导出")
+    dets = []
+    for r in rows:  # 已按时间倒序
+        review = classify(r, rule)
+        if review is None:
+            continue
+        dets.append({"speciesId": r["species_id"], "sci": r["sci"], "time": r["time"],
+                     "confidence": round(float(r["confidence"]), 3), "review": review})
+        if len(dets) >= max_detections:
+            break
+    return {
+        "station": {
+            "name": name,
+            "city": check_city(station["city"]),
+            "since": str(station["since"]),
+            "model": db.get_meta(con, "model") or station.get("model", ""),
+            **({"demo": True} if demo else {}),
+        },
+        "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "detections": dets,
+        "speciesAccuracy": species_accuracy(rows),
+    }
+
+
+def write_feed(feed: dict, path: Path) -> Path:
+    from .schema import validate_feed
+    validate_feed(feed)
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(feed, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(path)
+    return path

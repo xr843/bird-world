@@ -1,0 +1,6440 @@
+[
+  {
+    "id": "pycnonotus-sinensis",
+    "sci": "Pycnonotus sinensis",
+    "zh": "白头鹎",
+    "en": "Light-vented Bulbul",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Pycnonotidae",
+      "zh": "鹎科"
+    },
+    "birdnetLabels": [
+      "Pycnonotus sinensis"
+    ],
+    "inatTaxonId": 14621,
+    "months": [
+      768,
+      758,
+      929,
+      1156,
+      1336,
+      946,
+      819,
+      597,
+      554,
+      684,
+      687,
+      682
+    ],
+    "provinces": [
+      {
+        "name": "江苏",
+        "count": 1602
+      },
+      {
+        "name": "上海",
+        "count": 1172
+      },
+      {
+        "name": "浙江",
+        "count": 1161
+      },
+      {
+        "name": "广东",
+        "count": 932
+      },
+      {
+        "name": "北京",
+        "count": 863
+      },
+      {
+        "name": "山东",
+        "count": 785
+      },
+      {
+        "name": "四川",
+        "count": 554
+      },
+      {
+        "name": "河南",
+        "count": 460
+      }
+    ],
+    "chinaObs": 9916,
+    "plate": {
+      "file": "/media/plates/pycnonotus-sinensis.webp",
+      "artist": "Florent Prévost",
+      "work": "Oiseaux, voyage de La Favorite (Eydoux & Gervais)",
+      "year": "1839",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Oiseaux_(Plate_14)_(8202117797).jpg",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/pycnonotus-sinensis-1.mp3",
+        "spectrogram": "/media/spectro/pycnonotus-sinensis-1.webp",
+        "durationS": 13.0,
+        "license": "cc-by-nc",
+        "author": "cgyo",
+        "sourceUrl": "https://www.inaturalist.org/observations/296726303",
+        "place": "江苏",
+        "month": 7,
+        "modelConfidence": 0.93
+      },
+      {
+        "file": "/media/audio/pycnonotus-sinensis-2.mp3",
+        "spectrogram": "/media/spectro/pycnonotus-sinensis-2.webp",
+        "durationS": 10.9,
+        "license": "cc-by-nc",
+        "author": "sajibbiswas",
+        "sourceUrl": "https://www.inaturalist.org/observations/406896636",
+        "place": "江苏",
+        "month": 10,
+        "modelConfidence": 0.92
+      },
+      {
+        "file": "/media/audio/pycnonotus-sinensis-3.mp3",
+        "spectrogram": "/media/spectro/pycnonotus-sinensis-3.webp",
+        "durationS": 13.2,
+        "license": "cc-by",
+        "author": "zinogre",
+        "sourceUrl": "https://www.inaturalist.org/observations/66110675",
+        "place": "上海",
+        "month": 12,
+        "modelConfidence": 0.85
+      }
+    ]
+  },
+  {
+    "id": "passer-montanus",
+    "sci": "Passer montanus",
+    "zh": "麻雀",
+    "en": "Eurasian Tree Sparrow",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Passeridae",
+      "zh": "雀科"
+    },
+    "birdnetLabels": [
+      "Passer montanus"
+    ],
+    "inatTaxonId": 13851,
+    "months": [
+      532,
+      568,
+      557,
+      669,
+      951,
+      774,
+      816,
+      630,
+      479,
+      573,
+      564,
+      475
+    ],
+    "provinces": [
+      {
+        "name": "北京",
+        "count": 1206
+      },
+      {
+        "name": "江苏",
+        "count": 870
+      },
+      {
+        "name": "山东",
+        "count": 666
+      },
+      {
+        "name": "上海",
+        "count": 633
+      },
+      {
+        "name": "浙江",
+        "count": 595
+      },
+      {
+        "name": "广东",
+        "count": 467
+      },
+      {
+        "name": "河南",
+        "count": 443
+      },
+      {
+        "name": "福建",
+        "count": 247
+      }
+    ],
+    "chinaObs": 7588,
+    "plate": {
+      "file": "/media/plates/passer-montanus.webp",
+      "artist": "Magnus, Wilhelm & Ferdinand von Wright",
+      "work": "Svenska Fåglar",
+      "year": "1828–1838",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00070.jpg",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/passer-montanus-1.mp3",
+        "spectrogram": "/media/spectro/passer-montanus-1.webp",
+        "durationS": 3.0,
+        "license": "cc-by-nc",
+        "author": "quyksilver",
+        "sourceUrl": "https://www.inaturalist.org/observations/284780778",
+        "place": "江苏",
+        "month": 5,
+        "modelConfidence": 0.92
+      },
+      {
+        "file": "/media/audio/passer-montanus-2.mp3",
+        "spectrogram": "/media/spectro/passer-montanus-2.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "islander_iskander",
+        "sourceUrl": "https://www.inaturalist.org/observations/192268997",
+        "place": "浙江",
+        "month": 11,
+        "modelConfidence": 0.91
+      },
+      {
+        "file": "/media/audio/passer-montanus-3.mp3",
+        "spectrogram": "/media/spectro/passer-montanus-3.webp",
+        "durationS": 18.3,
+        "license": "cc-by-nc",
+        "author": "vhdvhd",
+        "sourceUrl": "https://www.inaturalist.org/observations/412905421",
+        "place": "浙江",
+        "month": 11,
+        "modelConfidence": 0.89
+      }
+    ]
+  },
+  {
+    "id": "spilopelia-chinensis",
+    "sci": "Spilopelia chinensis",
+    "zh": "珠颈斑鸠",
+    "en": "Spotted Dove",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Columbiformes",
+      "zh": "鸽形目"
+    },
+    "family": {
+      "sci": "Columbidae",
+      "zh": "鸠鸽科"
+    },
+    "birdnetLabels": [
+      "Spilopelia chinensis",
+      "Streptopelia chinensis"
+    ],
+    "inatTaxonId": 1455918,
+    "months": [
+      702,
+      603,
+      690,
+      733,
+      670,
+      475,
+      498,
+      441,
+      613,
+      629,
+      573,
+      525
+    ],
+    "provinces": [
+      {
+        "name": "江苏",
+        "count": 1223
+      },
+      {
+        "name": "上海",
+        "count": 1215
+      },
+      {
+        "name": "北京",
+        "count": 787
+      },
+      {
+        "name": "浙江",
+        "count": 731
+      },
+      {
+        "name": "广东",
+        "count": 602
+      },
+      {
+        "name": "四川",
+        "count": 361
+      },
+      {
+        "name": "河南",
+        "count": 357
+      },
+      {
+        "name": "山东",
+        "count": 311
+      }
+    ],
+    "chinaObs": 7152,
+    "plate": {
+      "file": "/media/plates/spilopelia-chinensis.webp",
+      "artist": "Pauline Knip",
+      "work": "Les Pigeons (with C. J. Temminck)",
+      "year": "1808–1811",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://archive.org/details/pigeons00temm/page/n250",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/spilopelia-chinensis-1.mp3",
+        "spectrogram": "/media/spectro/spilopelia-chinensis-1.webp",
+        "durationS": 10.4,
+        "license": "cc-by-nc",
+        "author": "xhttttttt",
+        "sourceUrl": "https://www.inaturalist.org/observations/339133681",
+        "place": "江苏",
+        "month": 2,
+        "modelConfidence": 0.87
+      },
+      {
+        "file": "/media/audio/spilopelia-chinensis-2.mp3",
+        "spectrogram": "/media/spectro/spilopelia-chinensis-2.webp",
+        "durationS": 8.5,
+        "license": "cc-by-nc",
+        "author": "campbellfmh",
+        "sourceUrl": "https://www.inaturalist.org/observations/376730904",
+        "place": "江苏",
+        "month": 6,
+        "modelConfidence": 0.88
+      },
+      {
+        "file": "/media/audio/spilopelia-chinensis-3.mp3",
+        "spectrogram": "/media/spectro/spilopelia-chinensis-3.webp",
+        "durationS": 15.7,
+        "license": "cc-by-nc",
+        "author": "islander_iskander",
+        "sourceUrl": "https://www.inaturalist.org/observations/188957738",
+        "place": "浙江",
+        "month": 10,
+        "modelConfidence": 0.84
+      }
+    ],
+    "nameNote": "BirdNET 标签里写作 Streptopelia chinensis（旧名或同义名）。"
+  },
+  {
+    "id": "pica-serica",
+    "sci": "Pica serica",
+    "zh": "喜鹊",
+    "en": "Oriental Magpie",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Corvidae",
+      "zh": "鸦科"
+    },
+    "birdnetLabels": [
+      "Pica serica"
+    ],
+    "inatTaxonId": 827401,
+    "months": [
+      613,
+      664,
+      659,
+      671,
+      707,
+      491,
+      440,
+      348,
+      442,
+      715,
+      673,
+      515
+    ],
+    "provinces": [
+      {
+        "name": "北京",
+        "count": 1535
+      },
+      {
+        "name": "江苏",
+        "count": 1375
+      },
+      {
+        "name": "山东",
+        "count": 904
+      },
+      {
+        "name": "上海",
+        "count": 419
+      },
+      {
+        "name": "浙江",
+        "count": 417
+      },
+      {
+        "name": "河南",
+        "count": 383
+      },
+      {
+        "name": "广东",
+        "count": 141
+      },
+      {
+        "name": "河北",
+        "count": 136
+      }
+    ],
+    "chinaObs": 6938,
+    "plate": {
+      "file": "/media/plates/pica-serica.webp",
+      "artist": "Yu Sheng, Zhang Weibang",
+      "work": "Niaopu (Manual of Birds), Qing court album",
+      "year": "1750–1761",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://digitalarchive.npm.gov.tw/Collection/Detail/12253?dep=P",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/pica-serica-1.mp3",
+        "spectrogram": "/media/spectro/pica-serica-1.webp",
+        "durationS": 3.0,
+        "license": "cc-by-nc",
+        "author": "quyksilver",
+        "sourceUrl": "https://www.inaturalist.org/observations/284780762",
+        "place": "江苏",
+        "month": 5,
+        "modelConfidence": 0.96
+      },
+      {
+        "file": "/media/audio/pica-serica-2.mp3",
+        "spectrogram": "/media/spectro/pica-serica-2.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "islander_iskander",
+        "sourceUrl": "https://www.inaturalist.org/observations/257905466",
+        "place": "浙江",
+        "month": 1,
+        "modelConfidence": 0.95
+      },
+      {
+        "file": "/media/audio/pica-serica-3.mp3",
+        "spectrogram": "/media/spectro/pica-serica-3.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "cgyo",
+        "sourceUrl": "https://www.inaturalist.org/observations/258197255",
+        "place": "江苏",
+        "month": 1,
+        "modelConfidence": 0.96
+      }
+    ]
+  },
+  {
+    "id": "turdus-mandarinus",
+    "sci": "Turdus mandarinus",
+    "zh": "乌鸫",
+    "en": "Chinese Blackbird",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Turdidae",
+      "zh": "鸫科"
+    },
+    "birdnetLabels": [
+      "Turdus mandarinus",
+      "Turdus merula"
+    ],
+    "inatTaxonId": 472778,
+    "months": [
+      589,
+      628,
+      781,
+      867,
+      1097,
+      729,
+      454,
+      297,
+      297,
+      294,
+      340,
+      418
+    ],
+    "provinces": [
+      {
+        "name": "江苏",
+        "count": 1137
+      },
+      {
+        "name": "上海",
+        "count": 1037
+      },
+      {
+        "name": "北京",
+        "count": 889
+      },
+      {
+        "name": "广东",
+        "count": 786
+      },
+      {
+        "name": "浙江",
+        "count": 784
+      },
+      {
+        "name": "山东",
+        "count": 281
+      },
+      {
+        "name": "福建",
+        "count": 279
+      },
+      {
+        "name": "河南",
+        "count": 264
+      }
+    ],
+    "chinaObs": 6791,
+    "plate": null,
+    "recordings": [
+      {
+        "file": "/media/audio/turdus-mandarinus-1.mp3",
+        "spectrogram": "/media/spectro/turdus-mandarinus-1.webp",
+        "durationS": 11.9,
+        "license": "cc-by",
+        "author": "lynxisme",
+        "sourceUrl": "https://www.inaturalist.org/observations/205281613",
+        "place": "上海",
+        "month": 4,
+        "modelConfidence": 0.81
+      },
+      {
+        "file": "/media/audio/turdus-mandarinus-2.mp3",
+        "spectrogram": "/media/spectro/turdus-mandarinus-2.webp",
+        "durationS": 17.8,
+        "license": "cc-by-nc",
+        "author": "sajibbiswas",
+        "sourceUrl": "https://www.inaturalist.org/observations/340422287",
+        "place": "江苏",
+        "month": 2,
+        "modelConfidence": 0.94
+      },
+      {
+        "file": "/media/audio/turdus-mandarinus-3.mp3",
+        "spectrogram": "/media/spectro/turdus-mandarinus-3.webp",
+        "durationS": 19.3,
+        "license": "cc-by-nc",
+        "author": "amarzee",
+        "sourceUrl": "https://www.inaturalist.org/observations/261100537",
+        "place": "江苏",
+        "month": 2,
+        "modelConfidence": 0.65
+      }
+    ],
+    "nameNote": "BirdNET 标签里写作 Turdus merula（旧名或同义名）。"
+  },
+  {
+    "id": "motacilla-alba",
+    "sci": "Motacilla alba",
+    "zh": "白鹡鸰",
+    "en": "White Wagtail",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Motacillidae",
+      "zh": "鹡鸰科"
+    },
+    "birdnetLabels": [
+      "Motacilla alba"
+    ],
+    "inatTaxonId": 13695,
+    "months": [
+      660,
+      633,
+      645,
+      629,
+      582,
+      462,
+      430,
+      386,
+      440,
+      592,
+      636,
+      604
+    ],
+    "provinces": [
+      {
+        "name": "广东",
+        "count": 899
+      },
+      {
+        "name": "浙江",
+        "count": 875
+      },
+      {
+        "name": "江苏",
+        "count": 548
+      },
+      {
+        "name": "四川",
+        "count": 530
+      },
+      {
+        "name": "上海",
+        "count": 440
+      },
+      {
+        "name": "云南",
+        "count": 399
+      },
+      {
+        "name": "山东",
+        "count": 281
+      },
+      {
+        "name": "福建",
+        "count": 276
+      }
+    ],
+    "chinaObs": 6699,
+    "plate": {
+      "file": "/media/plates/motacilla-alba.webp",
+      "artist": "John Gould",
+      "work": "The Birds of Europe",
+      "year": "1832–1837",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIWhite-winged_Wagtail.jpg",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/motacilla-alba-1.mp3",
+        "spectrogram": "/media/spectro/motacilla-alba-1.webp",
+        "durationS": 7.2,
+        "license": "cc-by-nc",
+        "author": "jsmith03",
+        "sourceUrl": "https://www.inaturalist.org/observations/108251108",
+        "place": "广东",
+        "month": 3,
+        "modelConfidence": 0.9
+      },
+      {
+        "file": "/media/audio/motacilla-alba-2.mp3",
+        "spectrogram": "/media/spectro/motacilla-alba-2.webp",
+        "durationS": 3.0,
+        "license": "cc-by-nc",
+        "author": "quyksilver",
+        "sourceUrl": "https://www.inaturalist.org/observations/284780004",
+        "place": "江苏",
+        "month": 5,
+        "modelConfidence": 0.88
+      },
+      {
+        "file": "/media/audio/motacilla-alba-3.mp3",
+        "spectrogram": "/media/spectro/motacilla-alba-3.webp",
+        "durationS": 7.1,
+        "license": "cc-by-nc",
+        "author": "cxymm",
+        "sourceUrl": "https://www.inaturalist.org/observations/410213047",
+        "place": "浙江",
+        "month": 10,
+        "modelConfidence": 0.9
+      }
+    ]
+  },
+  {
+    "id": "copsychus-saularis",
+    "sci": "Copsychus saularis",
+    "zh": "鹊鸲",
+    "en": "Oriental Magpie-Robin",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Muscicapidae",
+      "zh": "鹟科"
+    },
+    "birdnetLabels": [
+      "Copsychus saularis"
+    ],
+    "inatTaxonId": 204491,
+    "months": [
+      543,
+      485,
+      522,
+      521,
+      566,
+      493,
+      571,
+      422,
+      404,
+      647,
+      691,
+      505
+    ],
+    "provinces": [
+      {
+        "name": "广东",
+        "count": 1510
+      },
+      {
+        "name": "上海",
+        "count": 916
+      },
+      {
+        "name": "浙江",
+        "count": 872
+      },
+      {
+        "name": "江苏",
+        "count": 677
+      },
+      {
+        "name": "福建",
+        "count": 435
+      },
+      {
+        "name": "云南",
+        "count": 352
+      },
+      {
+        "name": "四川",
+        "count": 308
+      },
+      {
+        "name": "海南",
+        "count": 265
+      }
+    ],
+    "chinaObs": 6370,
+    "plate": {
+      "file": "/media/plates/copsychus-saularis.webp",
+      "artist": "John Gould, H. C. Richter, William Hart",
+      "work": "The Birds of Asia",
+      "year": "1850–1883",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://archive.org/details/BirdsAsiaJohnGoIIIGoul/page/n103",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/copsychus-saularis-1.mp3",
+        "spectrogram": "/media/spectro/copsychus-saularis-1.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "campbellfmh",
+        "sourceUrl": "https://www.inaturalist.org/observations/414333754",
+        "place": "江苏",
+        "month": 10,
+        "modelConfidence": 0.94
+      },
+      {
+        "file": "/media/audio/copsychus-saularis-2.mp3",
+        "spectrogram": "/media/spectro/copsychus-saularis-2.webp",
+        "durationS": 10.5,
+        "license": "cc-by-nc",
+        "author": "demonishia",
+        "sourceUrl": "https://www.inaturalist.org/observations/278002005",
+        "place": "上海",
+        "month": 4,
+        "modelConfidence": 0.94
+      },
+      {
+        "file": "/media/audio/copsychus-saularis-3.mp3",
+        "spectrogram": "/media/spectro/copsychus-saularis-3.webp",
+        "durationS": 12.0,
+        "license": "cc-by-nc",
+        "author": "dytiscidae_wang",
+        "sourceUrl": "https://www.inaturalist.org/observations/201337879",
+        "place": "上海",
+        "month": 3,
+        "modelConfidence": 0.87
+      }
+    ]
+  },
+  {
+    "id": "nycticorax-nycticorax",
+    "sci": "Nycticorax nycticorax",
+    "zh": "夜鹭",
+    "en": "Black-crowned Night Heron",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Pelecaniformes",
+      "zh": "鹈形目"
+    },
+    "family": {
+      "sci": "Ardeidae",
+      "zh": "鹭科"
+    },
+    "birdnetLabels": [
+      "Nycticorax nycticorax"
+    ],
+    "inatTaxonId": 4981,
+    "months": [
+      370,
+      264,
+      308,
+      641,
+      910,
+      831,
+      691,
+      448,
+      494,
+      490,
+      371,
+      313
+    ],
+    "provinces": [
+      {
+        "name": "上海",
+        "count": 1141
+      },
+      {
+        "name": "浙江",
+        "count": 928
+      },
+      {
+        "name": "江苏",
+        "count": 910
+      },
+      {
+        "name": "广东",
+        "count": 685
+      },
+      {
+        "name": "北京",
+        "count": 512
+      },
+      {
+        "name": "四川",
+        "count": 400
+      },
+      {
+        "name": "山东",
+        "count": 338
+      },
+      {
+        "name": "福建",
+        "count": 251
+      }
+    ],
+    "chinaObs": 6131,
+    "plate": {
+      "file": "/media/plates/nycticorax-nycticorax.webp",
+      "artist": "John Gould",
+      "work": "The Birds of Europe",
+      "year": "1832–1837",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVCommon_Night_Heron.jpg",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/nycticorax-nycticorax-1.mp3",
+        "spectrogram": "/media/spectro/nycticorax-nycticorax-1.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "wsowls",
+        "sourceUrl": "https://www.inaturalist.org/observations/271722726",
+        "place": "山东",
+        "month": 4,
+        "modelConfidence": 0.92
+      },
+      {
+        "file": "/media/audio/nycticorax-nycticorax-2.mp3",
+        "spectrogram": "/media/spectro/nycticorax-nycticorax-2.webp",
+        "durationS": 6.2,
+        "license": "cc-by-nc",
+        "author": "campbellfmh",
+        "sourceUrl": "https://www.inaturalist.org/observations/414331966",
+        "place": "江苏",
+        "month": 10,
+        "modelConfidence": 0.92
+      },
+      {
+        "file": "/media/audio/nycticorax-nycticorax-3.mp3",
+        "spectrogram": "/media/spectro/nycticorax-nycticorax-3.webp",
+        "durationS": 8.8,
+        "license": "cc-by-nc",
+        "author": "aermazi",
+        "sourceUrl": "https://www.inaturalist.org/observations/286754154",
+        "place": "山东",
+        "month": 6,
+        "modelConfidence": 0.91
+      }
+    ]
+  },
+  {
+    "id": "tachybaptus-ruficollis",
+    "sci": "Tachybaptus ruficollis",
+    "zh": "小䴙䴘",
+    "en": "Little Grebe",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Podicipediformes",
+      "zh": "䴙䴘目"
+    },
+    "family": {
+      "sci": "Podicipedidae",
+      "zh": "䴙䴘科"
+    },
+    "birdnetLabels": [
+      "Tachybaptus ruficollis"
+    ],
+    "inatTaxonId": 4237,
+    "months": [
+      593,
+      596,
+      518,
+      411,
+      433,
+      370,
+      320,
+      261,
+      386,
+      543,
+      526,
+      519
+    ],
+    "provinces": [
+      {
+        "name": "江苏",
+        "count": 841
+      },
+      {
+        "name": "浙江",
+        "count": 824
+      },
+      {
+        "name": "北京",
+        "count": 744
+      },
+      {
+        "name": "上海",
+        "count": 502
+      },
+      {
+        "name": "广东",
+        "count": 406
+      },
+      {
+        "name": "山东",
+        "count": 355
+      },
+      {
+        "name": "河南",
+        "count": 331
+      },
+      {
+        "name": "云南",
+        "count": 238
+      }
+    ],
+    "chinaObs": 5476,
+    "plate": {
+      "file": "/media/plates/tachybaptus-ruficollis.webp",
+      "artist": "John Gould",
+      "work": "The Birds of Europe",
+      "year": "1832–1837",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeVLittle_Grebe.jpg",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/tachybaptus-ruficollis-1.mp3",
+        "spectrogram": "/media/spectro/tachybaptus-ruficollis-1.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "islander_iskander",
+        "sourceUrl": "https://www.inaturalist.org/observations/253476057",
+        "place": "浙江",
+        "month": 11,
+        "modelConfidence": 0.94
+      },
+      {
+        "file": "/media/audio/tachybaptus-ruficollis-2.mp3",
+        "spectrogram": "/media/spectro/tachybaptus-ruficollis-2.webp",
+        "durationS": 3.7,
+        "license": "cc-by",
+        "author": "zinogre",
+        "sourceUrl": "https://www.inaturalist.org/observations/74320952",
+        "place": "河南",
+        "month": 4,
+        "modelConfidence": 0.91
+      }
+    ]
+  },
+  {
+    "id": "phoenicurus-auroreus",
+    "sci": "Phoenicurus auroreus",
+    "zh": "北红尾鸲",
+    "en": "Daurian Redstart",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Muscicapidae",
+      "zh": "鹟科"
+    },
+    "birdnetLabels": [
+      "Phoenicurus auroreus"
+    ],
+    "inatTaxonId": 12993,
+    "months": [
+      732,
+      591,
+      654,
+      335,
+      303,
+      297,
+      235,
+      112,
+      126,
+      573,
+      789,
+      576
+    ],
+    "provinces": [
+      {
+        "name": "浙江",
+        "count": 736
+      },
+      {
+        "name": "北京",
+        "count": 689
+      },
+      {
+        "name": "山东",
+        "count": 451
+      },
+      {
+        "name": "上海",
+        "count": 445
+      },
+      {
+        "name": "江苏",
+        "count": 439
+      },
+      {
+        "name": "广东",
+        "count": 324
+      },
+      {
+        "name": "福建",
+        "count": 290
+      },
+      {
+        "name": "四川",
+        "count": 242
+      }
+    ],
+    "chinaObs": 5323,
+    "plate": {
+      "file": "/media/plates/phoenicurus-auroreus.webp",
+      "artist": "Philipp Franz von Siebold, Coenraad Jacob Temminck, Hermann Schlegel (eds.)",
+      "work": "Fauna Japonica, Aves",
+      "year": "1844–1850",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://archive.org/details/faunajaponicasi4sieb/page/n220/mode/1up",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/phoenicurus-auroreus-1.mp3",
+        "spectrogram": "/media/spectro/phoenicurus-auroreus-1.webp",
+        "durationS": 18.5,
+        "license": "cc-by-nc",
+        "author": "kbbl",
+        "sourceUrl": "https://www.inaturalist.org/observations/412373802",
+        "place": "云南",
+        "month": 10,
+        "modelConfidence": 0.98
+      },
+      {
+        "file": "/media/audio/phoenicurus-auroreus-2.mp3",
+        "spectrogram": "/media/spectro/phoenicurus-auroreus-2.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "amuro33",
+        "sourceUrl": "https://www.inaturalist.org/observations/274662379",
+        "place": "山东",
+        "month": 4,
+        "modelConfidence": 0.82
+      },
+      {
+        "file": "/media/audio/phoenicurus-auroreus-3.mp3",
+        "spectrogram": "/media/spectro/phoenicurus-auroreus-3.webp",
+        "durationS": 13.8,
+        "license": "cc-by-nc",
+        "author": "wresy",
+        "sourceUrl": "https://www.inaturalist.org/observations/248044313",
+        "place": "北京",
+        "month": 10,
+        "modelConfidence": 0.92
+      }
+    ]
+  },
+  {
+    "id": "gallinula-chloropus",
+    "sci": "Gallinula chloropus",
+    "zh": "黑水鸡",
+    "en": "Eurasian Moorhen",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Gruiformes",
+      "zh": "鹤形目"
+    },
+    "family": {
+      "sci": "Rallidae",
+      "zh": "秧鸡科"
+    },
+    "birdnetLabels": [
+      "Gallinula chloropus"
+    ],
+    "inatTaxonId": 201282,
+    "months": [
+      480,
+      540,
+      512,
+      401,
+      571,
+      469,
+      394,
+      337,
+      351,
+      385,
+      399,
+      356
+    ],
+    "provinces": [
+      {
+        "name": "江苏",
+        "count": 893
+      },
+      {
+        "name": "浙江",
+        "count": 738
+      },
+      {
+        "name": "北京",
+        "count": 586
+      },
+      {
+        "name": "广东",
+        "count": 451
+      },
+      {
+        "name": "山东",
+        "count": 406
+      },
+      {
+        "name": "上海",
+        "count": 392
+      },
+      {
+        "name": "河南",
+        "count": 271
+      },
+      {
+        "name": "云南",
+        "count": 225
+      }
+    ],
+    "chinaObs": 5195,
+    "plate": {
+      "file": "/media/plates/gallinula-chloropus.webp",
+      "artist": "John Gould",
+      "work": "The Birds of Europe",
+      "year": "1832–1837",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVCommon_Gallinule.jpg",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/gallinula-chloropus-1.mp3",
+        "spectrogram": "/media/spectro/gallinula-chloropus-1.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "antongsky",
+        "sourceUrl": "https://www.inaturalist.org/observations/260564975",
+        "place": "浙江",
+        "month": 5,
+        "modelConfidence": 0.95
+      },
+      {
+        "file": "/media/audio/gallinula-chloropus-2.mp3",
+        "spectrogram": "/media/spectro/gallinula-chloropus-2.webp",
+        "durationS": 14.9,
+        "license": "cc-by-nc",
+        "author": "jxxzlip",
+        "sourceUrl": "https://www.inaturalist.org/observations/319525935",
+        "place": "湖北",
+        "month": 10,
+        "modelConfidence": 0.96
+      },
+      {
+        "file": "/media/audio/gallinula-chloropus-3.mp3",
+        "spectrogram": "/media/spectro/gallinula-chloropus-3.webp",
+        "durationS": 16.2,
+        "license": "cc-by-nc",
+        "author": "wresy",
+        "sourceUrl": "https://www.inaturalist.org/observations/293362151",
+        "place": "北京",
+        "month": 6,
+        "modelConfidence": 0.92
+      }
+    ]
+  },
+  {
+    "id": "lanius-schach",
+    "sci": "Lanius schach",
+    "zh": "棕背伯劳",
+    "en": "Long-tailed Shrike",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Laniidae",
+      "zh": "伯劳科"
+    },
+    "birdnetLabels": [
+      "Lanius schach"
+    ],
+    "inatTaxonId": 12035,
+    "months": [
+      636,
+      519,
+      342,
+      266,
+      404,
+      331,
+      323,
+      435,
+      394,
+      451,
+      540,
+      517
+    ],
+    "provinces": [
+      {
+        "name": "上海",
+        "count": 800
+      },
+      {
+        "name": "浙江",
+        "count": 706
+      },
+      {
+        "name": "广东",
+        "count": 691
+      },
+      {
+        "name": "江苏",
+        "count": 689
+      },
+      {
+        "name": "福建",
+        "count": 251
+      },
+      {
+        "name": "海南",
+        "count": 248
+      },
+      {
+        "name": "云南",
+        "count": 230
+      },
+      {
+        "name": "江西",
+        "count": 222
+      }
+    ],
+    "chinaObs": 5158,
+    "plate": {
+      "file": "/media/plates/lanius-schach.webp",
+      "artist": "William Swainson",
+      "work": "A Fasciculus of the Birds of China (G. R. Gray)",
+      "year": "1871",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://archive.org/details/fasciculusbirds00gray/page/n20/mode/1up",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/lanius-schach-1.mp3",
+        "spectrogram": "/media/spectro/lanius-schach-1.webp",
+        "durationS": 4.1,
+        "license": "cc-by-nc",
+        "author": "hugo-sun",
+        "sourceUrl": "https://www.inaturalist.org/observations/391332669",
+        "place": "上海",
+        "month": 8,
+        "modelConfidence": 0.63
+      },
+      {
+        "file": "/media/audio/lanius-schach-2.mp3",
+        "spectrogram": "/media/spectro/lanius-schach-2.webp",
+        "durationS": 8.4,
+        "license": "cc-by-nc",
+        "author": "haji-human",
+        "sourceUrl": "https://www.inaturalist.org/observations/301789894",
+        "place": "上海",
+        "month": 7,
+        "modelConfidence": 0.66
+      },
+      {
+        "file": "/media/audio/lanius-schach-3.mp3",
+        "spectrogram": "/media/spectro/lanius-schach-3.webp",
+        "durationS": 11.3,
+        "license": "cc-by",
+        "author": "richardlitt",
+        "sourceUrl": "https://www.inaturalist.org/observations/417411541",
+        "place": "福建",
+        "month": 11,
+        "modelConfidence": 0.3
+      }
+    ]
+  },
+  {
+    "id": "cyanopica-cyanus",
+    "sci": "Cyanopica cyanus",
+    "zh": "灰喜鹊",
+    "en": "Azure-winged Magpie",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Corvidae",
+      "zh": "鸦科"
+    },
+    "birdnetLabels": [
+      "Cyanopica cyanus"
+    ],
+    "inatTaxonId": 72785,
+    "months": [
+      304,
+      318,
+      298,
+      346,
+      539,
+      540,
+      413,
+      291,
+      336,
+      495,
+      415,
+      316
+    ],
+    "provinces": [
+      {
+        "name": "北京",
+        "count": 1093
+      },
+      {
+        "name": "江苏",
+        "count": 703
+      },
+      {
+        "name": "上海",
+        "count": 484
+      },
+      {
+        "name": "山东",
+        "count": 416
+      },
+      {
+        "name": "河南",
+        "count": 375
+      },
+      {
+        "name": "陕西",
+        "count": 227
+      },
+      {
+        "name": "湖北",
+        "count": 223
+      },
+      {
+        "name": "安徽",
+        "count": 134
+      }
+    ],
+    "chinaObs": 4611,
+    "plate": {
+      "file": "/media/plates/cyanopica-cyanus.webp",
+      "artist": "Philipp Franz von Siebold, Coenraad Jacob Temminck, Hermann Schlegel (eds.)",
+      "work": "Fauna Japonica, Aves",
+      "year": "1844–1850",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://archive.org/details/faunajaponicasi4sieb/page/n270/mode/1up",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/cyanopica-cyanus-1.mp3",
+        "spectrogram": "/media/spectro/cyanopica-cyanus-1.webp",
+        "durationS": 13.3,
+        "license": "cc-by-nc",
+        "author": "kolong",
+        "sourceUrl": "https://www.inaturalist.org/observations/415801263",
+        "place": "上海",
+        "month": 11,
+        "modelConfidence": 0.94
+      },
+      {
+        "file": "/media/audio/cyanopica-cyanus-2.mp3",
+        "spectrogram": "/media/spectro/cyanopica-cyanus-2.webp",
+        "durationS": 10.0,
+        "license": "cc-by-nc",
+        "author": "josieposy",
+        "sourceUrl": "https://www.inaturalist.org/observations/409350415",
+        "place": "上海",
+        "month": 10,
+        "modelConfidence": 0.84
+      },
+      {
+        "file": "/media/audio/cyanopica-cyanus-3.mp3",
+        "spectrogram": "/media/spectro/cyanopica-cyanus-3.webp",
+        "durationS": 11.4,
+        "license": "cc-by-nc",
+        "author": "jsmith03",
+        "sourceUrl": "https://www.inaturalist.org/observations/132529185",
+        "place": "河南",
+        "month": 8,
+        "modelConfidence": 0.88
+      }
+    ]
+  },
+  {
+    "id": "parus-minor",
+    "sci": "Parus minor",
+    "zh": "大山雀",
+    "en": "Japanese Tit",
+    "zhSource": "中国观鸟年报-中国鸟类名录 v10.0",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Paridae",
+      "zh": "山雀科"
+    },
+    "birdnetLabels": [
+      "Parus minor",
+      "Parus cinereus"
+    ],
+    "inatTaxonId": 339691,
+    "months": [
+      501,
+      524,
+      511,
+      408,
+      374,
+      215,
+      181,
+      124,
+      218,
+      305,
+      373,
+      388
+    ],
+    "provinces": [
+      {
+        "name": "浙江",
+        "count": 801
+      },
+      {
+        "name": "广东",
+        "count": 492
+      },
+      {
+        "name": "北京",
+        "count": 426
+      },
+      {
+        "name": "江苏",
+        "count": 340
+      },
+      {
+        "name": "山东",
+        "count": 273
+      },
+      {
+        "name": "上海",
+        "count": 257
+      },
+      {
+        "name": "福建",
+        "count": 162
+      },
+      {
+        "name": "贵州",
+        "count": 155
+      }
+    ],
+    "chinaObs": 4122,
+    "plate": {
+      "file": "/media/plates/parus-minor.webp",
+      "artist": "John Gould, H. C. Richter, William Hart",
+      "work": "The Birds of Asia",
+      "year": "1850–1883",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://archive.org/details/BirdsAsiaJohnGoIIGoul/page/n231",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/parus-minor-1.mp3",
+        "spectrogram": "/media/spectro/parus-minor-1.webp",
+        "durationS": 9.2,
+        "license": "cc-by-nc",
+        "author": "robinhan",
+        "sourceUrl": "https://www.inaturalist.org/observations/345620844",
+        "place": "浙江",
+        "month": 3,
+        "modelConfidence": 0.78
+      },
+      {
+        "file": "/media/audio/parus-minor-2.mp3",
+        "spectrogram": "/media/spectro/parus-minor-2.webp",
+        "durationS": 10.8,
+        "license": "cc-by-nc",
+        "author": "xhttttttt",
+        "sourceUrl": "https://www.inaturalist.org/observations/407484115",
+        "place": "浙江",
+        "month": 10,
+        "modelConfidence": 0.72
+      },
+      {
+        "file": "/media/audio/parus-minor-3.mp3",
+        "spectrogram": "/media/spectro/parus-minor-3.webp",
+        "durationS": 19.5,
+        "license": "cc-by-nc",
+        "author": "rainbowlkc",
+        "sourceUrl": "https://www.inaturalist.org/observations/278928400",
+        "place": "浙江",
+        "month": 5,
+        "modelConfidence": 0.7
+      }
+    ],
+    "nameNote": "iNaturalist 没有把本种单列，而是并入 Parus cinereus（iNaturalist 编号 339691，中文名同为「大山雀」），所以本页的月份、省份统计和录音都来自这个合并类群，其中可能混有西南、华南的苍背山雀 Parus cinereus。BirdNET 2.4 写作 Parus minor，3.0 没有 Parus minor，东亚的大山雀并在 Parus cinereus 下。本种旧称「远东山雀」，中国观鸟年报名录 v10.0 已恢复为「大山雀」。"
+  },
+  {
+    "id": "fulica-atra",
+    "sci": "Fulica atra",
+    "zh": "白骨顶",
+    "en": "Eurasian Coot",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Gruiformes",
+      "zh": "鹤形目"
+    },
+    "family": {
+      "sci": "Rallidae",
+      "zh": "秧鸡科"
+    },
+    "birdnetLabels": [
+      "Fulica atra"
+    ],
+    "inatTaxonId": 482,
+    "months": [
+      662,
+      632,
+      385,
+      224,
+      190,
+      167,
+      166,
+      117,
+      91,
+      233,
+      311,
+      427
+    ],
+    "provinces": [
+      {
+        "name": "江苏",
+        "count": 806
+      },
+      {
+        "name": "北京",
+        "count": 629
+      },
+      {
+        "name": "山东",
+        "count": 408
+      },
+      {
+        "name": "浙江",
+        "count": 275
+      },
+      {
+        "name": "上海",
+        "count": 208
+      },
+      {
+        "name": "云南",
+        "count": 188
+      },
+      {
+        "name": "河南",
+        "count": 156
+      },
+      {
+        "name": "四川",
+        "count": 93
+      }
+    ],
+    "chinaObs": 3605,
+    "plate": {
+      "file": "/media/plates/fulica-atra.webp",
+      "artist": "John Gould",
+      "work": "The Birds of Europe",
+      "year": "1832–1837",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVCoot.jpg",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/fulica-atra-1.mp3",
+        "spectrogram": "/media/spectro/fulica-atra-1.webp",
+        "durationS": 9.5,
+        "license": "cc-by-nc",
+        "author": "terrytownshend",
+        "sourceUrl": "https://www.inaturalist.org/observations/261828422",
+        "place": "北京",
+        "month": 4,
+        "modelConfidence": 0.92
+      },
+      {
+        "file": "/media/audio/fulica-atra-2.mp3",
+        "spectrogram": "/media/spectro/fulica-atra-2.webp",
+        "durationS": 16.3,
+        "license": "cc-by-nc",
+        "author": "smalltown_huang",
+        "sourceUrl": "https://www.inaturalist.org/observations/265140460",
+        "place": "浙江",
+        "month": 2,
+        "modelConfidence": 0.93
+      },
+      {
+        "file": "/media/audio/fulica-atra-3.mp3",
+        "spectrogram": "/media/spectro/fulica-atra-3.webp",
+        "durationS": 7.4,
+        "license": "cc-by-nc",
+        "author": "kat717",
+        "sourceUrl": "https://www.inaturalist.org/observations/151297595",
+        "place": "北京",
+        "month": 3,
+        "modelConfidence": 0.81
+      }
+    ]
+  },
+  {
+    "id": "acridotheres-cristatellus",
+    "sci": "Acridotheres cristatellus",
+    "zh": "八哥",
+    "en": "Crested Myna",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Sturnidae",
+      "zh": "椋鸟科"
+    },
+    "birdnetLabels": [
+      "Acridotheres cristatellus"
+    ],
+    "inatTaxonId": 14872,
+    "months": [
+      343,
+      280,
+      285,
+      305,
+      416,
+      312,
+      223,
+      197,
+      179,
+      287,
+      354,
+      254
+    ],
+    "provinces": [
+      {
+        "name": "江苏",
+        "count": 1118
+      },
+      {
+        "name": "广东",
+        "count": 542
+      },
+      {
+        "name": "上海",
+        "count": 291
+      },
+      {
+        "name": "浙江",
+        "count": 276
+      },
+      {
+        "name": "福建",
+        "count": 156
+      },
+      {
+        "name": "海南",
+        "count": 121
+      },
+      {
+        "name": "北京",
+        "count": 120
+      },
+      {
+        "name": "山东",
+        "count": 106
+      }
+    ],
+    "chinaObs": 3435,
+    "plate": {
+      "file": "/media/plates/acridotheres-cristatellus.webp",
+      "artist": "George Edwards",
+      "work": "A Natural History of Uncommon Birds",
+      "year": "1743–1751",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://archive.org/details/naturalhistoryof11743edwa/page/n89",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/acridotheres-cristatellus-1.mp3",
+        "spectrogram": "/media/spectro/acridotheres-cristatellus-1.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "southsand",
+        "sourceUrl": "https://www.inaturalist.org/observations/161609008",
+        "place": "福建",
+        "month": 5,
+        "modelConfidence": 0.98
+      },
+      {
+        "file": "/media/audio/acridotheres-cristatellus-2.mp3",
+        "spectrogram": "/media/spectro/acridotheres-cristatellus-2.webp",
+        "durationS": 9.8,
+        "license": "cc-by-nc",
+        "author": "skystargazer",
+        "sourceUrl": "https://www.inaturalist.org/observations/146510966",
+        "place": "江西",
+        "month": 1,
+        "modelConfidence": 0.89
+      }
+    ]
+  },
+  {
+    "id": "streptopelia-orientalis",
+    "sci": "Streptopelia orientalis",
+    "zh": "山斑鸠",
+    "en": "Oriental Turtle-Dove",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Columbiformes",
+      "zh": "鸽形目"
+    },
+    "family": {
+      "sci": "Columbidae",
+      "zh": "鸠鸽科"
+    },
+    "birdnetLabels": [
+      "Streptopelia orientalis"
+    ],
+    "inatTaxonId": 2927,
+    "months": [
+      338,
+      356,
+      348,
+      311,
+      364,
+      240,
+      232,
+      224,
+      268,
+      221,
+      151,
+      196
+    ],
+    "provinces": [
+      {
+        "name": "江苏",
+        "count": 722
+      },
+      {
+        "name": "山东",
+        "count": 339
+      },
+      {
+        "name": "北京",
+        "count": 298
+      },
+      {
+        "name": "河南",
+        "count": 273
+      },
+      {
+        "name": "浙江",
+        "count": 245
+      },
+      {
+        "name": "上海",
+        "count": 174
+      },
+      {
+        "name": "广东",
+        "count": 129
+      },
+      {
+        "name": "贵州",
+        "count": 127
+      }
+    ],
+    "chinaObs": 3249,
+    "plate": {
+      "file": "/media/plates/streptopelia-orientalis.webp",
+      "artist": "Magnus, Wilhelm & Ferdinand von Wright",
+      "work": "Svenska Fåglar",
+      "year": "1828–1838",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00339.jpg",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/streptopelia-orientalis-1.mp3",
+        "spectrogram": "/media/spectro/streptopelia-orientalis-1.webp",
+        "durationS": 7.2,
+        "license": "cc-by-nc",
+        "author": "hugo-sun",
+        "sourceUrl": "https://www.inaturalist.org/observations/337782300",
+        "place": "浙江",
+        "month": 2,
+        "modelConfidence": 0.96
+      },
+      {
+        "file": "/media/audio/streptopelia-orientalis-2.mp3",
+        "spectrogram": "/media/spectro/streptopelia-orientalis-2.webp",
+        "durationS": 10.0,
+        "license": "cc-by-nc",
+        "author": "yanshuotinzgo",
+        "sourceUrl": "https://www.inaturalist.org/observations/212892826",
+        "place": "山东",
+        "month": 5,
+        "modelConfidence": 0.96
+      },
+      {
+        "file": "/media/audio/streptopelia-orientalis-3.mp3",
+        "spectrogram": "/media/spectro/streptopelia-orientalis-3.webp",
+        "durationS": 6.1,
+        "license": "cc-by-nc",
+        "author": "potinred",
+        "sourceUrl": "https://www.inaturalist.org/observations/285861609",
+        "place": "山东",
+        "month": 6,
+        "modelConfidence": 0.94
+      }
+    ]
+  },
+  {
+    "id": "alcedo-atthis",
+    "sci": "Alcedo atthis",
+    "zh": "普通翠鸟",
+    "en": "Common Kingfisher",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Coraciiformes",
+      "zh": "佛法僧目"
+    },
+    "family": {
+      "sci": "Alcedinidae",
+      "zh": "翠鸟科"
+    },
+    "birdnetLabels": [
+      "Alcedo atthis"
+    ],
+    "inatTaxonId": 2599,
+    "months": [
+      407,
+      257,
+      194,
+      256,
+      193,
+      162,
+      207,
+      230,
+      299,
+      311,
+      316,
+      297
+    ],
+    "provinces": [
+      {
+        "name": "广东",
+        "count": 595
+      },
+      {
+        "name": "浙江",
+        "count": 424
+      },
+      {
+        "name": "北京",
+        "count": 348
+      },
+      {
+        "name": "上海",
+        "count": 239
+      },
+      {
+        "name": "江苏",
+        "count": 188
+      },
+      {
+        "name": "山东",
+        "count": 185
+      },
+      {
+        "name": "福建",
+        "count": 177
+      },
+      {
+        "name": "云南",
+        "count": 119
+      }
+    ],
+    "chinaObs": 3129,
+    "plate": {
+      "file": "/media/plates/alcedo-atthis.webp",
+      "artist": "John Gould",
+      "work": "The Birds of Europe",
+      "year": "1832–1837",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIKingfisher.jpg",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/alcedo-atthis-1.mp3",
+        "spectrogram": "/media/spectro/alcedo-atthis-1.webp",
+        "durationS": 11.4,
+        "license": "cc-by-nc",
+        "author": "hsieh_will",
+        "sourceUrl": "https://www.inaturalist.org/observations/279851639",
+        "place": "山东",
+        "month": 5,
+        "modelConfidence": 0.96
+      },
+      {
+        "file": "/media/audio/alcedo-atthis-2.mp3",
+        "spectrogram": "/media/spectro/alcedo-atthis-2.webp",
+        "durationS": 13.2,
+        "license": "cc-by-nc",
+        "author": "chengqianzheng",
+        "sourceUrl": "https://www.inaturalist.org/observations/215827076",
+        "place": "山东",
+        "month": 5,
+        "modelConfidence": 0.92
+      }
+    ]
+  },
+  {
+    "id": "phoenicurus-fuliginosus",
+    "sci": "Phoenicurus fuliginosus",
+    "zh": "红尾水鸲",
+    "en": "Plumbeous Water Redstart",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Muscicapidae",
+      "zh": "鹟科"
+    },
+    "birdnetLabels": [
+      "Phoenicurus fuliginosus"
+    ],
+    "inatTaxonId": 145068,
+    "months": [
+      257,
+      274,
+      227,
+      243,
+      353,
+      244,
+      358,
+      280,
+      177,
+      271,
+      172,
+      181
+    ],
+    "provinces": [
+      {
+        "name": "四川",
+        "count": 557
+      },
+      {
+        "name": "浙江",
+        "count": 462
+      },
+      {
+        "name": "贵州",
+        "count": 288
+      },
+      {
+        "name": "福建",
+        "count": 235
+      },
+      {
+        "name": "湖南",
+        "count": 223
+      },
+      {
+        "name": "云南",
+        "count": 195
+      },
+      {
+        "name": "北京",
+        "count": 145
+      },
+      {
+        "name": "江西",
+        "count": 143
+      }
+    ],
+    "chinaObs": 3037,
+    "plate": null,
+    "recordings": [
+      {
+        "file": "/media/audio/phoenicurus-fuliginosus-1.mp3",
+        "spectrogram": "/media/spectro/phoenicurus-fuliginosus-1.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "smalltown_huang",
+        "sourceUrl": "https://www.inaturalist.org/observations/265155411",
+        "place": "浙江",
+        "month": 2,
+        "modelConfidence": 1.0
+      },
+      {
+        "file": "/media/audio/phoenicurus-fuliginosus-2.mp3",
+        "spectrogram": "/media/spectro/phoenicurus-fuliginosus-2.webp",
+        "durationS": 14.6,
+        "license": "cc-by-nc",
+        "author": "jardinpequenito",
+        "sourceUrl": "https://www.inaturalist.org/observations/403300921",
+        "place": "湖南",
+        "month": 9,
+        "modelConfidence": 0.94
+      },
+      {
+        "file": "/media/audio/phoenicurus-fuliginosus-3.mp3",
+        "spectrogram": "/media/spectro/phoenicurus-fuliginosus-3.webp",
+        "durationS": 10.5,
+        "license": "cc-by-nc",
+        "author": "mike_yan",
+        "sourceUrl": "https://www.inaturalist.org/observations/394652814",
+        "place": "河北",
+        "month": 8,
+        "modelConfidence": 0.91
+      }
+    ]
+  },
+  {
+    "id": "urocissa-erythroryncha",
+    "sci": "Urocissa erythroryncha",
+    "zh": "红嘴蓝鹊",
+    "en": "Red-billed Blue-Magpie",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Corvidae",
+      "zh": "鸦科"
+    },
+    "birdnetLabels": [
+      "Urocissa erythroryncha"
+    ],
+    "inatTaxonId": 495200,
+    "months": [
+      222,
+      253,
+      293,
+      380,
+      405,
+      250,
+      219,
+      152,
+      150,
+      252,
+      244,
+      206
+    ],
+    "provinces": [
+      {
+        "name": "浙江",
+        "count": 749
+      },
+      {
+        "name": "北京",
+        "count": 386
+      },
+      {
+        "name": "广东",
+        "count": 352
+      },
+      {
+        "name": "四川",
+        "count": 210
+      },
+      {
+        "name": "福建",
+        "count": 206
+      },
+      {
+        "name": "江苏",
+        "count": 204
+      },
+      {
+        "name": "湖南",
+        "count": 138
+      },
+      {
+        "name": "贵州",
+        "count": 130
+      }
+    ],
+    "chinaObs": 3026,
+    "plate": null,
+    "recordings": [
+      {
+        "file": "/media/audio/urocissa-erythroryncha-1.mp3",
+        "spectrogram": "/media/spectro/urocissa-erythroryncha-1.webp",
+        "durationS": 10.0,
+        "license": "cc-by-nc",
+        "author": "campbellfmh",
+        "sourceUrl": "https://www.inaturalist.org/observations/411571230",
+        "place": "江苏",
+        "month": 10,
+        "modelConfidence": 0.66
+      },
+      {
+        "file": "/media/audio/urocissa-erythroryncha-2.mp3",
+        "spectrogram": "/media/spectro/urocissa-erythroryncha-2.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "jianglei",
+        "sourceUrl": "https://www.inaturalist.org/observations/320558961",
+        "place": "江苏",
+        "month": 10,
+        "modelConfidence": 0.66
+      }
+    ]
+  },
+  {
+    "id": "hirundo-rustica",
+    "sci": "Hirundo rustica",
+    "zh": "家燕",
+    "en": "Barn Swallow",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Hirundinidae",
+      "zh": "燕科"
+    },
+    "birdnetLabels": [
+      "Hirundo rustica"
+    ],
+    "inatTaxonId": 11901,
+    "months": [
+      55,
+      63,
+      225,
+      461,
+      545,
+      496,
+      427,
+      230,
+      72,
+      70,
+      39,
+      27
+    ],
+    "provinces": [
+      {
+        "name": "广东",
+        "count": 352
+      },
+      {
+        "name": "浙江",
+        "count": 310
+      },
+      {
+        "name": "北京",
+        "count": 281
+      },
+      {
+        "name": "山东",
+        "count": 202
+      },
+      {
+        "name": "云南",
+        "count": 173
+      },
+      {
+        "name": "福建",
+        "count": 163
+      },
+      {
+        "name": "江苏",
+        "count": 139
+      },
+      {
+        "name": "上海",
+        "count": 137
+      }
+    ],
+    "chinaObs": 2710,
+    "plate": {
+      "file": "/media/plates/hirundo-rustica.webp",
+      "artist": "John Gould",
+      "work": "The Birds of Europe",
+      "year": "1832–1837",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIChimney_Swallow.jpg",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/hirundo-rustica-1.mp3",
+        "spectrogram": "/media/spectro/hirundo-rustica-1.webp",
+        "durationS": 15.7,
+        "license": "cc-by-nc",
+        "author": "choudbl",
+        "sourceUrl": "https://www.inaturalist.org/observations/285266265",
+        "place": "上海",
+        "month": 5,
+        "modelConfidence": 0.94
+      },
+      {
+        "file": "/media/audio/hirundo-rustica-2.mp3",
+        "spectrogram": "/media/spectro/hirundo-rustica-2.webp",
+        "durationS": 3.0,
+        "license": "cc-by-nc",
+        "author": "quyksilver",
+        "sourceUrl": "https://www.inaturalist.org/observations/284779578",
+        "place": "江苏",
+        "month": 5,
+        "modelConfidence": 0.94
+      },
+      {
+        "file": "/media/audio/hirundo-rustica-3.mp3",
+        "spectrogram": "/media/spectro/hirundo-rustica-3.webp",
+        "durationS": 20.0,
+        "license": "cc0",
+        "author": "islander_iskander",
+        "sourceUrl": "https://www.inaturalist.org/observations/286458892",
+        "place": "浙江",
+        "month": 6,
+        "modelConfidence": 0.87
+      }
+    ]
+  },
+  {
+    "id": "chloris-sinica",
+    "sci": "Chloris sinica",
+    "zh": "金翅雀",
+    "en": "Oriental Greenfinch",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Fringillidae",
+      "zh": "燕雀科"
+    },
+    "birdnetLabels": [
+      "Chloris sinica"
+    ],
+    "inatTaxonId": 145361,
+    "months": [
+      299,
+      267,
+      411,
+      296,
+      369,
+      242,
+      148,
+      55,
+      68,
+      113,
+      156,
+      168
+    ],
+    "provinces": [
+      {
+        "name": "北京",
+        "count": 585
+      },
+      {
+        "name": "浙江",
+        "count": 299
+      },
+      {
+        "name": "山东",
+        "count": 279
+      },
+      {
+        "name": "江苏",
+        "count": 218
+      },
+      {
+        "name": "四川",
+        "count": 173
+      },
+      {
+        "name": "河南",
+        "count": 148
+      },
+      {
+        "name": "上海",
+        "count": 121
+      },
+      {
+        "name": "广东",
+        "count": 108
+      }
+    ],
+    "chinaObs": 2592,
+    "plate": {
+      "file": "/media/plates/chloris-sinica.webp",
+      "artist": "Philipp Franz von Siebold, Coenraad Jacob Temminck, Hermann Schlegel (eds.)",
+      "work": "Fauna Japonica, Aves",
+      "year": "1844–1850",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://archive.org/details/faunajaponicasi4sieb/page/n282",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/chloris-sinica-1.mp3",
+        "spectrogram": "/media/spectro/chloris-sinica-1.webp",
+        "durationS": 12.3,
+        "license": "cc-by-nc",
+        "author": "amarzee",
+        "sourceUrl": "https://www.inaturalist.org/observations/107019206",
+        "place": "江苏",
+        "month": 2,
+        "modelConfidence": 0.94
+      },
+      {
+        "file": "/media/audio/chloris-sinica-2.mp3",
+        "spectrogram": "/media/spectro/chloris-sinica-2.webp",
+        "durationS": 11.8,
+        "license": "cc-by-nc",
+        "author": "smalltown_huang",
+        "sourceUrl": "https://www.inaturalist.org/observations/359502786",
+        "place": "浙江",
+        "month": 5,
+        "modelConfidence": 0.78
+      },
+      {
+        "file": "/media/audio/chloris-sinica-3.mp3",
+        "spectrogram": "/media/spectro/chloris-sinica-3.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "chengqianzheng",
+        "sourceUrl": "https://www.inaturalist.org/observations/206893770",
+        "place": "山东",
+        "month": 4,
+        "modelConfidence": 0.92
+      }
+    ]
+  },
+  {
+    "id": "eophona-migratoria",
+    "sci": "Eophona migratoria",
+    "zh": "黑尾蜡嘴雀",
+    "en": "Chinese Grosbeak",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Fringillidae",
+      "zh": "燕雀科"
+    },
+    "birdnetLabels": [
+      "Eophona migratoria"
+    ],
+    "inatTaxonId": 10534,
+    "months": [
+      396,
+      329,
+      305,
+      153,
+      194,
+      111,
+      41,
+      39,
+      72,
+      116,
+      224,
+      385
+    ],
+    "provinces": [
+      {
+        "name": "北京",
+        "count": 441
+      },
+      {
+        "name": "江苏",
+        "count": 359
+      },
+      {
+        "name": "上海",
+        "count": 274
+      },
+      {
+        "name": "浙江",
+        "count": 266
+      },
+      {
+        "name": "山东",
+        "count": 248
+      },
+      {
+        "name": "河南",
+        "count": 191
+      },
+      {
+        "name": "湖南",
+        "count": 92
+      },
+      {
+        "name": "湖北",
+        "count": 90
+      }
+    ],
+    "chinaObs": 2365,
+    "plate": null,
+    "recordings": [
+      {
+        "file": "/media/audio/eophona-migratoria-1.mp3",
+        "spectrogram": "/media/spectro/eophona-migratoria-1.webp",
+        "durationS": 8.6,
+        "license": "cc-by-nc",
+        "author": "zmp",
+        "sourceUrl": "https://www.inaturalist.org/observations/118273668",
+        "place": "湖南",
+        "month": 5,
+        "modelConfidence": 0.97
+      },
+      {
+        "file": "/media/audio/eophona-migratoria-2.mp3",
+        "spectrogram": "/media/spectro/eophona-migratoria-2.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "terrytownshend",
+        "sourceUrl": "https://www.inaturalist.org/observations/261824739",
+        "place": "北京",
+        "month": 6,
+        "modelConfidence": 0.91
+      },
+      {
+        "file": "/media/audio/eophona-migratoria-3.mp3",
+        "spectrogram": "/media/spectro/eophona-migratoria-3.webp",
+        "durationS": 7.9,
+        "license": "cc-by",
+        "author": "wangqg",
+        "sourceUrl": "https://www.inaturalist.org/observations/73001230",
+        "place": "上海",
+        "month": 4,
+        "modelConfidence": 0.76
+      }
+    ]
+  },
+  {
+    "id": "upupa-epops",
+    "sci": "Upupa epops",
+    "zh": "戴胜",
+    "en": "Common Hoopoe",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Bucerotiformes",
+      "zh": "犀鸟目"
+    },
+    "family": {
+      "sci": "Upupidae",
+      "zh": "戴胜科"
+    },
+    "birdnetLabels": [
+      "Upupa epops"
+    ],
+    "inatTaxonId": 20969,
+    "months": [
+      206,
+      144,
+      211,
+      230,
+      233,
+      186,
+      189,
+      187,
+      201,
+      191,
+      190,
+      182
+    ],
+    "provinces": [
+      {
+        "name": "北京",
+        "count": 345
+      },
+      {
+        "name": "江苏",
+        "count": 337
+      },
+      {
+        "name": "上海",
+        "count": 320
+      },
+      {
+        "name": "云南",
+        "count": 240
+      },
+      {
+        "name": "山东",
+        "count": 229
+      },
+      {
+        "name": "海南",
+        "count": 140
+      },
+      {
+        "name": "河南",
+        "count": 117
+      },
+      {
+        "name": "四川",
+        "count": 71
+      }
+    ],
+    "chinaObs": 2350,
+    "plate": {
+      "file": "/media/plates/upupa-epops.webp",
+      "artist": "John Gould",
+      "work": "The Birds of Europe",
+      "year": "1832–1837",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIIHoopoe.jpg",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/upupa-epops-1.mp3",
+        "spectrogram": "/media/spectro/upupa-epops-1.webp",
+        "durationS": 6.9,
+        "license": "cc-by-nc",
+        "author": "sebgreen",
+        "sourceUrl": "https://www.inaturalist.org/observations/278677016",
+        "place": "甘肃",
+        "month": 5,
+        "modelConfidence": 0.93
+      },
+      {
+        "file": "/media/audio/upupa-epops-2.mp3",
+        "spectrogram": "/media/spectro/upupa-epops-2.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "chanzhifengyun",
+        "sourceUrl": "https://www.inaturalist.org/observations/345417103",
+        "place": "山东",
+        "month": 3,
+        "modelConfidence": 0.91
+      },
+      {
+        "file": "/media/audio/upupa-epops-3.mp3",
+        "spectrogram": "/media/spectro/upupa-epops-3.webp",
+        "durationS": 10.9,
+        "license": "cc-by-nc",
+        "author": "guanmushan",
+        "sourceUrl": "https://www.inaturalist.org/observations/218537959",
+        "place": "山西",
+        "month": 5,
+        "modelConfidence": 0.88
+      }
+    ]
+  },
+  {
+    "id": "suthora-webbiana",
+    "sci": "Suthora webbiana",
+    "zh": "棕头鸦雀",
+    "en": "Vinous-throated Parrotbill",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Paradoxornithidae",
+      "zh": "鸦雀科"
+    },
+    "birdnetLabels": [
+      "Suthora webbiana",
+      "Sinosuthora webbiana"
+    ],
+    "inatTaxonId": 1505899,
+    "months": [
+      292,
+      249,
+      290,
+      268,
+      262,
+      117,
+      105,
+      85,
+      99,
+      140,
+      186,
+      174
+    ],
+    "provinces": [
+      {
+        "name": "北京",
+        "count": 482
+      },
+      {
+        "name": "浙江",
+        "count": 423
+      },
+      {
+        "name": "江苏",
+        "count": 297
+      },
+      {
+        "name": "山东",
+        "count": 263
+      },
+      {
+        "name": "上海",
+        "count": 165
+      },
+      {
+        "name": "河南",
+        "count": 116
+      },
+      {
+        "name": "四川",
+        "count": 64
+      },
+      {
+        "name": "湖北",
+        "count": 64
+      }
+    ],
+    "chinaObs": 2267,
+    "plate": {
+      "file": "/media/plates/suthora-webbiana.webp",
+      "artist": "John Gould, H. C. Richter, William Hart",
+      "work": "The Birds of Asia",
+      "year": "1850–1883",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://digital.lib.ku.edu/ku-gould/16781",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/suthora-webbiana-1.mp3",
+        "spectrogram": "/media/spectro/suthora-webbiana-1.webp",
+        "durationS": 11.9,
+        "license": "cc-by-nc",
+        "author": "amarzee",
+        "sourceUrl": "https://www.inaturalist.org/observations/290602455",
+        "place": "江苏",
+        "month": 6,
+        "modelConfidence": 0.99
+      },
+      {
+        "file": "/media/audio/suthora-webbiana-2.mp3",
+        "spectrogram": "/media/spectro/suthora-webbiana-2.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc-sa",
+        "author": "redpandacat",
+        "sourceUrl": "https://www.inaturalist.org/observations/411561352",
+        "place": "浙江",
+        "month": 9,
+        "modelConfidence": 0.98
+      },
+      {
+        "file": "/media/audio/suthora-webbiana-3.mp3",
+        "spectrogram": "/media/spectro/suthora-webbiana-3.webp",
+        "durationS": 13.8,
+        "license": "cc-by-nc",
+        "author": "wresy",
+        "sourceUrl": "https://www.inaturalist.org/observations/410294835",
+        "place": "江苏",
+        "month": 10,
+        "modelConfidence": 0.96
+      }
+    ],
+    "nameNote": "BirdNET 标签里写作 Sinosuthora webbiana（旧名或同义名）。"
+  },
+  {
+    "id": "aegithalos-concinnus",
+    "sci": "Aegithalos concinnus",
+    "zh": "红头长尾山雀",
+    "en": "Black-throated Tit",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Aegithalidae",
+      "zh": "长尾山雀科"
+    },
+    "birdnetLabels": [
+      "Aegithalos concinnus"
+    ],
+    "inatTaxonId": 7277,
+    "months": [
+      284,
+      297,
+      323,
+      273,
+      217,
+      97,
+      64,
+      58,
+      97,
+      161,
+      168,
+      176
+    ],
+    "provinces": [
+      {
+        "name": "浙江",
+        "count": 613
+      },
+      {
+        "name": "四川",
+        "count": 289
+      },
+      {
+        "name": "江苏",
+        "count": 284
+      },
+      {
+        "name": "云南",
+        "count": 155
+      },
+      {
+        "name": "贵州",
+        "count": 105
+      },
+      {
+        "name": "福建",
+        "count": 101
+      },
+      {
+        "name": "湖南",
+        "count": 90
+      },
+      {
+        "name": "湖北",
+        "count": 86
+      }
+    ],
+    "chinaObs": 2215,
+    "plate": null,
+    "recordings": [
+      {
+        "file": "/media/audio/aegithalos-concinnus-1.mp3",
+        "spectrogram": "/media/spectro/aegithalos-concinnus-1.webp",
+        "durationS": 10.9,
+        "license": "cc-by",
+        "author": "lynxisme",
+        "sourceUrl": "https://www.inaturalist.org/observations/284685255",
+        "place": "浙江",
+        "month": 5,
+        "modelConfidence": 0.94
+      },
+      {
+        "file": "/media/audio/aegithalos-concinnus-2.mp3",
+        "spectrogram": "/media/spectro/aegithalos-concinnus-2.webp",
+        "durationS": 7.9,
+        "license": "cc-by-nc",
+        "author": "skystargazer",
+        "sourceUrl": "https://www.inaturalist.org/observations/146511335",
+        "place": "江西",
+        "month": 1,
+        "modelConfidence": 0.83
+      },
+      {
+        "file": "/media/audio/aegithalos-concinnus-3.mp3",
+        "spectrogram": "/media/spectro/aegithalos-concinnus-3.webp",
+        "durationS": 18.7,
+        "license": "cc-by-nc",
+        "author": "islander_iskander",
+        "sourceUrl": "https://www.inaturalist.org/observations/251285913",
+        "place": "浙江",
+        "month": 11,
+        "modelConfidence": 0.91
+      }
+    ]
+  },
+  {
+    "id": "spodiopsar-sericeus",
+    "sci": "Spodiopsar sericeus",
+    "zh": "丝光椋鸟",
+    "en": "Red-billed Starling",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Sturnidae",
+      "zh": "椋鸟科"
+    },
+    "birdnetLabels": [
+      "Spodiopsar sericeus"
+    ],
+    "inatTaxonId": 547178,
+    "months": [
+      178,
+      196,
+      144,
+      245,
+      407,
+      220,
+      118,
+      85,
+      131,
+      151,
+      171,
+      164
+    ],
+    "provinces": [
+      {
+        "name": "浙江",
+        "count": 382
+      },
+      {
+        "name": "江苏",
+        "count": 343
+      },
+      {
+        "name": "广东",
+        "count": 245
+      },
+      {
+        "name": "上海",
+        "count": 216
+      },
+      {
+        "name": "江西",
+        "count": 145
+      },
+      {
+        "name": "四川",
+        "count": 119
+      },
+      {
+        "name": "湖北",
+        "count": 119
+      },
+      {
+        "name": "北京",
+        "count": 104
+      }
+    ],
+    "chinaObs": 2210,
+    "plate": null,
+    "recordings": [
+      {
+        "file": "/media/audio/spodiopsar-sericeus-1.mp3",
+        "spectrogram": "/media/spectro/spodiopsar-sericeus-1.webp",
+        "durationS": 14.9,
+        "license": "cc-by-nc",
+        "author": "campbellfmh",
+        "sourceUrl": "https://www.inaturalist.org/observations/412516839",
+        "place": "江苏",
+        "month": 11,
+        "modelConfidence": 0.46
+      }
+    ]
+  },
+  {
+    "id": "spizixos-semitorques",
+    "sci": "Spizixos semitorques",
+    "zh": "领雀嘴鹎",
+    "en": "Collared Finchbill",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Pycnonotidae",
+      "zh": "鹎科"
+    },
+    "birdnetLabels": [
+      "Spizixos semitorques"
+    ],
+    "inatTaxonId": 14658,
+    "months": [
+      195,
+      198,
+      231,
+      181,
+      251,
+      200,
+      235,
+      206,
+      132,
+      129,
+      96,
+      93
+    ],
+    "provinces": [
+      {
+        "name": "浙江",
+        "count": 431
+      },
+      {
+        "name": "贵州",
+        "count": 266
+      },
+      {
+        "name": "四川",
+        "count": 255
+      },
+      {
+        "name": "福建",
+        "count": 170
+      },
+      {
+        "name": "湖南",
+        "count": 154
+      },
+      {
+        "name": "江苏",
+        "count": 151
+      },
+      {
+        "name": "江西",
+        "count": 146
+      },
+      {
+        "name": "湖北",
+        "count": 146
+      }
+    ],
+    "chinaObs": 2147,
+    "plate": {
+      "file": "/media/plates/spizixos-semitorques.webp",
+      "artist": "John Gould and HC Richter",
+      "work": "The Birds of Asia",
+      "year": "1850–1883",
+      "license": "public-domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:SpizixosSemitorquesGould.jpg",
+      "via": "Wikimedia Commons"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/spizixos-semitorques-1.mp3",
+        "spectrogram": "/media/spectro/spizixos-semitorques-1.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "chengqianzheng",
+        "sourceUrl": "https://www.inaturalist.org/observations/230118590",
+        "place": "四川",
+        "month": 7,
+        "modelConfidence": 0.99
+      },
+      {
+        "file": "/media/audio/spizixos-semitorques-2.mp3",
+        "spectrogram": "/media/spectro/spizixos-semitorques-2.webp",
+        "durationS": 11.8,
+        "license": "cc-by",
+        "author": "sunjiao",
+        "sourceUrl": "https://www.inaturalist.org/observations/343477462",
+        "place": "湖北",
+        "month": 4,
+        "modelConfidence": 0.92
+      },
+      {
+        "file": "/media/audio/spizixos-semitorques-3.mp3",
+        "spectrogram": "/media/spectro/spizixos-semitorques-3.webp",
+        "durationS": 19.7,
+        "license": "cc-by-nc",
+        "author": "easy_to_distinguish",
+        "sourceUrl": "https://www.inaturalist.org/observations/216910311",
+        "place": "江西",
+        "month": 7,
+        "modelConfidence": 0.96
+      }
+    ]
+  },
+  {
+    "id": "tarsiger-cyanurus",
+    "sci": "Tarsiger cyanurus",
+    "zh": "红胁蓝尾鸲",
+    "en": "Red-flanked Bluetail",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Muscicapidae",
+      "zh": "鹟科"
+    },
+    "birdnetLabels": [
+      "Tarsiger cyanurus"
+    ],
+    "inatTaxonId": 210941,
+    "months": [
+      482,
+      355,
+      363,
+      222,
+      9,
+      6,
+      0,
+      0,
+      12,
+      173,
+      222,
+      281
+    ],
+    "provinces": [
+      {
+        "name": "浙江",
+        "count": 500
+      },
+      {
+        "name": "上海",
+        "count": 311
+      },
+      {
+        "name": "江苏",
+        "count": 305
+      },
+      {
+        "name": "北京",
+        "count": 228
+      },
+      {
+        "name": "山东",
+        "count": 136
+      },
+      {
+        "name": "广东",
+        "count": 74
+      },
+      {
+        "name": "湖北",
+        "count": 74
+      },
+      {
+        "name": "湖南",
+        "count": 74
+      }
+    ],
+    "chinaObs": 2125,
+    "plate": {
+      "file": "/media/plates/tarsiger-cyanurus.webp",
+      "artist": "J. G. Keulemans et al.",
+      "work": "A History of the Birds of Europe (H. E. Dresser)",
+      "year": "1871–1881",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://archive.org/details/historyofbirdsof12dres/page/n479/mode/1up",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/tarsiger-cyanurus-1.mp3",
+        "spectrogram": "/media/spectro/tarsiger-cyanurus-1.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "chengqianzheng",
+        "sourceUrl": "https://www.inaturalist.org/observations/254074970",
+        "place": "山东",
+        "month": 12,
+        "modelConfidence": 0.97
+      },
+      {
+        "file": "/media/audio/tarsiger-cyanurus-2.mp3",
+        "spectrogram": "/media/spectro/tarsiger-cyanurus-2.webp",
+        "durationS": 10.3,
+        "license": "cc-by-nc",
+        "author": "alexander_naumov",
+        "sourceUrl": "https://www.inaturalist.org/observations/335588410",
+        "place": "四川",
+        "month": 1,
+        "modelConfidence": 0.92
+      },
+      {
+        "file": "/media/audio/tarsiger-cyanurus-3.mp3",
+        "spectrogram": "/media/spectro/tarsiger-cyanurus-3.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "islander_iskander",
+        "sourceUrl": "https://www.inaturalist.org/observations/253476297",
+        "place": "浙江",
+        "month": 11,
+        "modelConfidence": 0.91
+      }
+    ]
+  },
+  {
+    "id": "zosterops-simplex",
+    "sci": "Zosterops simplex",
+    "zh": "暗绿绣眼鸟",
+    "en": "Swinhoe's White-eye",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Zosteropidae",
+      "zh": "绣眼鸟科"
+    },
+    "birdnetLabels": [
+      "Zosterops simplex"
+    ],
+    "inatTaxonId": 980257,
+    "months": [
+      238,
+      208,
+      197,
+      200,
+      190,
+      124,
+      140,
+      116,
+      130,
+      209,
+      178,
+      136
+    ],
+    "provinces": [
+      {
+        "name": "广东",
+        "count": 670
+      },
+      {
+        "name": "浙江",
+        "count": 344
+      },
+      {
+        "name": "福建",
+        "count": 193
+      },
+      {
+        "name": "海南",
+        "count": 165
+      },
+      {
+        "name": "上海",
+        "count": 149
+      },
+      {
+        "name": "江苏",
+        "count": 91
+      },
+      {
+        "name": "北京",
+        "count": 86
+      },
+      {
+        "name": "山东",
+        "count": 64
+      }
+    ],
+    "chinaObs": 2066,
+    "plate": {
+      "file": "/media/plates/zosterops-simplex.webp",
+      "artist": "John Gould, H. C. Richter, William Hart",
+      "work": "The Birds of Asia",
+      "year": "1850–1883",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Birds_of_Asia_-_by_John_Gould_(Plate_34)_(7609272650).jpg",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/zosterops-simplex-1.mp3",
+        "spectrogram": "/media/spectro/zosterops-simplex-1.webp",
+        "durationS": 15.6,
+        "license": "cc-by-nc",
+        "author": "campbellfmh",
+        "sourceUrl": "https://www.inaturalist.org/observations/377605344",
+        "place": "江苏",
+        "month": 7,
+        "modelConfidence": 0.91
+      },
+      {
+        "file": "/media/audio/zosterops-simplex-2.mp3",
+        "spectrogram": "/media/spectro/zosterops-simplex-2.webp",
+        "durationS": 5.1,
+        "license": "cc-by-nc",
+        "author": "hugo-sun",
+        "sourceUrl": "https://www.inaturalist.org/observations/377979378",
+        "place": "上海",
+        "month": 7,
+        "modelConfidence": 0.92
+      },
+      {
+        "file": "/media/audio/zosterops-simplex-3.mp3",
+        "spectrogram": "/media/spectro/zosterops-simplex-3.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "vhdvhd",
+        "sourceUrl": "https://www.inaturalist.org/observations/414097988",
+        "place": "浙江",
+        "month": 11,
+        "modelConfidence": 0.92
+      }
+    ]
+  },
+  {
+    "id": "anthus-hodgsoni",
+    "sci": "Anthus hodgsoni",
+    "zh": "树鹨",
+    "en": "Olive-backed Pipit",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Motacillidae",
+      "zh": "鹡鸰科"
+    },
+    "birdnetLabels": [
+      "Anthus hodgsoni"
+    ],
+    "inatTaxonId": 13724,
+    "months": [
+      346,
+      271,
+      190,
+      267,
+      113,
+      48,
+      19,
+      10,
+      69,
+      170,
+      235,
+      210
+    ],
+    "provinces": [
+      {
+        "name": "浙江",
+        "count": 416
+      },
+      {
+        "name": "广东",
+        "count": 240
+      },
+      {
+        "name": "北京",
+        "count": 164
+      },
+      {
+        "name": "上海",
+        "count": 163
+      },
+      {
+        "name": "江苏",
+        "count": 151
+      },
+      {
+        "name": "福建",
+        "count": 115
+      },
+      {
+        "name": "云南",
+        "count": 111
+      },
+      {
+        "name": "山东",
+        "count": 81
+      }
+    ],
+    "chinaObs": 1948,
+    "plate": {
+      "file": "/media/plates/anthus-hodgsoni.webp",
+      "artist": "John Gould, H. C. Richter, William Hart",
+      "work": "The Birds of Asia",
+      "year": "1850–1883",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:BirdsAsiaJohnGoIVGoul_0268.jpg",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/anthus-hodgsoni-1.mp3",
+        "spectrogram": "/media/spectro/anthus-hodgsoni-1.webp",
+        "durationS": 3.7,
+        "license": "cc-by-nc-sa",
+        "author": "redpandacat",
+        "sourceUrl": "https://www.inaturalist.org/observations/349272283",
+        "place": "贵州",
+        "month": 4,
+        "modelConfidence": 0.93
+      },
+      {
+        "file": "/media/audio/anthus-hodgsoni-2.mp3",
+        "spectrogram": "/media/spectro/anthus-hodgsoni-2.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "amarzee",
+        "sourceUrl": "https://www.inaturalist.org/observations/168955672",
+        "place": "河北",
+        "month": 6,
+        "modelConfidence": 0.85
+      }
+    ]
+  },
+  {
+    "id": "schoeniclus-spodocephalus",
+    "sci": "Schoeniclus spodocephalus",
+    "zh": "灰头鹀",
+    "en": "Black-faced Bunting",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Emberizidae",
+      "zh": "鹀科"
+    },
+    "birdnetLabels": [
+      "Schoeniclus spodocephalus",
+      "Emberiza spodocephala"
+    ],
+    "inatTaxonId": 1720555,
+    "months": [
+      316,
+      278,
+      216,
+      303,
+      144,
+      44,
+      10,
+      5,
+      26,
+      146,
+      193,
+      170
+    ],
+    "provinces": [
+      {
+        "name": "浙江",
+        "count": 545
+      },
+      {
+        "name": "上海",
+        "count": 220
+      },
+      {
+        "name": "福建",
+        "count": 161
+      },
+      {
+        "name": "北京",
+        "count": 137
+      },
+      {
+        "name": "江苏",
+        "count": 136
+      },
+      {
+        "name": "山东",
+        "count": 131
+      },
+      {
+        "name": "广东",
+        "count": 80
+      },
+      {
+        "name": "黑龙江",
+        "count": 62
+      }
+    ],
+    "chinaObs": 1851,
+    "plate": null,
+    "recordings": [
+      {
+        "file": "/media/audio/schoeniclus-spodocephalus-1.mp3",
+        "spectrogram": "/media/spectro/schoeniclus-spodocephalus-1.webp",
+        "durationS": 18.1,
+        "license": "cc-by-nc",
+        "author": "vhdvhd",
+        "sourceUrl": "https://www.inaturalist.org/observations/414448741",
+        "place": "浙江",
+        "month": 11,
+        "modelConfidence": 0.62
+      },
+      {
+        "file": "/media/audio/schoeniclus-spodocephalus-2.mp3",
+        "spectrogram": "/media/spectro/schoeniclus-spodocephalus-2.webp",
+        "durationS": 11.4,
+        "license": "cc-by-nc",
+        "author": "amarzee",
+        "sourceUrl": "https://www.inaturalist.org/observations/285123261",
+        "place": "黑龙江",
+        "month": 5,
+        "modelConfidence": 0.81
+      },
+      {
+        "file": "/media/audio/schoeniclus-spodocephalus-3.mp3",
+        "spectrogram": "/media/spectro/schoeniclus-spodocephalus-3.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc-sa",
+        "author": "redpandacat",
+        "sourceUrl": "https://www.inaturalist.org/observations/117731333",
+        "place": "贵州",
+        "month": 5,
+        "modelConfidence": 0.6
+      }
+    ],
+    "nameNote": "BirdNET 标签里写作 Emberiza spodocephala（旧名或同义名）。"
+  },
+  {
+    "id": "pterorhinus-perspicillatus",
+    "sci": "Pterorhinus perspicillatus",
+    "zh": "黑脸噪鹛",
+    "en": "Masked Laughingthrush",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Leiothrichidae",
+      "zh": "噪鹛科"
+    },
+    "birdnetLabels": [
+      "Pterorhinus perspicillatus"
+    ],
+    "inatTaxonId": 1289400,
+    "months": [
+      190,
+      200,
+      220,
+      202,
+      183,
+      127,
+      97,
+      103,
+      107,
+      111,
+      130,
+      138
+    ],
+    "provinces": [
+      {
+        "name": "广东",
+        "count": 587
+      },
+      {
+        "name": "江苏",
+        "count": 384
+      },
+      {
+        "name": "浙江",
+        "count": 199
+      },
+      {
+        "name": "福建",
+        "count": 190
+      },
+      {
+        "name": "湖北",
+        "count": 139
+      },
+      {
+        "name": "湖南",
+        "count": 67
+      },
+      {
+        "name": "江西",
+        "count": 65
+      },
+      {
+        "name": "安徽",
+        "count": 61
+      }
+    ],
+    "chinaObs": 1808,
+    "plate": {
+      "file": "/media/plates/pterorhinus-perspicillatus.webp",
+      "artist": "John Cassin",
+      "work": "Narrative of the Expedition of an American Squadron to the China Seas and Japan (Perry expedition), vol. 2",
+      "year": "1856",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://wellcomecollection.org/works/p4az8g6p",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/pterorhinus-perspicillatus-1.mp3",
+        "spectrogram": "/media/spectro/pterorhinus-perspicillatus-1.webp",
+        "durationS": 9.5,
+        "license": "cc-by-nc",
+        "author": "xhttttttt",
+        "sourceUrl": "https://www.inaturalist.org/observations/364200206",
+        "place": "浙江",
+        "month": 5,
+        "modelConfidence": 0.97
+      },
+      {
+        "file": "/media/audio/pterorhinus-perspicillatus-2.mp3",
+        "spectrogram": "/media/spectro/pterorhinus-perspicillatus-2.webp",
+        "durationS": 9.4,
+        "license": "cc-by-nc",
+        "author": "wangtianshan",
+        "sourceUrl": "https://www.inaturalist.org/observations/252571762",
+        "place": "江苏",
+        "month": 11,
+        "modelConfidence": 0.96
+      },
+      {
+        "file": "/media/audio/pterorhinus-perspicillatus-3.mp3",
+        "spectrogram": "/media/spectro/pterorhinus-perspicillatus-3.webp",
+        "durationS": 17.1,
+        "license": "cc-by-nc",
+        "author": "campbellfmh",
+        "sourceUrl": "https://www.inaturalist.org/observations/414334565",
+        "place": "江苏",
+        "month": 10,
+        "modelConfidence": 0.94
+      }
+    ]
+  },
+  {
+    "id": "aegithalos-glaucogularis",
+    "sci": "Aegithalos glaucogularis",
+    "zh": "银喉长尾山雀",
+    "en": "Silver-throated Tit",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Aegithalidae",
+      "zh": "长尾山雀科"
+    },
+    "birdnetLabels": [
+      "Aegithalos glaucogularis"
+    ],
+    "inatTaxonId": 339693,
+    "months": [
+      274,
+      273,
+      221,
+      168,
+      164,
+      74,
+      36,
+      42,
+      86,
+      112,
+      171,
+      175
+    ],
+    "provinces": [
+      {
+        "name": "北京",
+        "count": 568
+      },
+      {
+        "name": "江苏",
+        "count": 371
+      },
+      {
+        "name": "山东",
+        "count": 255
+      },
+      {
+        "name": "河南",
+        "count": 179
+      },
+      {
+        "name": "浙江",
+        "count": 113
+      },
+      {
+        "name": "上海",
+        "count": 62
+      },
+      {
+        "name": "山西",
+        "count": 48
+      },
+      {
+        "name": "安徽",
+        "count": 41
+      }
+    ],
+    "chinaObs": 1796,
+    "plate": null,
+    "recordings": [
+      {
+        "file": "/media/audio/aegithalos-glaucogularis-1.mp3",
+        "spectrogram": "/media/spectro/aegithalos-glaucogularis-1.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "chengqianzheng",
+        "sourceUrl": "https://www.inaturalist.org/observations/206904474",
+        "place": "山东",
+        "month": 4,
+        "modelConfidence": 0.86
+      },
+      {
+        "file": "/media/audio/aegithalos-glaucogularis-2.mp3",
+        "spectrogram": "/media/spectro/aegithalos-glaucogularis-2.webp",
+        "durationS": 5.1,
+        "license": "cc-by-nc",
+        "author": "jrcui",
+        "sourceUrl": "https://www.inaturalist.org/observations/361373575",
+        "place": "山东",
+        "month": 5,
+        "modelConfidence": 0.6
+      }
+    ]
+  },
+  {
+    "id": "fringilla-montifringilla",
+    "sci": "Fringilla montifringilla",
+    "zh": "燕雀",
+    "en": "Brambling",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Fringillidae",
+      "zh": "燕雀科"
+    },
+    "birdnetLabels": [
+      "Fringilla montifringilla"
+    ],
+    "inatTaxonId": 10069,
+    "months": [
+      346,
+      251,
+      312,
+      157,
+      10,
+      18,
+      2,
+      2,
+      2,
+      82,
+      244,
+      287
+    ],
+    "provinces": [
+      {
+        "name": "北京",
+        "count": 595
+      },
+      {
+        "name": "浙江",
+        "count": 259
+      },
+      {
+        "name": "山东",
+        "count": 256
+      },
+      {
+        "name": "江苏",
+        "count": 108
+      },
+      {
+        "name": "河南",
+        "count": 83
+      },
+      {
+        "name": "上海",
+        "count": 80
+      },
+      {
+        "name": "湖南",
+        "count": 43
+      },
+      {
+        "name": "湖北",
+        "count": 38
+      }
+    ],
+    "chinaObs": 1713,
+    "plate": {
+      "file": "/media/plates/fringilla-montifringilla.webp",
+      "artist": "John Gould",
+      "work": "The Birds of Europe",
+      "year": "1832–1837",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIIBramble_Finch.jpg",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/fringilla-montifringilla-1.mp3",
+        "spectrogram": "/media/spectro/fringilla-montifringilla-1.webp",
+        "durationS": 19.7,
+        "license": "cc-by-nc",
+        "author": "amarzee",
+        "sourceUrl": "https://www.inaturalist.org/observations/373488518",
+        "place": "黑龙江",
+        "month": 6,
+        "modelConfidence": 0.83
+      }
+    ]
+  },
+  {
+    "id": "gracupica-nigricollis",
+    "sci": "Gracupica nigricollis",
+    "zh": "黑领椋鸟",
+    "en": "Black-collared Starling",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Sturnidae",
+      "zh": "椋鸟科"
+    },
+    "birdnetLabels": [
+      "Gracupica nigricollis"
+    ],
+    "inatTaxonId": 145098,
+    "months": [
+      136,
+      120,
+      136,
+      200,
+      179,
+      131,
+      133,
+      115,
+      121,
+      113,
+      145,
+      102
+    ],
+    "provinces": [
+      {
+        "name": "广东",
+        "count": 893
+      },
+      {
+        "name": "福建",
+        "count": 269
+      },
+      {
+        "name": "上海",
+        "count": 96
+      },
+      {
+        "name": "江西",
+        "count": 80
+      },
+      {
+        "name": "江苏",
+        "count": 77
+      },
+      {
+        "name": "海南",
+        "count": 55
+      },
+      {
+        "name": "浙江",
+        "count": 54
+      },
+      {
+        "name": "安徽",
+        "count": 22
+      }
+    ],
+    "chinaObs": 1631,
+    "plate": null,
+    "recordings": [
+      {
+        "file": "/media/audio/gracupica-nigricollis-1.mp3",
+        "spectrogram": "/media/spectro/gracupica-nigricollis-1.webp",
+        "durationS": 17.0,
+        "license": "cc-by",
+        "author": "lynxisme",
+        "sourceUrl": "https://www.inaturalist.org/observations/327449415",
+        "place": "广东",
+        "month": 11,
+        "modelConfidence": 0.98
+      },
+      {
+        "file": "/media/audio/gracupica-nigricollis-2.mp3",
+        "spectrogram": "/media/spectro/gracupica-nigricollis-2.webp",
+        "durationS": 4.6,
+        "license": "cc-by-nc",
+        "author": "jsmith03",
+        "sourceUrl": "https://www.inaturalist.org/observations/104328225",
+        "place": "广东",
+        "month": 1,
+        "modelConfidence": 0.98
+      },
+      {
+        "file": "/media/audio/gracupica-nigricollis-3.mp3",
+        "spectrogram": "/media/spectro/gracupica-nigricollis-3.webp",
+        "durationS": 16.2,
+        "license": "cc-by-nc",
+        "author": "southsand",
+        "sourceUrl": "https://www.inaturalist.org/observations/188893495",
+        "place": "福建",
+        "month": 10,
+        "modelConfidence": 0.94
+      }
+    ]
+  },
+  {
+    "id": "prinia-inornata",
+    "sci": "Prinia inornata",
+    "zh": "纯色山鹪莺",
+    "en": "Plain Prinia",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Cisticolidae",
+      "zh": "扇尾莺科"
+    },
+    "birdnetLabels": [
+      "Prinia inornata"
+    ],
+    "inatTaxonId": 7710,
+    "months": [
+      195,
+      160,
+      105,
+      144,
+      149,
+      97,
+      87,
+      99,
+      113,
+      124,
+      122,
+      142
+    ],
+    "provinces": [
+      {
+        "name": "浙江",
+        "count": 331
+      },
+      {
+        "name": "广东",
+        "count": 272
+      },
+      {
+        "name": "江苏",
+        "count": 140
+      },
+      {
+        "name": "福建",
+        "count": 125
+      },
+      {
+        "name": "上海",
+        "count": 121
+      },
+      {
+        "name": "江西",
+        "count": 89
+      },
+      {
+        "name": "四川",
+        "count": 85
+      },
+      {
+        "name": "湖南",
+        "count": 83
+      }
+    ],
+    "chinaObs": 1537,
+    "plate": {
+      "file": "/media/plates/prinia-inornata.webp",
+      "artist": "J. G. Keulemans",
+      "work": "A History of the Birds of Ceylon (W. Vincent Legge)",
+      "year": "1878–1880",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://archive.org/details/historyofbirdsof01legg/page/n637/mode/1up",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/prinia-inornata-1.mp3",
+        "spectrogram": "/media/spectro/prinia-inornata-1.webp",
+        "durationS": 9.7,
+        "license": "cc-by-nc",
+        "author": "amarzee",
+        "sourceUrl": "https://www.inaturalist.org/observations/294742723",
+        "place": "江苏",
+        "month": 7,
+        "modelConfidence": 0.83
+      },
+      {
+        "file": "/media/audio/prinia-inornata-2.mp3",
+        "spectrogram": "/media/spectro/prinia-inornata-2.webp",
+        "durationS": 9.6,
+        "license": "cc-by-nc-sa",
+        "author": "redpandacat",
+        "sourceUrl": "https://www.inaturalist.org/observations/88495732",
+        "place": "贵州",
+        "month": 7,
+        "modelConfidence": 0.78
+      },
+      {
+        "file": "/media/audio/prinia-inornata-3.mp3",
+        "spectrogram": "/media/spectro/prinia-inornata-3.webp",
+        "durationS": 10.9,
+        "license": "cc-by-nc",
+        "author": "hsieh_will",
+        "sourceUrl": "https://www.inaturalist.org/observations/329780896",
+        "place": "山东",
+        "month": 12,
+        "modelConfidence": 0.79
+      }
+    ]
+  },
+  {
+    "id": "hypsipetes-leucocephalus",
+    "sci": "Hypsipetes leucocephalus",
+    "zh": "黑短脚鹎",
+    "en": "Black Bulbul",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Pycnonotidae",
+      "zh": "鹎科"
+    },
+    "birdnetLabels": [
+      "Hypsipetes leucocephalus"
+    ],
+    "inatTaxonId": 204524,
+    "months": [
+      133,
+      132,
+      111,
+      188,
+      212,
+      148,
+      144,
+      69,
+      76,
+      79,
+      64,
+      89
+    ],
+    "provinces": [
+      {
+        "name": "浙江",
+        "count": 554
+      },
+      {
+        "name": "广东",
+        "count": 204
+      },
+      {
+        "name": "福建",
+        "count": 155
+      },
+      {
+        "name": "江苏",
+        "count": 139
+      },
+      {
+        "name": "云南",
+        "count": 118
+      },
+      {
+        "name": "四川",
+        "count": 63
+      },
+      {
+        "name": "贵州",
+        "count": 41
+      },
+      {
+        "name": "江西",
+        "count": 36
+      }
+    ],
+    "chinaObs": 1445,
+    "plate": null,
+    "recordings": [
+      {
+        "file": "/media/audio/hypsipetes-leucocephalus-1.mp3",
+        "spectrogram": "/media/spectro/hypsipetes-leucocephalus-1.webp",
+        "durationS": 11.5,
+        "license": "cc-by-nc",
+        "author": "shiguangshi",
+        "sourceUrl": "https://www.inaturalist.org/observations/183868680",
+        "place": "浙江",
+        "month": 8,
+        "modelConfidence": 0.94
+      },
+      {
+        "file": "/media/audio/hypsipetes-leucocephalus-2.mp3",
+        "spectrogram": "/media/spectro/hypsipetes-leucocephalus-2.webp",
+        "durationS": 17.1,
+        "license": "cc-by-nc",
+        "author": "timberwolflh",
+        "sourceUrl": "https://www.inaturalist.org/observations/301958996",
+        "place": "江苏",
+        "month": 7,
+        "modelConfidence": 0.95
+      },
+      {
+        "file": "/media/audio/hypsipetes-leucocephalus-3.mp3",
+        "spectrogram": "/media/spectro/hypsipetes-leucocephalus-3.webp",
+        "durationS": 14.8,
+        "license": "cc-by-nc",
+        "author": "wresy",
+        "sourceUrl": "https://www.inaturalist.org/observations/415808940",
+        "place": "江苏",
+        "month": 11,
+        "modelConfidence": 0.68
+      }
+    ]
+  },
+  {
+    "id": "phasianus-colchicus",
+    "sci": "Phasianus colchicus",
+    "zh": "环颈雉",
+    "en": "Ring-necked Pheasant",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Galliformes",
+      "zh": "鸡形目"
+    },
+    "family": {
+      "sci": "Phasianidae",
+      "zh": "雉科"
+    },
+    "birdnetLabels": [
+      "Phasianus colchicus"
+    ],
+    "inatTaxonId": 981,
+    "months": [
+      94,
+      108,
+      98,
+      169,
+      224,
+      170,
+      138,
+      86,
+      66,
+      97,
+      88,
+      65
+    ],
+    "provinces": [
+      {
+        "name": "北京",
+        "count": 193
+      },
+      {
+        "name": "山东",
+        "count": 171
+      },
+      {
+        "name": "江苏",
+        "count": 117
+      },
+      {
+        "name": "浙江",
+        "count": 93
+      },
+      {
+        "name": "上海",
+        "count": 65
+      },
+      {
+        "name": "河北",
+        "count": 63
+      },
+      {
+        "name": "河南",
+        "count": 63
+      },
+      {
+        "name": "甘肃",
+        "count": 60
+      }
+    ],
+    "chinaObs": 1403,
+    "plate": {
+      "file": "/media/plates/phasianus-colchicus.webp",
+      "artist": "John Gould",
+      "work": "The Birds of Europe",
+      "year": "1832–1837",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIVCommon_Pheasant.jpg",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/phasianus-colchicus-1.mp3",
+        "spectrogram": "/media/spectro/phasianus-colchicus-1.webp",
+        "durationS": 10.4,
+        "license": "cc-by-nc",
+        "author": "virfolk",
+        "sourceUrl": "https://www.inaturalist.org/observations/284045923",
+        "place": "甘肃",
+        "month": 5,
+        "modelConfidence": 0.97
+      },
+      {
+        "file": "/media/audio/phasianus-colchicus-2.mp3",
+        "spectrogram": "/media/spectro/phasianus-colchicus-2.webp",
+        "durationS": 18.4,
+        "license": "cc-by-nc",
+        "author": "wresy",
+        "sourceUrl": "https://www.inaturalist.org/observations/295290680",
+        "place": "北京",
+        "month": 6,
+        "modelConfidence": 0.98
+      },
+      {
+        "file": "/media/audio/phasianus-colchicus-3.mp3",
+        "spectrogram": "/media/spectro/phasianus-colchicus-3.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "alexander_naumov",
+        "sourceUrl": "https://www.inaturalist.org/observations/345068814",
+        "place": "云南",
+        "month": 3,
+        "modelConfidence": 0.95
+      }
+    ]
+  },
+  {
+    "id": "dendrocopos-major",
+    "sci": "Dendrocopos major",
+    "zh": "大斑啄木鸟",
+    "en": "Great Spotted Woodpecker",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Piciformes",
+      "zh": "䴕形目"
+    },
+    "family": {
+      "sci": "Picidae",
+      "zh": "啄木鸟科"
+    },
+    "birdnetLabels": [
+      "Dendrocopos major"
+    ],
+    "inatTaxonId": 17871,
+    "months": [
+      153,
+      159,
+      137,
+      124,
+      147,
+      134,
+      55,
+      46,
+      99,
+      107,
+      117,
+      124
+    ],
+    "provinces": [
+      {
+        "name": "北京",
+        "count": 690
+      },
+      {
+        "name": "江苏",
+        "count": 117
+      },
+      {
+        "name": "山东",
+        "count": 79
+      },
+      {
+        "name": "河南",
+        "count": 68
+      },
+      {
+        "name": "浙江",
+        "count": 60
+      },
+      {
+        "name": "四川",
+        "count": 54
+      },
+      {
+        "name": "甘肃",
+        "count": 38
+      },
+      {
+        "name": "黑龙江",
+        "count": 32
+      }
+    ],
+    "chinaObs": 1402,
+    "plate": {
+      "file": "/media/plates/dendrocopos-major.webp",
+      "artist": "John Gould",
+      "work": "The Birds of Europe",
+      "year": "1832–1837",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:GouldBirdsEuropeIIIGreat_Spotted_Woodpecker.jpg",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/dendrocopos-major-1.mp3",
+        "spectrogram": "/media/spectro/dendrocopos-major-1.webp",
+        "durationS": 4.0,
+        "license": "cc-by-nc",
+        "author": "amuro33",
+        "sourceUrl": "https://www.inaturalist.org/observations/329834189",
+        "place": "山东",
+        "month": 12,
+        "modelConfidence": 0.93
+      },
+      {
+        "file": "/media/audio/dendrocopos-major-2.mp3",
+        "spectrogram": "/media/spectro/dendrocopos-major-2.webp",
+        "durationS": 16.0,
+        "license": "cc-by-nc",
+        "author": "wsyxbcl",
+        "sourceUrl": "https://www.inaturalist.org/observations/357897481",
+        "place": "北京",
+        "month": 5,
+        "modelConfidence": 0.85
+      },
+      {
+        "file": "/media/audio/dendrocopos-major-3.mp3",
+        "spectrogram": "/media/spectro/dendrocopos-major-3.webp",
+        "durationS": 5.9,
+        "license": "cc-by-nc",
+        "author": "amarzee",
+        "sourceUrl": "https://www.inaturalist.org/observations/261509902",
+        "place": "江苏",
+        "month": 2,
+        "modelConfidence": 0.88
+      }
+    ]
+  },
+  {
+    "id": "phylloscopus-proregulus",
+    "sci": "Phylloscopus proregulus",
+    "zh": "黄腰柳莺",
+    "en": "Pallas's Leaf Warbler",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Phylloscopidae",
+      "zh": "柳莺科"
+    },
+    "birdnetLabels": [
+      "Phylloscopus proregulus"
+    ],
+    "inatTaxonId": 117041,
+    "months": [
+      231,
+      208,
+      153,
+      120,
+      41,
+      11,
+      0,
+      0,
+      21,
+      190,
+      127,
+      132
+    ],
+    "provinces": [
+      {
+        "name": "浙江",
+        "count": 195
+      },
+      {
+        "name": "北京",
+        "count": 170
+      },
+      {
+        "name": "上海",
+        "count": 152
+      },
+      {
+        "name": "江苏",
+        "count": 107
+      },
+      {
+        "name": "河南",
+        "count": 90
+      },
+      {
+        "name": "广东",
+        "count": 84
+      },
+      {
+        "name": "福建",
+        "count": 79
+      },
+      {
+        "name": "山东",
+        "count": 54
+      }
+    ],
+    "chinaObs": 1234,
+    "plate": {
+      "file": "/media/plates/phylloscopus-proregulus.webp",
+      "artist": "John Gould",
+      "work": "The Birds of Europe",
+      "year": "1832–1837",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dalmatian_regulus_gould.jpg",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/phylloscopus-proregulus-1.mp3",
+        "spectrogram": "/media/spectro/phylloscopus-proregulus-1.webp",
+        "durationS": 6.0,
+        "license": "cc-by-nc",
+        "author": "a_zalea",
+        "sourceUrl": "https://www.inaturalist.org/observations/266244037",
+        "place": "浙江",
+        "month": 3,
+        "modelConfidence": 0.98
+      },
+      {
+        "file": "/media/audio/phylloscopus-proregulus-2.mp3",
+        "spectrogram": "/media/spectro/phylloscopus-proregulus-2.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc-sa",
+        "author": "redpandacat",
+        "sourceUrl": "https://www.inaturalist.org/observations/110654128",
+        "place": "贵州",
+        "month": 3,
+        "modelConfidence": 0.97
+      },
+      {
+        "file": "/media/audio/phylloscopus-proregulus-3.mp3",
+        "spectrogram": "/media/spectro/phylloscopus-proregulus-3.webp",
+        "durationS": 7.3,
+        "license": "cc-by-nc",
+        "author": "dongzhujun",
+        "sourceUrl": "https://www.inaturalist.org/observations/267466943",
+        "place": "江苏",
+        "month": 3,
+        "modelConfidence": 0.88
+      }
+    ]
+  },
+  {
+    "id": "corvus-macrorhynchos",
+    "sci": "Corvus macrorhynchos",
+    "zh": "大嘴乌鸦",
+    "en": "Large-billed Crow",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Corvidae",
+      "zh": "鸦科"
+    },
+    "birdnetLabels": [
+      "Corvus macrorhynchos"
+    ],
+    "inatTaxonId": 8026,
+    "months": [
+      104,
+      105,
+      94,
+      86,
+      133,
+      92,
+      115,
+      64,
+      75,
+      148,
+      114,
+      92
+    ],
+    "provinces": [
+      {
+        "name": "北京",
+        "count": 547
+      },
+      {
+        "name": "广东",
+        "count": 124
+      },
+      {
+        "name": "浙江",
+        "count": 124
+      },
+      {
+        "name": "四川",
+        "count": 112
+      },
+      {
+        "name": "吉林",
+        "count": 42
+      },
+      {
+        "name": "陕西",
+        "count": 36
+      },
+      {
+        "name": "云南",
+        "count": 30
+      },
+      {
+        "name": "青海",
+        "count": 27
+      }
+    ],
+    "chinaObs": 1222,
+    "plate": {
+      "file": "/media/plates/corvus-macrorhynchos.webp",
+      "artist": "Philipp Franz von Siebold, Coenraad Jacob Temminck, Hermann Schlegel (eds.)",
+      "work": "Fauna Japonica, Aves",
+      "year": "1844–1850",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://archive.org/details/faunajaponicasi4sieb/page/n264",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/corvus-macrorhynchos-1.mp3",
+        "spectrogram": "/media/spectro/corvus-macrorhynchos-1.webp",
+        "durationS": 15.8,
+        "license": "cc-by-nc",
+        "author": "stevesheepliu",
+        "sourceUrl": "https://www.inaturalist.org/observations/342559891",
+        "place": "北京",
+        "month": 3,
+        "modelConfidence": 0.89
+      },
+      {
+        "file": "/media/audio/corvus-macrorhynchos-2.mp3",
+        "spectrogram": "/media/spectro/corvus-macrorhynchos-2.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "castle_pendragon",
+        "sourceUrl": "https://www.inaturalist.org/observations/245033949",
+        "place": "江西",
+        "month": 10,
+        "modelConfidence": 0.88
+      },
+      {
+        "file": "/media/audio/corvus-macrorhynchos-3.mp3",
+        "spectrogram": "/media/spectro/corvus-macrorhynchos-3.webp",
+        "durationS": 6.4,
+        "license": "cc-by-nc",
+        "author": "ikomata",
+        "sourceUrl": "https://www.inaturalist.org/observations/74335592",
+        "place": "浙江",
+        "month": 4,
+        "modelConfidence": 0.86
+      }
+    ]
+  },
+  {
+    "id": "periparus-venustulus",
+    "sci": "Periparus venustulus",
+    "zh": "黄腹山雀",
+    "en": "Yellow-bellied Tit",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Paridae",
+      "zh": "山雀科"
+    },
+    "birdnetLabels": [
+      "Periparus venustulus"
+    ],
+    "inatTaxonId": 339689,
+    "months": [
+      153,
+      121,
+      147,
+      95,
+      64,
+      53,
+      30,
+      11,
+      34,
+      122,
+      115,
+      108
+    ],
+    "provinces": [
+      {
+        "name": "北京",
+        "count": 246
+      },
+      {
+        "name": "四川",
+        "count": 118
+      },
+      {
+        "name": "江苏",
+        "count": 107
+      },
+      {
+        "name": "浙江",
+        "count": 78
+      },
+      {
+        "name": "上海",
+        "count": 76
+      },
+      {
+        "name": "湖北",
+        "count": 73
+      },
+      {
+        "name": "湖南",
+        "count": 70
+      },
+      {
+        "name": "山东",
+        "count": 68
+      }
+    ],
+    "chinaObs": 1053,
+    "plate": {
+      "file": "/media/plates/periparus-venustulus.webp",
+      "artist": "John Gould & H C Richter",
+      "work": "The Birds of Asia",
+      "year": "1850–1883",
+      "license": "public-domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:ParusVenustulusGould.jpg",
+      "via": "Wikimedia Commons"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/periparus-venustulus-1.mp3",
+        "spectrogram": "/media/spectro/periparus-venustulus-1.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "chengqianzheng",
+        "sourceUrl": "https://www.inaturalist.org/observations/265899790",
+        "place": "山东",
+        "month": 3,
+        "modelConfidence": 0.94
+      },
+      {
+        "file": "/media/audio/periparus-venustulus-2.mp3",
+        "spectrogram": "/media/spectro/periparus-venustulus-2.webp",
+        "durationS": 20.0,
+        "license": "cc-by",
+        "author": "wangqg",
+        "sourceUrl": "https://www.inaturalist.org/observations/72427588",
+        "place": "上海",
+        "month": 3,
+        "modelConfidence": 0.89
+      },
+      {
+        "file": "/media/audio/periparus-venustulus-3.mp3",
+        "spectrogram": "/media/spectro/periparus-venustulus-3.webp",
+        "durationS": 20.0,
+        "license": "cc0",
+        "author": "islander_iskander",
+        "sourceUrl": "https://www.inaturalist.org/observations/293341475",
+        "place": "湖北",
+        "month": 6,
+        "modelConfidence": 0.87
+      }
+    ]
+  },
+  {
+    "id": "schoeniclus-elegans",
+    "sci": "Schoeniclus elegans",
+    "zh": "黄喉鹀",
+    "en": "Yellow-throated Bunting",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Emberizidae",
+      "zh": "鹀科"
+    },
+    "birdnetLabels": [
+      "Schoeniclus elegans",
+      "Emberiza elegans"
+    ],
+    "inatTaxonId": 1720326,
+    "months": [
+      133,
+      141,
+      161,
+      110,
+      51,
+      36,
+      42,
+      13,
+      15,
+      96,
+      139,
+      91
+    ],
+    "provinces": [
+      {
+        "name": "北京",
+        "count": 211
+      },
+      {
+        "name": "浙江",
+        "count": 130
+      },
+      {
+        "name": "江苏",
+        "count": 112
+      },
+      {
+        "name": "山东",
+        "count": 107
+      },
+      {
+        "name": "上海",
+        "count": 93
+      },
+      {
+        "name": "贵州",
+        "count": 72
+      },
+      {
+        "name": "云南",
+        "count": 46
+      },
+      {
+        "name": "四川",
+        "count": 40
+      }
+    ],
+    "chinaObs": 1028,
+    "plate": null,
+    "recordings": [
+      {
+        "file": "/media/audio/schoeniclus-elegans-1.mp3",
+        "spectrogram": "/media/spectro/schoeniclus-elegans-1.webp",
+        "durationS": 19.5,
+        "license": "cc-by",
+        "author": "wangqg",
+        "sourceUrl": "https://www.inaturalist.org/observations/78176905",
+        "place": "吉林",
+        "month": 5,
+        "modelConfidence": 0.94
+      },
+      {
+        "file": "/media/audio/schoeniclus-elegans-2.mp3",
+        "spectrogram": "/media/spectro/schoeniclus-elegans-2.webp",
+        "durationS": 8.6,
+        "license": "cc-by-nc",
+        "author": "antongsky",
+        "sourceUrl": "https://www.inaturalist.org/observations/265164354",
+        "place": "吉林",
+        "month": 3,
+        "modelConfidence": 0.95
+      },
+      {
+        "file": "/media/audio/schoeniclus-elegans-3.mp3",
+        "spectrogram": "/media/spectro/schoeniclus-elegans-3.webp",
+        "durationS": 8.2,
+        "license": "cc-by-nc-sa",
+        "author": "redpandacat",
+        "sourceUrl": "https://www.inaturalist.org/observations/243610569",
+        "place": "贵州",
+        "month": 3,
+        "modelConfidence": 0.89
+      }
+    ],
+    "nameNote": "BirdNET 标签里写作 Emberiza elegans（旧名或同义名）。"
+  },
+  {
+    "id": "ixos-mcclellandii",
+    "sci": "Ixos mcclellandii",
+    "zh": "绿翅短脚鹎",
+    "en": "Mountain Bulbul",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Pycnonotidae",
+      "zh": "鹎科"
+    },
+    "birdnetLabels": [
+      "Ixos mcclellandii"
+    ],
+    "inatTaxonId": 144917,
+    "months": [
+      152,
+      155,
+      119,
+      94,
+      77,
+      52,
+      58,
+      42,
+      55,
+      53,
+      68,
+      90
+    ],
+    "provinces": [
+      {
+        "name": "浙江",
+        "count": 266
+      },
+      {
+        "name": "福建",
+        "count": 179
+      },
+      {
+        "name": "贵州",
+        "count": 86
+      },
+      {
+        "name": "广东",
+        "count": 76
+      },
+      {
+        "name": "云南",
+        "count": 74
+      },
+      {
+        "name": "湖南",
+        "count": 66
+      },
+      {
+        "name": "四川",
+        "count": 49
+      },
+      {
+        "name": "海南",
+        "count": 41
+      }
+    ],
+    "chinaObs": 1015,
+    "plate": null,
+    "recordings": [
+      {
+        "file": "/media/audio/ixos-mcclellandii-1.mp3",
+        "spectrogram": "/media/spectro/ixos-mcclellandii-1.webp",
+        "durationS": 14.2,
+        "license": "cc-by-nc",
+        "author": "wresy",
+        "sourceUrl": "https://www.inaturalist.org/observations/318590494",
+        "place": "福建",
+        "month": 9,
+        "modelConfidence": 0.98
+      },
+      {
+        "file": "/media/audio/ixos-mcclellandii-2.mp3",
+        "spectrogram": "/media/spectro/ixos-mcclellandii-2.webp",
+        "durationS": 18.1,
+        "license": "cc-by-nc",
+        "author": "orcinusss",
+        "sourceUrl": "https://www.inaturalist.org/observations/277955673",
+        "place": "湖北",
+        "month": 5,
+        "modelConfidence": 0.95
+      },
+      {
+        "file": "/media/audio/ixos-mcclellandii-3.mp3",
+        "spectrogram": "/media/spectro/ixos-mcclellandii-3.webp",
+        "durationS": 14.1,
+        "license": "cc-by-nc",
+        "author": "islander_iskander",
+        "sourceUrl": "https://www.inaturalist.org/observations/251289756",
+        "place": "浙江",
+        "month": 11,
+        "modelConfidence": 0.88
+      }
+    ]
+  },
+  {
+    "id": "hemixos-castanonotus",
+    "sci": "Hemixos castanonotus",
+    "zh": "栗背短脚鹎",
+    "en": "Chestnut Bulbul",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Pycnonotidae",
+      "zh": "鹎科"
+    },
+    "birdnetLabels": [
+      "Hemixos castanonotus"
+    ],
+    "inatTaxonId": 14684,
+    "months": [
+      167,
+      138,
+      116,
+      106,
+      96,
+      37,
+      50,
+      29,
+      38,
+      42,
+      80,
+      86
+    ],
+    "provinces": [
+      {
+        "name": "浙江",
+        "count": 327
+      },
+      {
+        "name": "福建",
+        "count": 188
+      },
+      {
+        "name": "广东",
+        "count": 167
+      },
+      {
+        "name": "江苏",
+        "count": 58
+      },
+      {
+        "name": "江西",
+        "count": 53
+      },
+      {
+        "name": "海南",
+        "count": 46
+      },
+      {
+        "name": "湖南",
+        "count": 41
+      },
+      {
+        "name": "贵州",
+        "count": 27
+      }
+    ],
+    "chinaObs": 985,
+    "plate": null,
+    "recordings": [
+      {
+        "file": "/media/audio/hemixos-castanonotus-1.mp3",
+        "spectrogram": "/media/spectro/hemixos-castanonotus-1.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "islander_iskander",
+        "sourceUrl": "https://www.inaturalist.org/observations/187551474",
+        "place": "浙江",
+        "month": 10,
+        "modelConfidence": 0.94
+      },
+      {
+        "file": "/media/audio/hemixos-castanonotus-2.mp3",
+        "spectrogram": "/media/spectro/hemixos-castanonotus-2.webp",
+        "durationS": 19.3,
+        "license": "cc-by-nc",
+        "author": "smalltown_huang",
+        "sourceUrl": "https://www.inaturalist.org/observations/255156469",
+        "place": "浙江",
+        "month": 12,
+        "modelConfidence": 0.95
+      },
+      {
+        "file": "/media/audio/hemixos-castanonotus-3.mp3",
+        "spectrogram": "/media/spectro/hemixos-castanonotus-3.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "nhaass",
+        "sourceUrl": "https://www.inaturalist.org/observations/297218414",
+        "place": "浙江",
+        "month": 7,
+        "modelConfidence": 0.92
+      }
+    ]
+  },
+  {
+    "id": "turdus-hortulorum",
+    "sci": "Turdus hortulorum",
+    "zh": "灰背鸫",
+    "en": "Grey-backed Thrush",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Turdidae",
+      "zh": "鸫科"
+    },
+    "birdnetLabels": [
+      "Turdus hortulorum"
+    ],
+    "inatTaxonId": 12770,
+    "months": [
+      222,
+      153,
+      146,
+      65,
+      11,
+      15,
+      5,
+      6,
+      6,
+      98,
+      90,
+      128
+    ],
+    "provinces": [
+      {
+        "name": "上海",
+        "count": 220
+      },
+      {
+        "name": "浙江",
+        "count": 213
+      },
+      {
+        "name": "广东",
+        "count": 142
+      },
+      {
+        "name": "江苏",
+        "count": 114
+      },
+      {
+        "name": "福建",
+        "count": 41
+      },
+      {
+        "name": "山东",
+        "count": 33
+      },
+      {
+        "name": "湖南",
+        "count": 30
+      },
+      {
+        "name": "湖北",
+        "count": 25
+      }
+    ],
+    "chinaObs": 945,
+    "plate": null,
+    "recordings": [
+      {
+        "file": "/media/audio/turdus-hortulorum-1.mp3",
+        "spectrogram": "/media/spectro/turdus-hortulorum-1.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "smalltown_huang",
+        "sourceUrl": "https://www.inaturalist.org/observations/249900100",
+        "place": "浙江",
+        "month": 10,
+        "modelConfidence": 0.82
+      },
+      {
+        "file": "/media/audio/turdus-hortulorum-2.mp3",
+        "spectrogram": "/media/spectro/turdus-hortulorum-2.webp",
+        "durationS": 12.3,
+        "license": "cc-by-nc",
+        "author": "haji-human",
+        "sourceUrl": "https://www.inaturalist.org/observations/414324835",
+        "place": "上海",
+        "month": 11,
+        "modelConfidence": 0.85
+      },
+      {
+        "file": "/media/audio/turdus-hortulorum-3.mp3",
+        "spectrogram": "/media/spectro/turdus-hortulorum-3.webp",
+        "durationS": 14.1,
+        "license": "cc-by-nc",
+        "author": "amarzee",
+        "sourceUrl": "https://www.inaturalist.org/observations/285130223",
+        "place": "黑龙江",
+        "month": 5,
+        "modelConfidence": 0.67
+      }
+    ]
+  },
+  {
+    "id": "dendrocitta-formosae",
+    "sci": "Dendrocitta formosae",
+    "zh": "灰树鹊",
+    "en": "Gray Treepie",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Corvidae",
+      "zh": "鸦科"
+    },
+    "birdnetLabels": [
+      "Dendrocitta formosae"
+    ],
+    "inatTaxonId": 8306,
+    "months": [
+      80,
+      107,
+      64,
+      71,
+      115,
+      67,
+      57,
+      52,
+      56,
+      95,
+      54,
+      53
+    ],
+    "provinces": [
+      {
+        "name": "浙江",
+        "count": 233
+      },
+      {
+        "name": "江苏",
+        "count": 217
+      },
+      {
+        "name": "广东",
+        "count": 129
+      },
+      {
+        "name": "福建",
+        "count": 106
+      },
+      {
+        "name": "云南",
+        "count": 56
+      },
+      {
+        "name": "安徽",
+        "count": 34
+      },
+      {
+        "name": "江西",
+        "count": 26
+      },
+      {
+        "name": "贵州",
+        "count": 16
+      }
+    ],
+    "chinaObs": 871,
+    "plate": null,
+    "recordings": [
+      {
+        "file": "/media/audio/dendrocitta-formosae-1.mp3",
+        "spectrogram": "/media/spectro/dendrocitta-formosae-1.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "islander_iskander",
+        "sourceUrl": "https://www.inaturalist.org/observations/187551131",
+        "place": "浙江",
+        "month": 10,
+        "modelConfidence": 0.94
+      },
+      {
+        "file": "/media/audio/dendrocitta-formosae-2.mp3",
+        "spectrogram": "/media/spectro/dendrocitta-formosae-2.webp",
+        "durationS": 13.6,
+        "license": "cc-by-nc",
+        "author": "amarzee",
+        "sourceUrl": "https://www.inaturalist.org/observations/107021222",
+        "place": "江苏",
+        "month": 2,
+        "modelConfidence": 0.94
+      },
+      {
+        "file": "/media/audio/dendrocitta-formosae-3.mp3",
+        "spectrogram": "/media/spectro/dendrocitta-formosae-3.webp",
+        "durationS": 9.2,
+        "license": "cc-by-nc",
+        "author": "xhttttttt",
+        "sourceUrl": "https://www.inaturalist.org/observations/364184858",
+        "place": "浙江",
+        "month": 5,
+        "modelConfidence": 0.95
+      }
+    ]
+  },
+  {
+    "id": "amaurornis-phoenicurus",
+    "sci": "Amaurornis phoenicurus",
+    "zh": "白胸苦恶鸟",
+    "en": "White-breasted Waterhen",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Gruiformes",
+      "zh": "鹤形目"
+    },
+    "family": {
+      "sci": "Rallidae",
+      "zh": "秧鸡科"
+    },
+    "birdnetLabels": [
+      "Amaurornis phoenicurus"
+    ],
+    "inatTaxonId": 199,
+    "months": [
+      128,
+      74,
+      74,
+      79,
+      73,
+      69,
+      71,
+      46,
+      40,
+      55,
+      83,
+      75
+    ],
+    "provinces": [
+      {
+        "name": "广东",
+        "count": 392
+      },
+      {
+        "name": "福建",
+        "count": 103
+      },
+      {
+        "name": "浙江",
+        "count": 91
+      },
+      {
+        "name": "云南",
+        "count": 80
+      },
+      {
+        "name": "上海",
+        "count": 49
+      },
+      {
+        "name": "海南",
+        "count": 34
+      },
+      {
+        "name": "江苏",
+        "count": 26
+      },
+      {
+        "name": "广西",
+        "count": 21
+      }
+    ],
+    "chinaObs": 867,
+    "plate": {
+      "file": "/media/plates/amaurornis-phoenicurus.webp",
+      "artist": "John Gould, H. C. Richter, William Hart",
+      "work": "The Birds of Asia",
+      "year": "1850–1883",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://archive.org/details/BirdsAsiaJohnGoVIIGoul/page/n275",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/amaurornis-phoenicurus-1.mp3",
+        "spectrogram": "/media/spectro/amaurornis-phoenicurus-1.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "shiguangshi",
+        "sourceUrl": "https://www.inaturalist.org/observations/209071001",
+        "place": "浙江",
+        "month": 4,
+        "modelConfidence": 0.94
+      },
+      {
+        "file": "/media/audio/amaurornis-phoenicurus-2.mp3",
+        "spectrogram": "/media/spectro/amaurornis-phoenicurus-2.webp",
+        "durationS": 2.7,
+        "license": "cc-by-nc",
+        "author": "hsieh_will",
+        "sourceUrl": "https://www.inaturalist.org/observations/279672156",
+        "place": "山东",
+        "month": 5,
+        "modelConfidence": 0.93
+      },
+      {
+        "file": "/media/audio/amaurornis-phoenicurus-3.mp3",
+        "spectrogram": "/media/spectro/amaurornis-phoenicurus-3.webp",
+        "durationS": 15.9,
+        "license": "cc-by-nc",
+        "author": "amarzee",
+        "sourceUrl": "https://www.inaturalist.org/observations/125023120",
+        "place": "江苏",
+        "month": 7,
+        "modelConfidence": 0.88
+      }
+    ]
+  },
+  {
+    "id": "leiothrix-lutea",
+    "sci": "Leiothrix lutea",
+    "zh": "红嘴相思鸟",
+    "en": "Red-billed Leiothrix",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Leiothrichidae",
+      "zh": "噪鹛科"
+    },
+    "birdnetLabels": [
+      "Leiothrix lutea"
+    ],
+    "inatTaxonId": 15560,
+    "months": [
+      71,
+      72,
+      45,
+      74,
+      99,
+      73,
+      69,
+      62,
+      37,
+      34,
+      46,
+      44
+    ],
+    "provinces": [
+      {
+        "name": "四川",
+        "count": 231
+      },
+      {
+        "name": "贵州",
+        "count": 99
+      },
+      {
+        "name": "浙江",
+        "count": 75
+      },
+      {
+        "name": "江苏",
+        "count": 47
+      },
+      {
+        "name": "江西",
+        "count": 38
+      },
+      {
+        "name": "云南",
+        "count": 37
+      },
+      {
+        "name": "安徽",
+        "count": 37
+      },
+      {
+        "name": "上海",
+        "count": 27
+      }
+    ],
+    "chinaObs": 726,
+    "plate": null,
+    "recordings": [
+      {
+        "file": "/media/audio/leiothrix-lutea-1.mp3",
+        "spectrogram": "/media/spectro/leiothrix-lutea-1.webp",
+        "durationS": 7.1,
+        "license": "cc-by-nc",
+        "author": "smalltown_huang",
+        "sourceUrl": "https://www.inaturalist.org/observations/69641408",
+        "place": "浙江",
+        "month": 2,
+        "modelConfidence": 0.94
+      },
+      {
+        "file": "/media/audio/leiothrix-lutea-2.mp3",
+        "spectrogram": "/media/spectro/leiothrix-lutea-2.webp",
+        "durationS": 18.8,
+        "license": "cc-by-nc",
+        "author": "zmp",
+        "sourceUrl": "https://www.inaturalist.org/observations/122459678",
+        "place": "湖南",
+        "month": 6,
+        "modelConfidence": 0.91
+      },
+      {
+        "file": "/media/audio/leiothrix-lutea-3.mp3",
+        "spectrogram": "/media/spectro/leiothrix-lutea-3.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "zmihai",
+        "sourceUrl": "https://www.inaturalist.org/observations/108029833",
+        "place": "广西",
+        "month": 8,
+        "modelConfidence": 0.91
+      }
+    ]
+  },
+  {
+    "id": "phylloscopus-inornatus",
+    "sci": "Phylloscopus inornatus",
+    "zh": "黄眉柳莺",
+    "en": "Yellow-browed Warbler",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Phylloscopidae",
+      "zh": "柳莺科"
+    },
+    "birdnetLabels": [
+      "Phylloscopus inornatus"
+    ],
+    "inatTaxonId": 117028,
+    "months": [
+      40,
+      35,
+      25,
+      139,
+      75,
+      2,
+      0,
+      4,
+      94,
+      156,
+      98,
+      41
+    ],
+    "provinces": [
+      {
+        "name": "北京",
+        "count": 111
+      },
+      {
+        "name": "浙江",
+        "count": 84
+      },
+      {
+        "name": "广东",
+        "count": 75
+      },
+      {
+        "name": "上海",
+        "count": 55
+      },
+      {
+        "name": "云南",
+        "count": 49
+      },
+      {
+        "name": "福建",
+        "count": 45
+      },
+      {
+        "name": "山东",
+        "count": 44
+      },
+      {
+        "name": "海南",
+        "count": 37
+      }
+    ],
+    "chinaObs": 709,
+    "plate": {
+      "file": "/media/plates/phylloscopus-inornatus.webp",
+      "artist": "J. G. Keulemans et al.",
+      "work": "A History of the Birds of Europe (H. E. Dresser)",
+      "year": "1871–1881",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Phylloscopus_inornatus._Dresser.jpg",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/phylloscopus-inornatus-1.mp3",
+        "spectrogram": "/media/spectro/phylloscopus-inornatus-1.webp",
+        "durationS": 14.7,
+        "license": "cc-by-nc",
+        "author": "guanmushan",
+        "sourceUrl": "https://www.inaturalist.org/observations/316436438",
+        "place": "北京",
+        "month": 9,
+        "modelConfidence": 0.97
+      },
+      {
+        "file": "/media/audio/phylloscopus-inornatus-2.mp3",
+        "spectrogram": "/media/spectro/phylloscopus-inornatus-2.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "donredstart",
+        "sourceUrl": "https://www.inaturalist.org/observations/341196191",
+        "place": "上海",
+        "month": 10,
+        "modelConfidence": 0.97
+      },
+      {
+        "file": "/media/audio/phylloscopus-inornatus-3.mp3",
+        "spectrogram": "/media/spectro/phylloscopus-inornatus-3.webp",
+        "durationS": 19.0,
+        "license": "cc-by-nc",
+        "author": "andriy",
+        "sourceUrl": "https://www.inaturalist.org/observations/11307947",
+        "place": "上海",
+        "month": 4,
+        "modelConfidence": 0.92
+      }
+    ]
+  },
+  {
+    "id": "garrulax-canorus",
+    "sci": "Garrulax canorus",
+    "zh": "画眉",
+    "en": "Chinese Hwamei",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Leiothrichidae",
+      "zh": "噪鹛科"
+    },
+    "birdnetLabels": [
+      "Garrulax canorus"
+    ],
+    "inatTaxonId": 15156,
+    "months": [
+      42,
+      42,
+      67,
+      80,
+      97,
+      66,
+      56,
+      54,
+      16,
+      35,
+      35,
+      27
+    ],
+    "provinces": [
+      {
+        "name": "浙江",
+        "count": 113
+      },
+      {
+        "name": "广东",
+        "count": 101
+      },
+      {
+        "name": "福建",
+        "count": 68
+      },
+      {
+        "name": "江苏",
+        "count": 64
+      },
+      {
+        "name": "上海",
+        "count": 59
+      },
+      {
+        "name": "安徽",
+        "count": 40
+      },
+      {
+        "name": "湖南",
+        "count": 35
+      },
+      {
+        "name": "江西",
+        "count": 30
+      }
+    ],
+    "chinaObs": 617,
+    "plate": null,
+    "recordings": [
+      {
+        "file": "/media/audio/garrulax-canorus-1.mp3",
+        "spectrogram": "/media/spectro/garrulax-canorus-1.webp",
+        "durationS": 18.9,
+        "license": "cc-by-nc",
+        "author": "amarzee",
+        "sourceUrl": "https://www.inaturalist.org/observations/96558283",
+        "place": "浙江",
+        "month": 9,
+        "modelConfidence": 0.84
+      },
+      {
+        "file": "/media/audio/garrulax-canorus-2.mp3",
+        "spectrogram": "/media/spectro/garrulax-canorus-2.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "vhdvhd",
+        "sourceUrl": "https://www.inaturalist.org/observations/411272785",
+        "place": "浙江",
+        "month": 10,
+        "modelConfidence": 0.79
+      },
+      {
+        "file": "/media/audio/garrulax-canorus-3.mp3",
+        "spectrogram": "/media/spectro/garrulax-canorus-3.webp",
+        "durationS": 15.9,
+        "license": "cc-by-nc",
+        "author": "wresy",
+        "sourceUrl": "https://www.inaturalist.org/observations/349677077",
+        "place": "江苏",
+        "month": 3,
+        "modelConfidence": 0.8
+      }
+    ]
+  },
+  {
+    "id": "picumnus-innominatus",
+    "sci": "Picumnus innominatus",
+    "zh": "斑姬啄木鸟",
+    "en": "Speckled Piculet",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Piciformes",
+      "zh": "䴕形目"
+    },
+    "family": {
+      "sci": "Picidae",
+      "zh": "啄木鸟科"
+    },
+    "birdnetLabels": [
+      "Picumnus innominatus"
+    ],
+    "inatTaxonId": 17802,
+    "months": [
+      91,
+      78,
+      62,
+      57,
+      54,
+      30,
+      30,
+      17,
+      22,
+      35,
+      48,
+      49
+    ],
+    "provinces": [
+      {
+        "name": "广东",
+        "count": 125
+      },
+      {
+        "name": "浙江",
+        "count": 121
+      },
+      {
+        "name": "江苏",
+        "count": 52
+      },
+      {
+        "name": "云南",
+        "count": 46
+      },
+      {
+        "name": "贵州",
+        "count": 44
+      },
+      {
+        "name": "湖南",
+        "count": 33
+      },
+      {
+        "name": "福建",
+        "count": 33
+      },
+      {
+        "name": "上海",
+        "count": 29
+      }
+    ],
+    "chinaObs": 573,
+    "plate": null,
+    "recordings": [
+      {
+        "file": "/media/audio/picumnus-innominatus-1.mp3",
+        "spectrogram": "/media/spectro/picumnus-innominatus-1.webp",
+        "durationS": 6.5,
+        "license": "cc-by-nc",
+        "author": "cheturapus",
+        "sourceUrl": "https://www.inaturalist.org/observations/200051541",
+        "place": "广东",
+        "month": 12,
+        "modelConfidence": 0.98
+      },
+      {
+        "file": "/media/audio/picumnus-innominatus-2.mp3",
+        "spectrogram": "/media/spectro/picumnus-innominatus-2.webp",
+        "durationS": 5.2,
+        "license": "cc-by-nc-sa",
+        "author": "redpandacat",
+        "sourceUrl": "https://www.inaturalist.org/observations/349272410",
+        "place": "贵州",
+        "month": 4,
+        "modelConfidence": 0.97
+      },
+      {
+        "file": "/media/audio/picumnus-innominatus-3.mp3",
+        "spectrogram": "/media/spectro/picumnus-innominatus-3.webp",
+        "durationS": 5.1,
+        "license": "cc-by-nc",
+        "author": "smalltown_huang",
+        "sourceUrl": "https://www.inaturalist.org/observations/278066084",
+        "place": "四川",
+        "month": 4,
+        "modelConfidence": 0.84
+      }
+    ]
+  },
+  {
+    "id": "cuculus-canorus",
+    "sci": "Cuculus canorus",
+    "zh": "大杜鹃",
+    "en": "Common Cuckoo",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Cuculiformes",
+      "zh": "鹃形目"
+    },
+    "family": {
+      "sci": "Cuculidae",
+      "zh": "杜鹃科"
+    },
+    "birdnetLabels": [
+      "Cuculus canorus"
+    ],
+    "inatTaxonId": 1907,
+    "months": [
+      1,
+      1,
+      2,
+      13,
+      220,
+      173,
+      85,
+      34,
+      22,
+      3,
+      0,
+      0
+    ],
+    "provinces": [
+      {
+        "name": "北京",
+        "count": 141
+      },
+      {
+        "name": "山东",
+        "count": 49
+      },
+      {
+        "name": "新疆",
+        "count": 42
+      },
+      {
+        "name": "四川",
+        "count": 33
+      },
+      {
+        "name": "上海",
+        "count": 32
+      },
+      {
+        "name": "青海",
+        "count": 30
+      },
+      {
+        "name": "江苏",
+        "count": 28
+      },
+      {
+        "name": "浙江",
+        "count": 24
+      }
+    ],
+    "chinaObs": 554,
+    "plate": {
+      "file": "/media/plates/cuculus-canorus.webp",
+      "artist": "Magnus, Wilhelm & Ferdinand von Wright",
+      "work": "Svenska Fåglar",
+      "year": "1828–1838",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bird_illustration_from_Svenska_F%C3%A5glar_(Swedish_Birds)_by_the_von_Wright_brothers_from_rawpixel%27s_original_edition_of_the_publication_00193.jpg",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/cuculus-canorus-1.mp3",
+        "spectrogram": "/media/spectro/cuculus-canorus-1.webp",
+        "durationS": 7.0,
+        "license": "cc-by-nc",
+        "author": "xunjie_xi",
+        "sourceUrl": "https://www.inaturalist.org/observations/363077566",
+        "place": "浙江",
+        "month": 5,
+        "modelConfidence": 0.96
+      },
+      {
+        "file": "/media/audio/cuculus-canorus-2.mp3",
+        "spectrogram": "/media/spectro/cuculus-canorus-2.webp",
+        "durationS": 16.9,
+        "license": "cc-by-nc",
+        "author": "tiantian_zhao",
+        "sourceUrl": "https://www.inaturalist.org/observations/219459766",
+        "place": "上海",
+        "month": 5,
+        "modelConfidence": 0.95
+      },
+      {
+        "file": "/media/audio/cuculus-canorus-3.mp3",
+        "spectrogram": "/media/spectro/cuculus-canorus-3.webp",
+        "durationS": 14.2,
+        "license": "cc-by-nc",
+        "author": "llareta",
+        "sourceUrl": "https://www.inaturalist.org/observations/116927260",
+        "place": "上海",
+        "month": 5,
+        "modelConfidence": 0.93
+      }
+    ]
+  },
+  {
+    "id": "psilopogon-virens",
+    "sci": "Psilopogon virens",
+    "zh": "大拟啄木鸟",
+    "en": "Great Barbet",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Piciformes",
+      "zh": "䴕形目"
+    },
+    "family": {
+      "sci": "Megalaimidae",
+      "zh": "须鴷科"
+    },
+    "birdnetLabels": [
+      "Psilopogon virens"
+    ],
+    "inatTaxonId": 367525,
+    "months": [
+      49,
+      59,
+      64,
+      61,
+      70,
+      25,
+      37,
+      29,
+      25,
+      23,
+      20,
+      22
+    ],
+    "provinces": [
+      {
+        "name": "广东",
+        "count": 173
+      },
+      {
+        "name": "浙江",
+        "count": 80
+      },
+      {
+        "name": "云南",
+        "count": 60
+      },
+      {
+        "name": "四川",
+        "count": 44
+      },
+      {
+        "name": "福建",
+        "count": 42
+      },
+      {
+        "name": "贵州",
+        "count": 40
+      },
+      {
+        "name": "江苏",
+        "count": 23
+      },
+      {
+        "name": "西藏",
+        "count": 6
+      }
+    ],
+    "chinaObs": 484,
+    "plate": null,
+    "recordings": [
+      {
+        "file": "/media/audio/psilopogon-virens-1.mp3",
+        "spectrogram": "/media/spectro/psilopogon-virens-1.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "campbellfmh",
+        "sourceUrl": "https://www.inaturalist.org/observations/412383625",
+        "place": "江苏",
+        "month": 10,
+        "modelConfidence": 0.96
+      },
+      {
+        "file": "/media/audio/psilopogon-virens-2.mp3",
+        "spectrogram": "/media/spectro/psilopogon-virens-2.webp",
+        "durationS": 14.9,
+        "license": "cc-by-nc-sa",
+        "author": "renko30830",
+        "sourceUrl": "https://www.inaturalist.org/observations/298400292",
+        "place": "浙江",
+        "month": 7,
+        "modelConfidence": 0.93
+      },
+      {
+        "file": "/media/audio/psilopogon-virens-3.mp3",
+        "spectrogram": "/media/spectro/psilopogon-virens-3.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "smalltown_huang",
+        "sourceUrl": "https://www.inaturalist.org/observations/267316531",
+        "place": "浙江",
+        "month": 3,
+        "modelConfidence": 0.95
+      }
+    ]
+  },
+  {
+    "id": "otus-sunia",
+    "sci": "Otus sunia",
+    "zh": "红角鸮",
+    "en": "Oriental Scops-Owl",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Strigiformes",
+      "zh": "鸮形目"
+    },
+    "family": {
+      "sci": "Strigidae",
+      "zh": "鸱鸮科"
+    },
+    "birdnetLabels": [
+      "Otus sunia"
+    ],
+    "inatTaxonId": 20234,
+    "months": [
+      1,
+      1,
+      2,
+      103,
+      81,
+      109,
+      54,
+      12,
+      21,
+      58,
+      23,
+      2
+    ],
+    "provinces": [
+      {
+        "name": "山东",
+        "count": 142
+      },
+      {
+        "name": "北京",
+        "count": 90
+      },
+      {
+        "name": "江苏",
+        "count": 54
+      },
+      {
+        "name": "广东",
+        "count": 45
+      },
+      {
+        "name": "上海",
+        "count": 35
+      },
+      {
+        "name": "浙江",
+        "count": 27
+      },
+      {
+        "name": "河南",
+        "count": 10
+      },
+      {
+        "name": "云南",
+        "count": 8
+      }
+    ],
+    "chinaObs": 467,
+    "plate": null,
+    "recordings": [
+      {
+        "file": "/media/audio/otus-sunia-1.mp3",
+        "spectrogram": "/media/spectro/otus-sunia-1.webp",
+        "durationS": 13.8,
+        "license": "cc-by",
+        "author": "wangqg",
+        "sourceUrl": "https://www.inaturalist.org/observations/308937281",
+        "place": "浙江",
+        "month": 8,
+        "modelConfidence": 0.96
+      },
+      {
+        "file": "/media/audio/otus-sunia-2.mp3",
+        "spectrogram": "/media/spectro/otus-sunia-2.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "shiguangshi",
+        "sourceUrl": "https://www.inaturalist.org/observations/215015256",
+        "place": "浙江",
+        "month": 5,
+        "modelConfidence": 0.94
+      },
+      {
+        "file": "/media/audio/otus-sunia-3.mp3",
+        "spectrogram": "/media/spectro/otus-sunia-3.webp",
+        "durationS": 12.6,
+        "license": "cc-by-nc",
+        "author": "ctllex",
+        "sourceUrl": "https://www.inaturalist.org/observations/271183294",
+        "place": "江苏",
+        "month": 4,
+        "modelConfidence": 0.94
+      }
+    ]
+  },
+  {
+    "id": "abroscopus-albogularis",
+    "sci": "Abroscopus albogularis",
+    "zh": "棕脸鹟莺",
+    "en": "Rufous-faced Warbler",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Cettiidae",
+      "zh": "树莺科"
+    },
+    "birdnetLabels": [
+      "Abroscopus albogularis"
+    ],
+    "inatTaxonId": 116786,
+    "months": [
+      57,
+      57,
+      56,
+      50,
+      49,
+      23,
+      22,
+      10,
+      21,
+      45,
+      28,
+      15
+    ],
+    "provinces": [
+      {
+        "name": "浙江",
+        "count": 127
+      },
+      {
+        "name": "四川",
+        "count": 59
+      },
+      {
+        "name": "贵州",
+        "count": 59
+      },
+      {
+        "name": "福建",
+        "count": 46
+      },
+      {
+        "name": "湖南",
+        "count": 27
+      },
+      {
+        "name": "江苏",
+        "count": 23
+      },
+      {
+        "name": "湖北",
+        "count": 21
+      },
+      {
+        "name": "上海",
+        "count": 18
+      }
+    ],
+    "chinaObs": 433,
+    "plate": null,
+    "recordings": [
+      {
+        "file": "/media/audio/abroscopus-albogularis-1.mp3",
+        "spectrogram": "/media/spectro/abroscopus-albogularis-1.webp",
+        "durationS": 8.5,
+        "license": "cc-by-nc",
+        "author": "amarzee",
+        "sourceUrl": "https://www.inaturalist.org/observations/110158530",
+        "place": "江苏",
+        "month": 4,
+        "modelConfidence": 0.96
+      },
+      {
+        "file": "/media/audio/abroscopus-albogularis-2.mp3",
+        "spectrogram": "/media/spectro/abroscopus-albogularis-2.webp",
+        "durationS": 19.3,
+        "license": "cc-by-nc",
+        "author": "shiguangshi",
+        "sourceUrl": "https://www.inaturalist.org/observations/218285204",
+        "place": "浙江",
+        "month": 5,
+        "modelConfidence": 0.98
+      },
+      {
+        "file": "/media/audio/abroscopus-albogularis-3.mp3",
+        "spectrogram": "/media/spectro/abroscopus-albogularis-3.webp",
+        "durationS": 15.7,
+        "license": "cc-by-nc",
+        "author": "smalltown_huang",
+        "sourceUrl": "https://www.inaturalist.org/observations/361158012",
+        "place": "浙江",
+        "month": 5,
+        "modelConfidence": 0.96
+      }
+    ]
+  },
+  {
+    "id": "oriolus-chinensis",
+    "sci": "Oriolus chinensis",
+    "zh": "黑枕黄鹂",
+    "en": "Black-naped Oriole",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Oriolidae",
+      "zh": "黄鹂科"
+    },
+    "birdnetLabels": [
+      "Oriolus chinensis"
+    ],
+    "inatTaxonId": 7867,
+    "months": [
+      3,
+      3,
+      8,
+      16,
+      131,
+      68,
+      34,
+      27,
+      81,
+      41,
+      7,
+      0
+    ],
+    "provinces": [
+      {
+        "name": "浙江",
+        "count": 53
+      },
+      {
+        "name": "广东",
+        "count": 40
+      },
+      {
+        "name": "江苏",
+        "count": 37
+      },
+      {
+        "name": "北京",
+        "count": 36
+      },
+      {
+        "name": "上海",
+        "count": 34
+      },
+      {
+        "name": "山东",
+        "count": 33
+      },
+      {
+        "name": "河南",
+        "count": 25
+      },
+      {
+        "name": "四川",
+        "count": 21
+      }
+    ],
+    "chinaObs": 419,
+    "plate": {
+      "file": "/media/plates/oriolus-chinensis.webp",
+      "artist": "John Gould and W Hart",
+      "work": "The Birds of Asia",
+      "year": "1850–1883",
+      "license": "public-domain",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:OriolusChinensisGould.jpg",
+      "via": "Wikimedia Commons"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/oriolus-chinensis-1.mp3",
+        "spectrogram": "/media/spectro/oriolus-chinensis-1.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "andriy",
+        "sourceUrl": "https://www.inaturalist.org/observations/95124476",
+        "place": "上海",
+        "month": 8,
+        "modelConfidence": 0.78
+      },
+      {
+        "file": "/media/audio/oriolus-chinensis-2.mp3",
+        "spectrogram": "/media/spectro/oriolus-chinensis-2.webp",
+        "durationS": 20.0,
+        "license": "cc-by-nc",
+        "author": "antongsky",
+        "sourceUrl": "https://www.inaturalist.org/observations/265165441",
+        "place": "浙江",
+        "month": 5,
+        "modelConfidence": 0.86
+      },
+      {
+        "file": "/media/audio/oriolus-chinensis-3.mp3",
+        "spectrogram": "/media/spectro/oriolus-chinensis-3.webp",
+        "durationS": 3.7,
+        "license": "cc-by",
+        "author": "zinogre",
+        "sourceUrl": "https://www.inaturalist.org/observations/121379584",
+        "place": "河南",
+        "month": 6,
+        "modelConfidence": 0.65
+      }
+    ]
+  },
+  {
+    "id": "horornis-fortipes",
+    "sci": "Horornis fortipes",
+    "zh": "强脚树莺",
+    "en": "Brownish-flanked Bush Warbler",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Cettiidae",
+      "zh": "树莺科"
+    },
+    "birdnetLabels": [
+      "Horornis fortipes"
+    ],
+    "inatTaxonId": 339710,
+    "months": [
+      42,
+      38,
+      47,
+      41,
+      32,
+      34,
+      22,
+      13,
+      2,
+      7,
+      23,
+      22
+    ],
+    "provinces": [
+      {
+        "name": "浙江",
+        "count": 90
+      },
+      {
+        "name": "广东",
+        "count": 35
+      },
+      {
+        "name": "贵州",
+        "count": 35
+      },
+      {
+        "name": "江苏",
+        "count": 31
+      },
+      {
+        "name": "四川",
+        "count": 26
+      },
+      {
+        "name": "湖南",
+        "count": 23
+      },
+      {
+        "name": "安徽",
+        "count": 13
+      },
+      {
+        "name": "湖北",
+        "count": 12
+      }
+    ],
+    "chinaObs": 323,
+    "plate": null,
+    "recordings": [
+      {
+        "file": "/media/audio/horornis-fortipes-1.mp3",
+        "spectrogram": "/media/spectro/horornis-fortipes-1.webp",
+        "durationS": 19.4,
+        "license": "cc-by-nc",
+        "author": "smalltown_huang",
+        "sourceUrl": "https://www.inaturalist.org/observations/278916308",
+        "place": "浙江",
+        "month": 3,
+        "modelConfidence": 0.89
+      },
+      {
+        "file": "/media/audio/horornis-fortipes-2.mp3",
+        "spectrogram": "/media/spectro/horornis-fortipes-2.webp",
+        "durationS": 5.0,
+        "license": "cc-by",
+        "author": "wangqg",
+        "sourceUrl": "https://www.inaturalist.org/observations/283089924",
+        "place": "上海",
+        "month": 5,
+        "modelConfidence": 0.93
+      },
+      {
+        "file": "/media/audio/horornis-fortipes-3.mp3",
+        "spectrogram": "/media/spectro/horornis-fortipes-3.webp",
+        "durationS": 2.0,
+        "license": "cc-by-nc",
+        "author": "jeholopterus",
+        "sourceUrl": "https://www.inaturalist.org/observations/229943656",
+        "place": "江苏",
+        "month": 5,
+        "modelConfidence": 0.87
+      }
+    ]
+  },
+  {
+    "id": "caprimulgus-jotaka",
+    "sci": "Caprimulgus jotaka",
+    "zh": "普通夜鹰",
+    "en": "Gray Nightjar",
+    "zhSource": "iNaturalist zh-CN",
+    "order": {
+      "sci": "Caprimulgiformes",
+      "zh": "夜鹰目"
+    },
+    "family": {
+      "sci": "Caprimulgidae",
+      "zh": "夜鹰科"
+    },
+    "birdnetLabels": [
+      "Caprimulgus jotaka"
+    ],
+    "inatTaxonId": 367509,
+    "months": [
+      0,
+      1,
+      8,
+      78,
+      56,
+      63,
+      27,
+      9,
+      23,
+      27,
+      12,
+      0
+    ],
+    "provinces": [
+      {
+        "name": "浙江",
+        "count": 51
+      },
+      {
+        "name": "广东",
+        "count": 42
+      },
+      {
+        "name": "上海",
+        "count": 38
+      },
+      {
+        "name": "江苏",
+        "count": 29
+      },
+      {
+        "name": "福建",
+        "count": 27
+      },
+      {
+        "name": "山东",
+        "count": 19
+      },
+      {
+        "name": "海南",
+        "count": 12
+      },
+      {
+        "name": "湖南",
+        "count": 11
+      }
+    ],
+    "chinaObs": 304,
+    "plate": null,
+    "recordings": [
+      {
+        "file": "/media/audio/caprimulgus-jotaka-1.mp3",
+        "spectrogram": "/media/spectro/caprimulgus-jotaka-1.webp",
+        "durationS": 17.1,
+        "license": "cc-by-nc",
+        "author": "amarzee",
+        "sourceUrl": "https://www.inaturalist.org/observations/117852425",
+        "place": "江苏",
+        "month": 5,
+        "modelConfidence": 0.95
+      },
+      {
+        "file": "/media/audio/caprimulgus-jotaka-2.mp3",
+        "spectrogram": "/media/spectro/caprimulgus-jotaka-2.webp",
+        "durationS": 6.4,
+        "license": "cc-by",
+        "author": "lynxisme",
+        "sourceUrl": "https://www.inaturalist.org/observations/286802505",
+        "place": "浙江",
+        "month": 6,
+        "modelConfidence": 0.96
+      },
+      {
+        "file": "/media/audio/caprimulgus-jotaka-3.mp3",
+        "spectrogram": "/media/spectro/caprimulgus-jotaka-3.webp",
+        "durationS": 7.2,
+        "license": "cc-by-nc",
+        "author": "nj_sam",
+        "sourceUrl": "https://www.inaturalist.org/observations/272194931",
+        "place": "上海",
+        "month": 4,
+        "modelConfidence": 0.95
+      }
+    ]
+  }
+]

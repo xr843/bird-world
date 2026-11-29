@@ -1,0 +1,132 @@
+[
+  {
+    "id": "pycnonotus-sinensis",
+    "sci": "Pycnonotus sinensis",
+    "zh": "白头鹎",
+    "en": "Light-vented Bulbul",
+    "zhSource": "中国鸟类分类与分布名录（第四版）",
+    "order": { "sci": "Passeriformes", "zh": "雀形目" },
+    "family": { "sci": "Pycnonotidae", "zh": "鹎科" },
+    "birdnetLabels": ["Pycnonotus sinensis"],
+    "inatTaxonId": 13491,
+    "months": [820, 760, 910, 1040, 1120, 980, 760, 690, 720, 780, 830, 870],
+    "provinces": [
+      { "name": "上海", "count": 2410 },
+      { "name": "浙江", "count": 1880 },
+      { "name": "江苏", "count": 1320 },
+      { "name": "广东", "count": 1105 },
+      { "name": "福建", "count": 760 }
+    ],
+    "chinaObs": 10280,
+    "plate": {
+      "file": "/media/plates/pycnonotus-sinensis.webp",
+      "artist": "John Gould",
+      "work": "The Birds of Asia",
+      "year": "1850–1883",
+      "license": "cc-by-sa-4.0",
+      "sourceUrl": "https://www.biodiversitylibrary.org/",
+      "via": "Fugleramme"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/pycnonotus-sinensis-1.mp3",
+        "spectrogram": "/media/spectrograms/pycnonotus-sinensis-1.webp",
+        "durationS": 14.2,
+        "license": "cc-by-nc",
+        "author": "fixture_user_a",
+        "sourceUrl": "https://www.inaturalist.org/observations/1",
+        "place": "上海",
+        "month": 4
+      },
+      {
+        "file": "/media/audio/pycnonotus-sinensis-2.mp3",
+        "spectrogram": "/media/spectrograms/pycnonotus-sinensis-2.webp",
+        "durationS": 8.6,
+        "license": "cc-by",
+        "author": "fixture_user_b",
+        "sourceUrl": "https://www.inaturalist.org/observations/2",
+        "place": "浙江杭州",
+        "month": 11
+      }
+    ]
+  },
+  {
+    "id": "turdus-mandarinus",
+    "sci": "Turdus mandarinus",
+    "zh": "乌鸫",
+    "en": "Chinese Blackbird",
+    "zhSource": "中国鸟类分类与分布名录（第四版）",
+    "order": { "sci": "Passeriformes", "zh": "雀形目" },
+    "family": { "sci": "Turdidae", "zh": "鸫科" },
+    "birdnetLabels": ["Turdus mandarinus", "Turdus merula"],
+    "inatTaxonId": 979738,
+    "months": [610, 590, 720, 760, 700, 560, 430, 380, 420, 480, 540, 600],
+    "provinces": [
+      { "name": "上海", "count": 1630 },
+      { "name": "江苏", "count": 1010 },
+      { "name": "浙江", "count": 980 },
+      { "name": "四川", "count": 540 }
+    ],
+    "chinaObs": 6800,
+    "plate": {
+      "file": "/media/plates/turdus-mandarinus.webp",
+      "artist": "John Gould",
+      "work": "The Birds of Asia",
+      "license": "public-domain",
+      "sourceUrl": "https://www.biodiversitylibrary.org/"
+    },
+    "recordings": [
+      {
+        "file": "/media/audio/turdus-mandarinus-1.mp3",
+        "spectrogram": "/media/spectrograms/turdus-mandarinus-1.webp",
+        "durationS": 21.0,
+        "license": "cc-by-nc",
+        "author": "fixture_user_c",
+        "sourceUrl": "https://www.inaturalist.org/observations/3",
+        "place": "江苏南京",
+        "month": 3
+      }
+    ],
+    "nameNote": "BirdNET 标签里仍可能出现欧亚乌鸫 Turdus merula，中国境内的记录按乌鸫 Turdus mandarinus 计。"
+  },
+  {
+    "id": "spilopelia-chinensis",
+    "sci": "Spilopelia chinensis",
+    "zh": "珠颈斑鸠",
+    "en": "Spotted Dove",
+    "zhSource": "中国鸟类分类与分布名录（第四版）",
+    "order": { "sci": "Columbiformes", "zh": "鸽形目" },
+    "family": { "sci": "Columbidae", "zh": "鸠鸽科" },
+    "birdnetLabels": ["Streptopelia chinensis", "Spilopelia chinensis"],
+    "inatTaxonId": 144551,
+    "months": [480, 470, 560, 640, 690, 620, 520, 470, 480, 500, 470, 460],
+    "provinces": [
+      { "name": "广东", "count": 1210 },
+      { "name": "上海", "count": 990 },
+      { "name": "浙江", "count": 870 }
+    ],
+    "chinaObs": 6360,
+    "plate": null,
+    "recordings": [],
+    "nameNote": "BirdNET 仍用旧属名 Streptopelia。"
+  },
+  {
+    "id": "phylloscopus-proregulus",
+    "sci": "Phylloscopus proregulus",
+    "zh": "黄腰柳莺",
+    "en": "Pallas's Leaf Warbler",
+    "zhSource": "中国鸟类分类与分布名录（第四版）",
+    "order": { "sci": "Passeriformes", "zh": "雀形目" },
+    "family": { "sci": "Phylloscopidae", "zh": "柳莺科" },
+    "birdnetLabels": ["Phylloscopus proregulus"],
+    "inatTaxonId": 15057,
+    "months": [210, 190, 160, 60, 20, 8, 6, 9, 40, 150, 260, 240],
+    "provinces": [
+      { "name": "上海", "count": 420 },
+      { "name": "江苏", "count": 260 }
+    ],
+    "chinaObs": 1353,
+    "plate": null,
+    "recordings": []
+  }
+]

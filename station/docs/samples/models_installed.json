@@ -1,0 +1,25 @@
+[
+    {
+        "catalogId": "birdnet-plus-v3.0",
+        "variantId": "fp32-3.0.1",
+        "modelPath": "<repo>/station/.runtime/models/birdnet-plus-v3.0/birdnet_plus_v3.0.1_fp32.onnx",
+        "labelsPath": "<repo>/station/.runtime/models/birdnet-plus-v3.0/birdnet_plus_v3.0.1_labels.txt",
+        "installedAt": "2026-11-29T13:26:16.709496514+08:00",
+        "version": "3.0.1"
+    },
+    {
+        "catalogId": "birdnet-v2.4",
+        "variantId": "builtin",
+        "modelPath": "",
+        "labelsPath": "",
+        "installedAt": "2026-11-29T13:26:45.126114532+08:00",
+        "version": "2.4"
+    },
+    {
+        "catalogId": "birdnet-geomodel-v3",
+        "modelPath": "<repo>/station/.runtime/models/shared/geomodel_v3.0.2_fp16.onnx",
+        "labelsPath": "<repo>/station/.runtime/models/shared/geomodel_v3.0.2_labels.txt",
+        "installedAt": "2026-11-29T13:25:54.020929512+08:00",
+        "version": "3.0.2"
+    }
+]
