@@ -28,9 +28,7 @@ export function AboutPage({ source, species }: { source: SpeciesSource; species:
       <p className="eyebrow">关于</p>
       <h1 id="page-title" className="hero__title">关于这座图鉴</h1>
       <p>
-        鸟类世界是一份开源的中国常见鸟中文图鉴，外加一座自建的窗外鸟鸣电台。它是{' '}
-        <Ext href="https://insect-world.pages.dev">昆虫世界</Ext> 的姊妹项目，代码在{' '}
-        <Ext href={REPO}>GitHub</Ext>，以 MIT 许可开源。
+        鸟类世界是一份开源的中国常见鸟中文图鉴，外加一座自建的窗外鸟鸣电台。
       </p>
 
       <aside className="note" aria-label="免责声明">
