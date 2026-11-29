@@ -717,7 +717,7 @@ a:hover {
   flex: 1;
   min-width: 0;
   height: 84px;
-  background: var(--ink);
+  background: var(--raise); /* 加载前的占位：纸色，避免露出黑块 */
   border-radius: 3px;
   overflow: hidden;
 }

@@ -181,9 +181,78 @@ Turdus hortulorum:
   year: "1899–1902"
   crop: [0.1, 0.22, 0.72, 0.75]
 
+# ---- 华南补充物种 ----
+
+Aethopyga christinae:
+  source: commons
+  title: "File:Aethopyga christinae 1870.jpg"
+  caption: "Aethopyga christinae（Commons 上从 Ibis 1870 图版裁出的本种）"
+  artist: "J. G. Keulemans"
+  work: "The Ibis (1870)"
+  year: "1870"
+  crop: [0, 0, 1, 1]
+
+Cyanoderma ruficeps:
+  source: commons
+  title: "File:BirdsAsiaJohnGoIVGoul 0048.jpg"
+  caption: "STACHYRIS RUFICEPS = Cyanoderma ruficeps"
+  artist: "John Gould, H. C. Richter"
+  work: "The Birds of Asia, vol. 4"
+  year: "1850–1883"
+  crop: [0.2, 0.22, 0.85, 0.72]
+
+Pterorhinus chinensis:
+  source: commons
+  title: "File:GarrulaxChinensisGould.jpg"
+  caption: "GARRULAX CHINENSIS = Pterorhinus chinensis"
+  artist: "John Gould, H. C. Richter"
+  work: "The Birds of Asia, vol. 3"
+  year: "1850–1883"
+  crop: [0.1, 0.03, 1.0, 0.82]
+
+Dicaeum ignipectus:
+  source: commons
+  title: "File:DicaeumIgnipectusGould.jpg"
+  caption: "MYZANTHE IGNIPECTUS = Dicaeum ignipectus"
+  artist: "John Gould, H. C. Richter"
+  work: "The Birds of Asia"
+  year: "1850–1883"
+  crop: [0.1, 0.05, 0.95, 0.8]
+
+Psilopogon faber:
+  source: commons
+  title: "File:Megalaima faber 1870.jpg"
+  caption: "Megalaema faber = Psilopogon faber（Commons 上从 Ibis 1870 图版裁出的 1 号鸟；同版 2 号为台湾拟啄木鸟，未用）"
+  artist: "J. G. Keulemans"
+  work: "The Ibis (1870)"
+  year: "1870"
+  crop: [0, 0, 1, 1]
+
+Glaucidium cuculoides:
+  source: commons
+  title: "File:A century of birds from the Himalaya Mountains (TAB. IV) (9237210185).jpg"
+  caption: "NOCTUA CUCULOIDES = Glaucidium cuculoides（喜马拉雅指名亚种）"
+  artist: "Elizabeth Gould (lithograph), John Gould"
+  work: "A Century of Birds from the Himalaya Mountains, tab. IV"
+  year: "1831"
+  crop: [0.25, 0.25, 0.75, 0.72]
+  nameNote: "插图画的是喜马拉雅的指名亚种；华南的亚种羽色略偏棕。"
+
+Yungipicus canicapillus:
+  source: commons
+  title: "File:BirdsAsiaJohnGoVIGoul 0116.jpg"
+  caption: "IYNGIPICUS CANICAPILLUS = Yungipicus canicapillus"
+  artist: "John Gould, H. C. Richter"
+  work: "The Birds of Asia, vol. 6"
+  year: "1850–1883"
+  crop: [0.15, 0.15, 0.95, 0.82]
+
 # 查过但没收的：
 #   画眉 Garrulax canorus —— Commons 上 Edwards 图版（Iconographia Zoologica UBA01 IZ16400071）印的是
 #     "Turdus fuscus Bengalensis, non maculatus / Die braune indianische Drossel"（孟加拉来的褐色鸫），
 #     只有后人铅笔批注 "Garrulax canorus"，画上也看不出画眉的白色眼纹，不能确认是本种。
 #   黑领椋鸟、绿翅短脚鹎、棕脸鹟莺、强脚树莺 —— Commons、Gould《Birds of Asia》、Fauna Japonica、
 #     A Fasciculus of the Birds of China 里都没找到印有本种学名（或可明确对应的旧名）的公有领域图版。
+#   （华南补充）黄腹山鹪莺 —— 只找到 Ibis 1877 的婆罗洲亚种 rafflesi，且与另一种同版重叠，裁不干净；
+#     棕颈钩嘴鹛、淡眉雀鹛、褐翅鸦鹃、橙腹叶鹎、华南斑胸钩嘴鹛、白颊噪鹛、红尾伯劳 —— 未找到合格图版
+#     （Gould 的 Pomatorhinus erythrocnemis 是台湾的种，不是华南斑胸钩嘴鹛）。

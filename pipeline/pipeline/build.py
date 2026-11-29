@@ -77,6 +77,14 @@ def build(limit: int | None = None) -> list[dict]:
         picked = picked[:limit]
     ids = [p["inat_id"] for p in picked]
     log(f"选出 {len(picked)} 种")
+    REPORTS.mkdir(exist_ok=True)
+    rows = ["# 物种选择", "", "由 `pipeline/select_species.py` 生成。来源「华东」= 沪苏浙常见种（含评测表 20 种必收）；"
+            "「华南」= 补充的华南城市常见鸣禽。", "",
+            "| # | 来源 | 学名 | iNaturalist 编号 | 华东/华南观察数 | 全国开放许可录音数 | 必收 |", "|---|---|---|---|---|---|---|"]
+    for i, p in enumerate(picked, 1):
+        n = p.get("extra_obs", p["east_obs"])
+        rows.append(f"| {i} | {p['region']} | *{p['sci']}* | {p['inat_id']} | {n} | {p['china_sounds']} | {'是' if p['mandatory'] else ''} |")
+    (REPORTS / "species_selection.md").write_text("\n".join(rows) + "\n", encoding="utf-8")
     zh_taxa = inat.taxa(ids, "zh-CN")
     en_taxa = inat.taxa(ids, "en")
     china = china_counts()

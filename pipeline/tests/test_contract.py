@@ -46,7 +46,7 @@ def _check_keys(obj: dict, interface: str, where: str) -> None:
 
 
 def test_species_count_reasonable():
-    assert 50 <= len(SPECIES) <= 70
+    assert 70 <= len(SPECIES) <= 90
 
 
 def test_no_duplicate_ids():

@@ -48,11 +48,27 @@
 | 黑枕黄鹂 | *Oriolus chinensis* | BirdNET 2.4 zh（繁转简） | *Oriolus chinensis* | 黄鹂 |
 | 斑姬啄木鸟 | *Picumnus innominatus* | BirdNET 2.4 zh（繁转简） | *Picumnus innominatus* | （仍是英文：Speckled Piculet） |
 | 大斑啄木鸟 | *Dendrocopos major* | BirdNET 2.4 zh（繁转简） | *Dendrocopos major* | （仍是英文：Great Spotted Woodpecker） |
+| 长尾缝叶莺 | *Orthotomus sutorius* | BirdNET 2.4 zh（繁转简） | *Orthotomus sutorius* | （仍是英文：Common Tailorbird） |
+| 棕颈钩嘴鹛 | *Pomatorhinus ruficollis* | BirdNET 2.4 zh（繁转简） | *Pomatorhinus ruficollis* | （仍是英文：Streak-breasted Scimitar-Babbler） |
+| 淡眉雀鹛 | *Alcippe hueti* | 中国生物物种名录 2023 | *Alcippe hueti* | 灰眶雀鹛 |
+| 淡眉雀鹛 | *Alcippe hueti* | BirdNET 2.4 zh（繁转简） | *Alcippe hueti* | （仍是英文：Huet's Fulvetta） |
+| 黄腹山鹪莺 | *Prinia flaviventris* | BirdNET 2.4 zh（繁转简） | *Prinia flaviventris* | 灰头鹪莺 |
+| 红头穗鹛 | *Cyanoderma ruficeps* | BirdNET 2.4 zh（繁转简） | *Cyanoderma ruficeps* | 山红头 |
+| 华南斑胸钩嘴鹛 | *Erythrogenys swinhoei* | BirdNET 2.4 zh（繁转简） | *Erythrogenys swinhoei* | （仍是英文：Gray-sided Scimitar-Babbler） |
+| 白颊噪鹛 | *Pterorhinus sannio* | BirdNET 2.4 zh（繁转简） | *Pterorhinus sannio* | 白颊噪眉 |
+| 黑喉噪鹛 | *Pterorhinus chinensis* | 中国生物物种名录 2023 |  | （未收录） |
+| 黑喉噪鹛 | *Pterorhinus chinensis* | BirdNET 2.4 zh（繁转简） | *Pterorhinus chinensis* | 黑喉噪眉 |
+| 红胸啄花鸟 | *Dicaeum ignipectus* | BirdNET 2.4 zh（繁转简） | *Dicaeum ignipectus* | 红胸啄花 |
+| 黑眉拟啄木鸟 | *Psilopogon faber* | BirdNET 2.4 zh（繁转简） | *Psilopogon faber* | （仍是英文：Chinese Barbet） |
+| 斑头鸺鹠 | *Glaucidium cuculoides* | BirdNET 2.4 zh（繁转简） | *Glaucidium cuculoides* | （仍是英文：Asian Barred Owlet） |
+| 星头啄木鸟 | *Yungipicus canicapillus* | BirdNET 2.4 zh（繁转简） | *Yungipicus canicapillus* | 小啄木 |
+| 紫啸鸫 | *Myophonus caeruleus* | BirdNET 2.4 zh（繁转简） | *Myophonus caeruleus* | 白斑紫啸鸫 |
 
 ## 科名不一致（iNaturalist zh-CN vs 中国观鸟年报名录 v10.0）
 
 | 科 | iNaturalist | CBR v10.0 |
 |---|---|---|
 | *Megalaimidae* | 须鴷科 | 拟啄木鸟科 |
+| *Timaliidae* | 林鹛科 | 鹛科 |
 
-共 60 种，38 种至少有一处不一致。
+共 78 种，51 种至少有一处不一致。

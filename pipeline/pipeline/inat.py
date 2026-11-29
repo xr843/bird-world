@@ -63,3 +63,17 @@ def taxon_by_name(name: str) -> dict | None:
         if t["name"] == name:
             return t
     return None
+
+
+def species_counts_near(lat: float, lng: float, radius: int, *, max_pages: int = 2, per_page: int = 100,
+                        locale: str = "zh-CN") -> list[dict]:
+    """某坐标半径 radius 公里内的研究级鸟类物种计数。"""
+    out: list[dict] = []
+    for page in range(1, max_pages + 1):
+        d = get_json(f"{API}/observations/species_counts", {
+            "lat": lat, "lng": lng, "radius": radius, "taxon_id": AVES, "quality_grade": "research",
+            "per_page": per_page, "page": page, "locale": locale})
+        out += d["results"]
+        if len(out) >= d["total_results"] or not d["results"]:
+            break
+    return out

@@ -5,6 +5,13 @@
 """
 import argparse
 
+# 人声过滤阈值（BirdNET+ 的 Homo sapiens 分数超过它，就丢弃这段时间内的识别）。全站只在这里设。
+# 取舍（2026-11-29，见 docs/realtime-vs-offline.md）：
+#   0.5  —— 离线实测：对话人声在 0 dB 信噪比下只有 54% 的 5 秒窗口过线，-10 dB 时只有 4%，保护不够；
+#   0.1  —— 同条件下 100% / 79% 的窗口过线；88 条鸟鸣录音离线没有一条的人声分到 0.1；
+#   0.05 —— BirdNET-Go 默认值；实时链路在鸟鸣录音上频繁误触发，吞掉约 13 条录音的正确识别。
+PRIVACY_CONFIDENCE = 0.1
+
 import yaml
 
 ap = argparse.ArgumentParser()
@@ -33,10 +40,7 @@ r["audio"]["sources"] = [] if not a.audio_device else [{  # 模拟站没有声�
 if a.name:
     c["main"]["name"] = a.name
 r["privacyfilter"]["enabled"] = True          # 识别到人声的片段不保存
-# 默认 0.05 太敏感：2026-11-29 实测在 88 条鸟鸣录音上触发 15 次（同一模型离线看抽查的录音，人声分都 ≤0.05），
-# 吞掉 13 条录音的正确识别
-# （第一答案正确 55/88 → 关掉后 68/88）。改 0.5，见 docs/realtime-vs-offline.md。
-r["privacyfilter"]["confidence"] = 0.5
+r["privacyfilter"]["confidence"] = PRIVACY_CONFIDENCE
 r["weather"]["provider"] = "none"             # 天气服务会把站点坐标发出去，关掉
 r["dynamicthreshold"]["enabled"] = False      # 固定阈值，复核数据才前后可比
 r["rtsp"]["streams"] = [] if not a.udp else [{
