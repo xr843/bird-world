@@ -1,0 +1,21 @@
+[Unit]
+Description=bird-world 复核台
+After=birdnet-go.service
+Wants=birdnet-go.service
+
+[Service]
+Type=simple
+User=@USER@
+Group=@USER@
+WorkingDirectory=@APP@/station
+ExecStart=/usr/bin/python3 -m reviewdesk.cli -c @DATA@/reviewdesk/station.toml serve --poll 60
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=@DATA@/reviewdesk
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

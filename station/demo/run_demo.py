@@ -31,9 +31,15 @@ API = f"http://127.0.0.1:{PORT}"
 REVIEWER = "模拟复核（按录音文件名的社区鉴定）"
 
 
+TOKEN_FILE = STATION / "var" / "demo.token"
+
+
 def call(method: str, path: str, body: dict | None = None):
     data = json.dumps(body).encode() if body is not None else (b"{}" if method == "POST" else None)
-    req = urllib.request.Request(API + path, data=data, method=method, headers={"Content-Type": "application/json"})
+    headers = {"Content-Type": "application/json"}
+    if TOKEN_FILE.exists():  # 复核台首次启动时生成口令文件；脚本用 Bearer 头，不放进网址
+        headers["Authorization"] = "Bearer " + TOKEN_FILE.read_text(encoding="utf-8").strip()
+    req = urllib.request.Request(API + path, data=data, method=method, headers=headers)
     with urllib.request.urlopen(req, timeout=60) as r:
         return json.load(r)
 

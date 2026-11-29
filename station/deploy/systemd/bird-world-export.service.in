@@ -1,0 +1,14 @@
+[Unit]
+Description=bird-world 导出公开数据 feed.json
+After=bird-world-reviewdesk.service
+
+[Service]
+Type=oneshot
+User=@USER@
+Group=@USER@
+WorkingDirectory=@APP@/station
+ExecStart=/usr/bin/python3 -m reviewdesk.cli -c @DATA@/reviewdesk/station.toml export
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=@DATA@/reviewdesk

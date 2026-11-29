@@ -1,5 +1,7 @@
 """复核台本地网页服务（标准库 http.server，只听 127.0.0.1）。
 
+GET  /login, POST /login   登录（口令换会话 cookie）；POST /logout 退出
+除登录页外都要先登录：网页请求跳转到 /login，接口请求返回 401。
 GET  /                    复核页面
 GET  /api/queue?view=     待复核队列（view=pending 需人工 / auto 将自动放行 / done 已复核 / all）
 POST /api/reviews         {"detectionId": 1, "decision": "correct|wrong|unsure", "reviewer": "...", "simulated": false}
@@ -15,18 +17,21 @@ import threading
 import urllib.error
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import time
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 from . import birdnetgo, db, feed
+from .auth import Auth
 from .rule import ReleaseRule
 
 STATIC = Path(__file__).parent / "static"
 
 
 class App:
-    def __init__(self, con, rule: ReleaseRule, client: birdnetgo.Client, species, cfg):
+    def __init__(self, con, rule: ReleaseRule, client: birdnetgo.Client, species, cfg, auth: Auth):
         self.con, self.rule, self.client, self.species, self.cfg = con, rule, client, species, cfg
+        self.auth = auth
         self.lock = threading.Lock()
 
     def queue(self, view: str) -> list[dict]:
@@ -70,15 +75,47 @@ def make_handler(app: App):
             self.end_headers()
             self.wfile.write(body)
 
+        def _html(self, body: bytes, code=200, extra: dict | None = None):
+            self.send_response(code)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            for k, v in (extra or {}).items():
+                self.send_header(k, v)
+            self.end_headers()
+            self.wfile.write(body)
+
+        def _redirect(self, to: str, cookie: str | None = None):
+            self.send_response(303)
+            self.send_header("Location", to)
+            if cookie:
+                self.send_header("Set-Cookie", cookie)
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+
+        def _login_page(self, error: str = "", code=200):
+            body = (STATIC / "login.html").read_text(encoding="utf-8")
+            if error:
+                body = body.replace("<!--ERROR-->", f'<p class="err">{error}</p>')
+            self._html(body.encode(), code)
+
+        def _authed(self, api: bool) -> bool:
+            if app.auth.check_request(self.headers):
+                return True
+            if api:
+                self._json({"error": "未登录"}, 401)
+            else:
+                self._redirect("/login")
+            return False
+
         def do_GET(self):
             u = urlparse(self.path)
+            if u.path == "/login":
+                return self._login_page()
+            if not self._authed(api=u.path.startswith(("/api/", "/audio/"))):
+                return
             if u.path in ("/", "/index.html"):
-                body = (STATIC / "index.html").read_bytes()
-                self.send_response(200)
-                self.send_header("Content-Type", "text/html; charset=utf-8")
-                self.send_header("Content-Length", str(len(body)))
-                self.end_headers()
-                self.wfile.write(body)
+                self._html((STATIC / "index.html").read_bytes())
             elif u.path == "/api/queue":
                 view = parse_qs(u.query).get("view", ["pending"])[0]
                 with app.lock:
@@ -113,7 +150,17 @@ def make_handler(app: App):
 
         def do_POST(self):
             u = urlparse(self.path)
-            n = int(self.headers.get("Content-Length") or 0)
+            n = min(int(self.headers.get("Content-Length") or 0), 1 << 20)
+            if u.path == "/login":
+                form = parse_qs(self.rfile.read(n).decode("utf-8", "replace"))
+                if app.auth.check_token((form.get("token") or [""])[0]):
+                    return self._redirect("/", app.auth.set_cookie_header())
+                time.sleep(1)  # 拖慢猜口令
+                return self._login_page("口令不对", 401)
+            if u.path == "/logout":
+                return self._redirect("/login", Auth.clear_cookie_header())
+            if not self._authed(api=True):
+                return
             try:
                 body = json.loads(self.rfile.read(n) or b"{}")
             except json.JSONDecodeError:

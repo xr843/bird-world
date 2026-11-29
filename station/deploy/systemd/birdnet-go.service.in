@@ -1,0 +1,21 @@
+[Unit]
+Description=BirdNET-Go（bird-world 监测站识别）
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=@USER@
+Group=@USER@
+SupplementaryGroups=audio
+WorkingDirectory=@DATA@/birdnet-go/data
+Environment=LD_LIBRARY_PATH=@DATA@/birdnet-go/bin
+ExecStart=@DATA@/birdnet-go/bin/birdnet-go -c @DATA@/birdnet-go/config/config.yaml serve
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=yes
+ProtectSystem=full
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

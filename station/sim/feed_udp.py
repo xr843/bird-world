@@ -32,13 +32,19 @@ def duration(p: Path) -> float:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("wav_dir", type=Path)
-    ap.add_argument("--port", type=int, default=5600)
+    ap.add_argument("--port", type=int, action="append",
+                    help="UDP 端口，可给多次：同一路音频同时推给几个 BirdNET-Go（做对照实验用）。默认 5600")
+    ap.add_argument("--shard", default="", help="k/n：只推第 k 份（0 起），把录音分给 n 路并行推，缩短实验时间")
     ap.add_argument("--gap", type=float, default=4.0, help="两段录音之间的静音秒数")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--schedule", type=Path, default=Path("var/schedule.json"))
     a = ap.parse_args()
 
+    ports = a.port or [5600]
     files = sorted(a.wav_dir.glob("*.wav"))
+    if a.shard:
+        k, n = map(int, a.shard.split("/"))
+        files = files[k::n]
     if a.limit:
         files = files[: a.limit]
     if not files:
@@ -70,13 +76,15 @@ def main() -> int:
     for e in entries:
         e["start"] = (start + timedelta(seconds=e["startS"])).isoformat()
         e["end"] = (start + timedelta(seconds=e["endS"])).isoformat()
-    a.schedule.write_text(json.dumps({"startedAt": start.isoformat(), "port": a.port, "gapS": a.gap,
+    a.schedule.write_text(json.dumps({"startedAt": start.isoformat(), "ports": ports, "shard": a.shard, "gapS": a.gap,
                                       "totalS": round(offset, 1), "clips": entries},
                                      ensure_ascii=False, indent=1))
-    print(f"推流 {len(files)} 段录音，约 {offset/60:.1f} 分钟 → udp://127.0.0.1:{a.port}；时间表 {a.schedule}", flush=True)
-    cmd = ["ffmpeg", "-loglevel", "warning", "-re", "-i", str(full),
-           "-c:a", "aac", "-b:a", "192k", "-f", "mpegts", "-progress", "pipe:1", "-nostats",
-           f"udp://127.0.0.1:{a.port}?pkt_size=1316"]
+    print(f"推流 {len(files)} 段录音，约 {offset/60:.1f} 分钟 → UDP {ports}；时间表 {a.schedule}", flush=True)
+    urls = [f"udp://127.0.0.1:{p}?pkt_size=1316" for p in ports]
+    out = (["-f", "mpegts", urls[0]] if len(urls) == 1 else
+           ["-map", "0:a", "-f", "tee", "|".join(f"[f=mpegts]{u}" for u in urls)])
+    cmd = ["ffmpeg", "-loglevel", "warning", "-re", "-i", str(full), "-c:a", "aac", "-b:a", "192k",
+           "-progress", "pipe:1", "-nostats", *out]
     # 实测 -re 推流比实时慢约 11%（32 分钟音轨推了 36 分钟），所以边推边记「墙钟秒 ↔ 音轨秒」，
     # 结束后按实测进度把每段录音换算成真实的开始/结束时间。
     marks = [(0.0, 0.0)]

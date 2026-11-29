@@ -11,7 +11,8 @@
 body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
 header { padding:12px 16px; border-bottom:1px solid var(--line); display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center; }
 h1 { font-size:18px; margin:0; }
-nav button, .act button { font:inherit; padding:4px 10px; border:1px solid var(--line); background:var(--card); color:var(--fg); border-radius:6px; cursor:pointer; }
+nav { display:flex; flex-wrap:wrap; gap:6px; }
+nav button, .act button, .tools button { font:inherit; min-height:44px; padding:0 14px; border:1px solid var(--line); background:var(--card); color:var(--fg); border-radius:8px; cursor:pointer; }
 nav button[aria-pressed=true] { border-color:var(--fg); font-weight:600; }
 main { display:grid; grid-template-columns: minmax(0,1fr) 320px; gap:16px; padding:16px; }
 @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
@@ -24,7 +25,8 @@ li.item.sel { background:var(--sel); border-color:var(--fg); }
 .tag { display:inline-block; font-size:12px; padding:0 6px; border-radius:4px; border:1px solid var(--line); margin-left:6px; }
 .d-correct { color:var(--ok); } .d-wrong { color:var(--bad); } .d-unsure { color:var(--unsure); }
 audio { width:100%; margin-top:8px; }
-.act { margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; }
+.act { margin-top:10px; display:flex; gap:8px; }
+.act button { flex:1; min-height:52px; font-size:17px; font-weight:600; }
 .act .ok { color:var(--ok); } .act .bad { color:var(--bad); } .act .uns { color:var(--unsure); }
 aside section { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px; margin-bottom:12px; }
 aside h2 { font-size:15px; margin:0 0 8px; }
@@ -32,6 +34,17 @@ table { width:100%; border-collapse:collapse; font-size:13px; }
 td, th { padding:3px 4px; border-bottom:1px solid var(--line); text-align:left; }
 kbd { border:1px solid var(--line); border-radius:3px; padding:0 4px; font-size:12px; background:var(--card); }
 #msg { color:var(--muted); font-size:13px; }
+.tools { display:flex; flex-wrap:wrap; gap:8px; }
+.tools button { flex:1; }
+@media (max-width: 600px) {
+  header { padding:10px 12px; }
+  main { padding:12px; gap:12px; }
+  nav { width:100%; }
+  nav button { flex:1; padding:0 6px; font-size:14px; }
+  li.item { padding:12px; }
+  .act button { min-height:60px; font-size:19px; }
+  .keys { display:none; }   /* 手机上没有键盘，快捷键说明收起 */
+}
 .empty { color:var(--muted); padding:24px 0; }
 </style>
 </head>
@@ -40,7 +53,7 @@ kbd { border:1px solid var(--line); border-radius:3px; padding:0 4px; font-size:
   <h1>电台复核台</h1>
   <nav id="tabs">
     <button data-view="pending">待人工复核</button>
-    <button data-view="auto">将自动放行（抽查）</button>
+    <button data-view="auto">自动放行</button>
     <button data-view="done">已复核</button>
   </nav>
   <span id="msg"></span>
@@ -48,7 +61,7 @@ kbd { border:1px solid var(--line); border-radius:3px; padding:0 4px; font-size:
 <main>
   <div><ul id="list"></ul></div>
   <aside>
-    <section>
+    <section class="keys">
       <h2>快捷键</h2>
       <div class="meta"><kbd>J</kbd>/<kbd>↓</kbd> 下一条　<kbd>K</kbd>/<kbd>↑</kbd> 上一条　<kbd>空格</kbd> 播放/暂停<br>
       <kbd>1</kbd>/<kbd>Y</kbd> 对　<kbd>2</kbd>/<kbd>N</kbd> 错　<kbd>3</kbd>/<kbd>U</kbd> 不确定<br>
@@ -58,14 +71,20 @@ kbd { border:1px solid var(--line); border-radius:3px; padding:0 4px; font-size:
       <h2>本站实测正确率</h2>
       <div id="stats" class="meta">加载中…</div>
     </section>
-    <section class="act">
+    <section class="tools">
       <button id="poll">从 BirdNET-Go 拉取</button>
       <button id="export">导出 feed.json</button>
+      <button id="logout">退出登录</button>
     </section>
   </aside>
 </main>
 <script>
 const $ = s => document.querySelector(s);
+async function api(url, opts) {   // 会话过期或未登录：回登录页
+  const r = await fetch(url, opts);
+  if (r.status === 401) { location.href = "/login"; throw new Error("未登录"); }
+  return r;
+}
 const LABEL = { correct: "对", wrong: "错", unsure: "不确定" };
 let view = "pending", items = [], cur = 0;
 
@@ -74,7 +93,7 @@ function fmtTime(t) { const d = new Date(t); return isNaN(d) ? t : d.toLocaleStr
 
 async function load() {
   document.querySelectorAll("#tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === view));
-  items = await (await fetch("/api/queue?view=" + view)).json();
+  items = await (await api("/api/queue?view=" + view)).json();
   cur = Math.min(cur, Math.max(items.length - 1, 0));
   render(); stats();
 }
@@ -89,13 +108,13 @@ function render() {
         ${it.decision ? `<span class="tag d-${it.decision}">${LABEL[it.decision]}${it.simulated ? "（模拟）" : ""}</span>` : ""}</div>
       <div class="meta">${fmtTime(it.time)} · #${it.id} · ${esc(it.rule)}${it.birdnetSci !== it.sci ? " · BirdNET 标签 " + esc(it.birdnetSci) : ""}</div>
       ${i === cur ? `<audio id="player" controls preload="auto" src="/audio/${it.id}"></audio>
-        <div class="act"><button class="ok" data-d="correct">对 (1)</button><button class="bad" data-d="wrong">错 (2)</button><button class="uns" data-d="unsure">不确定 (3)</button></div>` : ""}
+        <div class="act"><button class="ok" data-d="correct">对</button><button class="bad" data-d="wrong">错</button><button class="uns" data-d="unsure">不确定</button></div>` : ""}
     </li>`).join("");
   ul.querySelector(".sel")?.scrollIntoView({ block: "nearest" });
 }
 
 async function stats() {
-  const s = await (await fetch("/api/stats")).json();
+  const s = await (await api("/api/stats")).json();
   const rows = s.speciesAccuracy.map(a => `<tr><td>${esc(a.zh || a.speciesId)}</td><td>${a.confirmed}</td><td>${a.rejected}</td><td>${a.accuracy == null ? "—" : Math.round(a.accuracy * 100) + "%"}</td></tr>`).join("");
   $("#stats").innerHTML = `共 ${s.total} 条：待复核 ${s.counts.pending}，将自动放行 ${s.counts.auto}，已复核 ${s.counts.done}。自动放行门槛 ${Math.round(s.minConfidence * 100)}%。` +
     (rows ? `<table><tr><th>物种</th><th>对</th><th>错</th><th>正确率</th></tr>${rows}</table>` : "<p>还没有复核记录。</p>") +
@@ -104,7 +123,7 @@ async function stats() {
 
 async function decide(d) {
   const it = items[cur]; if (!it) return;
-  const r = await fetch("/api/reviews", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ detectionId: it.id, decision: d }) });
+  const r = await api("/api/reviews", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ detectionId: it.id, decision: d }) });
   if (!r.ok) { $("#msg").textContent = (await r.json()).error; return; }
   $("#msg").textContent = `#${it.id} 已标「${LABEL[d]}」`;
   await load(); play();
@@ -127,8 +146,9 @@ $("#list").addEventListener("click", e => {
   const li = e.target.closest("li.item"); if (li && +li.dataset.i !== cur && !e.target.closest("audio")) { cur = +li.dataset.i; render(); }
 });
 $("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { view = b.dataset.view; cur = 0; load(); } });
-$("#poll").onclick = async () => { const r = await (await fetch("/api/poll", { method:"POST" })).json(); $("#msg").textContent = r.error || `拉到 ${r.seen} 条，新增 ${r.new} 条`; load(); };
-$("#export").onclick = async () => { const r = await (await fetch("/api/export", { method:"POST" })).json(); $("#msg").textContent = r.error || `已导出 ${r.detections} 条 → ${r.path}`; };
+$("#poll").onclick = async () => { const r = await (await api("/api/poll", { method:"POST" })).json(); $("#msg").textContent = r.error || `拉到 ${r.seen} 条，新增 ${r.new} 条`; load(); };
+$("#export").onclick = async () => { const r = await (await api("/api/export", { method:"POST" })).json(); $("#msg").textContent = r.error || `已导出 ${r.detections} 条 → ${r.path}`; };
+$("#logout").onclick = async () => { await fetch("/logout", { method:"POST" }); location.href = "/login"; };
 load();
 </script>
 </body>

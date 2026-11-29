@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+# bird-world 监测站自检：麦克风、硬盘、温度、服务、模型、最近识别、复核台口令。
+#   sudo station/deploy/doctor.sh [--data /mnt/ssd/bird-world]
+# 每项输出「正常 / 注意 / 故障」，有故障时退出码为 1。
+set -uo pipefail
+
+DATA="${BW_DATA:-/mnt/ssd/bird-world}"
+BNG="http://127.0.0.1:8765"
+RD_PORT=8766
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --data) DATA="$2"; shift 2 ;;
+    *) echo "未知选项：$1" >&2; exit 2 ;;
+  esac
+done
+
+FAIL=0
+ok()   { printf '正常  %s\n' "$*"; }
+warn() { printf '注意  %s\n' "$*"; }
+bad()  { printf '故障  %s\n' "$*"; FAIL=1; }
+
+# 麦克风
+if command -v arecord >/dev/null; then
+  if timeout 5 arecord -l 2>/dev/null | grep -qi usb; then ok "USB 录音设备：$(arecord -l | grep -m1 -i usb)"
+  elif timeout 5 arecord -l 2>/dev/null | grep -q '^card'; then warn "有录音设备但不是 USB：$(arecord -l | grep -m1 '^card')"
+  else bad "没有任何录音设备（arecord -l 为空）"; fi
+else bad "没装 alsa-utils（arecord）"; fi
+
+# 硬盘
+if [ -d "$DATA" ]; then
+  USE="$(df -P "$DATA" | awk 'NR==2 {gsub("%","",$5); print $5}')"
+  DEV="$(df -P "$DATA" | awk 'NR==2 {print $1}')"
+  case "$DEV" in /dev/mmcblk*) warn "数据目录在 microSD 卡（$DEV）上，长期写入易坏，建议挪到 USB 固态硬盘" ;; esac
+  if [ "$USE" -ge 90 ]; then bad "数据盘已用 ${USE}%"
+  elif [ "$USE" -ge 80 ]; then warn "数据盘已用 ${USE}%（BirdNET-Go 在 80% 时开始删旧录音片段）"
+  else ok "数据盘已用 ${USE}%（$DEV）"; fi
+else bad "数据目录不存在：$DATA"; fi
+
+# 温度与降频
+if [ -r /sys/class/thermal/thermal_zone0/temp ]; then
+  T=$(( $(cat /sys/class/thermal/thermal_zone0/temp) / 1000 ))
+  if [ "$T" -ge 80 ]; then bad "CPU ${T}°C（≥80 会降频）"
+  elif [ "$T" -ge 70 ]; then warn "CPU ${T}°C，检查散热器"
+  else ok "CPU ${T}°C"; fi
+else warn "读不到 CPU 温度"; fi
+if command -v vcgencmd >/dev/null; then
+  THR="$(vcgencmd get_throttled | cut -d= -f2)"
+  if [ "$THR" = "0x0" ]; then ok "没有欠压或降频记录"; else warn "get_throttled=$THR（非 0 表示曾欠压或过热，检查电源与散热）"; fi
+fi
+
+# 服务
+for u in birdnet-go.service bird-world-reviewdesk.service bird-world-export.timer; do
+  if systemctl is-active --quiet "$u"; then ok "$u 在运行"; else bad "$u 没在运行（journalctl -u $u -n 50）"; fi
+done
+
+# BirdNET-Go 接口、模型、最近识别
+if curl -fs --max-time 5 "$BNG/api/v2/ping" >/dev/null; then
+  ok "BirdNET-Go 接口可达"
+  if curl -fs --max-time 5 "$BNG/api/v2/models/installed" | grep -q birdnet-plus-v3.0; then ok "已装 BirdNET+ v3.0"
+  else warn "没装 BirdNET+ v3.0（还在用 2.4）：python3 station/scripts/install_models.py"; fi
+  LAST="$(curl -fs --max-time 5 "$BNG/api/v2/detections?numResults=2&sortBy=date_desc" | python3 -c \
+    'import json,sys; d=json.load(sys.stdin)["data"]; print(d[0]["timestamp"] if d else "")' 2>/dev/null)"
+  if [ -z "$LAST" ]; then warn "还没有任何识别记录"
+  else
+    AGE=$(( $(date +%s) - $(date -d "$LAST" +%s) ))
+    if [ "$AGE" -gt 86400 ]; then warn "最近一条识别是 $((AGE / 3600)) 小时前（$LAST）——麦克风是否在收音？"
+    else ok "最近一条识别：$LAST"; fi
+  fi
+else bad "BirdNET-Go 接口不可达（$BNG）"; fi
+
+# 复核台：在线且有口令保护
+RD_HOST="$(sed -n 's/^host *= *"\(.*\)"/\1/p' "$DATA/reviewdesk/station.toml" 2>/dev/null | head -1)"
+RD_HOST="${RD_HOST:-127.0.0.1}"
+CODE="$(curl -s --max-time 5 -o /dev/null -w '%{http_code}' "http://$RD_HOST:$RD_PORT/api/stats")"
+if [ "$CODE" = 401 ]; then ok "复核台在线，未登录请求被拒（http://$RD_HOST:$RD_PORT/）"
+elif [ "$CODE" = 200 ]; then bad "复核台不要口令就能访问"
+else bad "复核台不可达（http://$RD_HOST:$RD_PORT/，HTTP $CODE）"; fi
+TOK="$DATA/reviewdesk/reviewdesk.token"
+if [ -f "$TOK" ]; then
+  M="$(stat -c %a "$TOK")"
+  if [ "$M" = 600 ]; then ok "口令文件权限 600"; else bad "口令文件权限是 $M，应为 600：chmod 600 $TOK"; fi
+else bad "没有口令文件 $TOK"; fi
+
+# 公开数据
+FEED="$DATA/reviewdesk/public/feed.json"
+if [ -f "$FEED" ]; then
+  AGE=$(( $(date +%s) - $(stat -c %Y "$FEED") ))
+  if [ "$AGE" -gt 3600 ]; then warn "feed.json 已 $((AGE / 60)) 分钟没更新"; else ok "feed.json $((AGE / 60)) 分钟前更新"; fi
+else warn "还没导出过 feed.json"; fi
+
+exit "$FAIL"

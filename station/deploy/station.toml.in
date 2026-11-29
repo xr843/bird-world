@@ -1,0 +1,34 @@
+# 监测站上的复核台配置（由 deploy/install.sh 生成）。相对路径以本文件所在目录为基准。
+
+[station]
+name = "@NAME@"
+# 公开位置只到城市一级
+city = "@CITY@"
+since = "@SINCE@"
+model = "BirdNET+ v3.0（BirdNET-Go）+ 地理过滤"
+
+[birdnetgo]
+base_url = "http://127.0.0.1:@BNG_PORT@"
+
+[server]
+# 默认只给本机用；从手机经 Tailscale 访问时改成本机 Tailscale IP（tailscale ip -4），不要用 0.0.0.0
+host = "@BIND@"
+port = 8766
+
+[paths]
+db = "reviewdesk.db"
+token = "reviewdesk.token"
+species_json = "@APP@/src/data/species.json"
+birdnet_labels = "@APP@/pipeline/data/birdnet/labels_3.0.tsv"
+release_rule = "@APP@/station/config/release.toml"
+feed = "public/feed.json"
+
+[export]
+max_detections = 500
+
+[synonyms]
+"Streptopelia chinensis" = "Spilopelia chinensis"
+"Turdus merula" = "Turdus mandarinus"
+"Sturnus sericeus" = "Spodiopsar sericeus"
+"Pica pica" = "Pica serica"
+"Parus cinereus" = "Parus minor"

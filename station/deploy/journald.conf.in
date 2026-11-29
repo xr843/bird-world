@@ -1,0 +1,3 @@
+# 复核台与导出任务的日志在 journald；给它封个顶，免得写满 SSD
+[Journal]
+SystemMaxUse=200M

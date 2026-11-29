@@ -18,6 +18,8 @@ port = 8767
 
 [paths]
 db = "../var/demo.db"
+# 复核台访问口令文件（0600）；不存在时首次启动自动生成
+token = "../var/demo.token"
 species_json = "../../src/data/species.json"
 # 图鉴未收的物种用 BirdNET 3.0 标签表的简体中文名（zh_cn 列）
 birdnet_labels = "../../pipeline/data/birdnet/labels_3.0.tsv"

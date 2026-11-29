@@ -59,57 +59,37 @@ uv run python demo/run_demo.py --pending 20 --spot 5
 
 推流注意：ffmpeg `-re` 在本机实测比实时慢约 10%（32 分钟音轨推了约 36 分钟），推流脚本会记录实际进度并据此校正时间表，否则越往后识别时间越对不上答案。
 
-## 以后在树莓派 5 上
+## 树莓派 5 上一键部署
 
 BirdNET-Go 发行包有 `linux-arm64` 版。它的模型目录里记着 BirdNET+ v3.0 在树莓派 5 上的实测：每次推理约 260 毫秒、内存约 460 MB（`internal/classifier/model_catalog.go`），实时识别够用。
 
-```ini
-# /etc/systemd/system/birdnet-go.service
-[Unit]
-Description=BirdNET-Go
-After=network-online.target sound.target
-
-[Service]
-User=birder
-ExecStart=/opt/bird-world/station/scripts/run-birdnet-go.sh
-Restart=on-failure
-RestartSec=5
-
-[Install]
-WantedBy=multi-user.target
+```bash
+git clone https://github.com/xr843/bird-world.git /opt/bird-world
+sudo /opt/bird-world/station/deploy/install.sh --lat 31.23 --lon 121.47 --city 上海 --data /mnt/ssd/bird-world
+sudo /opt/bird-world/station/deploy/doctor.sh --data /mnt/ssd/bird-world   # 自检
 ```
 
-```ini
-# /etc/systemd/system/bird-world-reviewdesk.service
-[Unit]
-Description=bird-world 复核台
-After=birdnet-go.service
-Wants=birdnet-go.service
+`install.sh` 做的事：装 ffmpeg 等依赖；建服务用户 `birder`；下载 arm64 版 BirdNET-Go 并核对 sha256；
+自动选第一个 USB 声卡（或 `--mic` 指定）；生成 BirdNET-Go 配置（坐标只用于本机地理过滤）和复核台配置（公开只写城市）；
+生成复核台访问口令（权限 0600）；装 systemd 单元 `birdnet-go`、`bird-world-reviewdesk`、`bird-world-export.timer`（每 10 分钟导出）；
+给 BirdNET-Go 日志配 logrotate、给 journald 封顶 200 MB。数据都放在 `--data` 指定的 USB 固态硬盘目录。
 
-[Service]
-User=birder
-WorkingDirectory=/opt/bird-world/station
-ExecStart=/usr/bin/python3 -m reviewdesk.cli serve --poll 60
-Restart=on-failure
+装模型时会把 BirdNET 使用条款全文显示出来，**必须由站长自己输入 yes**；没有终端时跳过，绝不代为同意。
 
-[Install]
-WantedBy=multi-user.target
-```
+`--dry-run` 只打印要执行的命令，`--render DIR` 只把单元和配置渲染到 DIR，二者都不改系统。
 
-```ini
-# /etc/systemd/system/bird-world-export.service + .timer（每 10 分钟导出一次，再由同步脚本推到网站）
-[Service]
-Type=oneshot
-User=birder
-WorkingDirectory=/opt/bird-world/station
-ExecStart=/usr/bin/python3 -m reviewdesk.cli export
+`doctor.sh` 逐项检查：USB 麦克风、数据盘占用及是否误放在 microSD 卡上、CPU 温度与欠压记录、三个服务是否在跑、
+BirdNET-Go 是否可达且装了 v3.0、最近一条识别距今多久、复核台是否在线且拒绝未登录请求、口令文件权限、feed.json 是否按时更新。
 
-[Timer]
-OnBootSec=5min
-OnUnitActiveSec=10min
-```
+## 用手机复核
 
-换到真实硬件时要改的：`.runtime/config/config.yaml` 里去掉 UDP 流、在 `realtime.audio.sources` 填 USB 麦克风；`config/station.toml` 填真实站名和开站日期。复核台只监听 127.0.0.1，从手机复核要经 Tailscale 等内网通道访问，不要直接暴露到公网。
+复核台要先登录：首次启动时生成访问口令文件（权限 0600），在登录页输入口令后换得一个会话 cookie；口令和 cookie 都不会出现在网址里。
+脚本调用接口时用 `Authorization: Bearer <口令>` 请求头。页面按手机宽度排版，对 / 错 / 不确定是大按钮（`docs/review-phone-390.png` 是 390 像素宽的实际截图）。
+
+复核台默认只监听 127.0.0.1。要从手机访问：树莓派和手机都装 Tailscale 并登录同一个 tailnet，
+把 `station.toml` 的 `[server].host` 改成树莓派的 Tailscale IP（`tailscale ip -4`，形如 100.x.y.z），重启 `bird-world-reviewdesk`，
+手机打开 `http://100.x.y.z:8766/`。不要监听 `0.0.0.0`，也不要做公网端口转发。
+Tailscale 本身对流量加密，所以 cookie 没有设 `Secure`（纯 http）；如果以后改走公网反向代理，必须换成 https 并加上 `Secure`。
 
 ## 硬件清单（价格为 2026 年 11 月的估计价，未逐一核实）
 
@@ -129,3 +109,4 @@ OnUnitActiveSec=10min
 - 演示录音是人凑近录的清晰鸟鸣，真实窗外录音会难得多，`demo/` 里的数字不代表真实站的表现。
 - 模拟复核比真人死板：录音里真的混着别的鸟时，它也判「错」。
 - BirdNET-Go 装的是 BirdNET+ **v3.0.1**（Hugging Face `tphakala/BirdNET-Plus-V3.0`），`eval/` 测的是 Zenodo 上的 3.0 原版文件，两者同属一个发布（DOI 10.5281/zenodo.24362980）但不是同一个文件，2026-11-29 已补测：3.0.1 第一答案正确率 83%，与 3.0 原版相同（见 eval/README.md）。
+- 实时识别比离线评测低的原因与重测结果见 `docs/realtime-vs-offline.md`：主因是 BirdNET-Go 默认的人声过滤阈值（0.05）太敏感，已改为 0.5；`analysis/` 里是对照实验用的脚本。`demo/` 的演示数据是修正前跑的。

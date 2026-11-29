@@ -1,0 +1,12 @@
+# BirdNET-Go 各模块日志（它自己只给 birdnet.log 设了大小上限，其余模块日志不封顶）
+@DATA@/birdnet-go/data/logs/*.log {
+    weekly
+    rotate 4
+    maxsize 50M
+    compress
+    delaycompress
+    missingok
+    notifempty
+    copytruncate
+    su @USER@ @USER@
+}
