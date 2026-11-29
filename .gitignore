@@ -1,0 +1,9 @@
+# 评测用的虚拟环境与录音（录音版权归原作者，不进仓库）
+eval/.venv/
+eval/data/*
+!eval/data/.gitkeep
+eval/wav/
+eval/result_*.json
+node_modules/
+dist/
+.DS_Store
