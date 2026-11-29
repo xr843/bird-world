@@ -1,4 +1,4 @@
-import type { StationFeed } from '../data/types'
+import type { StationDetection, StationFeed } from '../data/types'
 
 export const FEED_URL = '/station/feed.json'
 
@@ -60,4 +60,47 @@ export function isDemoFeed(feed: StationFeed): boolean {
 export function dayKey(d: Date): string {
   const p = (n: number) => String(n).padStart(2, '0')
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`
+}
+
+/** 同一物种同一天的检测合成一组 */
+export interface DetectionGroup {
+  key: string
+  speciesId: string
+  sci: string
+  /** feed 里带的中文名（BirdNET 中文标签），图鉴收录的种以图鉴名为准 */
+  feedZh?: string
+  day: string
+  items: StationDetection[]
+  first: string
+  last: string
+  maxConfidence: number
+  confirmed: number
+  auto: number
+}
+
+/** 按「物种 × 本地日期」分组，组内按时间倒序，组间按最后一次听到倒序 */
+export function groupDetections(detections: StationDetection[]): DetectionGroup[] {
+  const m = new Map<string, DetectionGroup>()
+  const sorted = [...detections].sort((a, b) => Date.parse(b.time) - Date.parse(a.time))
+  for (const d of sorted) {
+    const day = dayKey(new Date(d.time))
+    const key = `${d.speciesId}|${day}`
+    let g = m.get(key)
+    if (!g) {
+      g = { key, speciesId: d.speciesId, sci: d.sci, feedZh: d.zh, day, items: [], first: d.time, last: d.time, maxConfidence: 0, confirmed: 0, auto: 0 }
+      m.set(key, g)
+    }
+    g.items.push(d)
+    g.first = d.time
+    g.feedZh ??= d.zh
+    g.maxConfidence = Math.max(g.maxConfidence, d.confidence)
+    if (d.review === 'confirmed') g.confirmed++
+    else g.auto++
+  }
+  return [...m.values()].sort((a, b) => Date.parse(b.last) - Date.parse(a.last))
+}
+
+/** 显示名：图鉴名 > feed 中文名 > 学名 */
+export function displayName(guideZh: string | undefined, feedZh: string | undefined, sci: string): string {
+  return guideZh || feedZh || sci
 }

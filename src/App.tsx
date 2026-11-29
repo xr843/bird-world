@@ -97,7 +97,7 @@ export function App({ species = SPECIES, source = SPECIES_SOURCE, now, loadFeed 
         ) : route.name === 'station' ? (
           <StationRoute species={species} now={today} loadFeed={loadFeed} />
         ) : route.name === 'about' ? (
-          <AboutPage source={source} />
+          <AboutPage source={source} species={species} />
         ) : (
           <NotFound what="这个页面" />
         )}

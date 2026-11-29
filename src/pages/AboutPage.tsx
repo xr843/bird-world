@@ -1,4 +1,5 @@
 import type { SpeciesSource } from '../data/load'
+import type { Species } from '../data/types'
 
 const REPO = 'https://github.com/xr843/bird-world'
 
@@ -11,7 +12,17 @@ function Ext({ href, children }: { href: string; children: React.ReactNode }) {
   )
 }
 
-export function AboutPage({ source }: { source: SpeciesSource }) {
+const NAME_REPORT = `${REPO}/blob/main/pipeline/reports/name_crosscheck.md`
+
+/** 各中文名来源及其物种数，直接从数据里数，免得页面文字和数据对不上 */
+export function zhSourceCounts(species: Species[]): [string, number][] {
+  const m = new Map<string, number>()
+  for (const s of species) m.set(s.zhSource, (m.get(s.zhSource) ?? 0) + 1)
+  return [...m.entries()].sort((a, b) => b[1] - a[1])
+}
+
+export function AboutPage({ source, species }: { source: SpeciesSource; species: Species[] }) {
+  const zhSources = zhSourceCounts(species)
   return (
     <article className="prose">
       <p className="eyebrow">关于</p>
@@ -24,7 +35,7 @@ export function AboutPage({ source }: { source: SpeciesSource }) {
 
       <aside className="note" aria-label="免责声明">
         <strong>未经专家核校</strong>
-        站内文字由 AI 协助起草，尚未经鸟类学专家审读。名称与分类以《中国鸟类分类与分布名录》为准；如发现错误，欢迎在 GitHub 提 issue。
+        站内文字由 AI 协助起草，尚未经鸟类学专家审读。中文名取自 iNaturalist 简体中文名，并与中国观鸟年报名录、BirdNET 中文标签交叉核对过（见下）；如发现错误，欢迎在 GitHub 提 issue。
       </aside>
 
       {source === 'fixture' ? (
@@ -47,8 +58,16 @@ export function AboutPage({ source }: { source: SpeciesSource }) {
           <tbody>
             <tr>
               <th scope="row">中文名、分类</th>
-              <td>《中国鸟类分类与分布名录》（郑光美）</td>
-              <td>事实性名录，只取名称与学名对照</td>
+              <td>
+                中文名、目名、科名取自 <Ext href="https://www.inaturalist.org/">iNaturalist</Ext>
+                {' 简体中文名（zh-CN），并与《中国观鸟年报-中国鸟类名录》v10.0 和 BirdNET 中文标签交叉核对。唯一的物种名分歧是环颈雉（年报作「雉鸡」）；大山雀一名取自中国观鸟年报名录。核对明细见 '}
+                <Ext href={NAME_REPORT}>name_crosscheck.md</Ext>。
+                <br />
+                <span className="fine">
+                  本站各来源物种数：{zhSources.map(([src, n]) => `${src} ${n} 种`).join('；')}
+                </span>
+              </td>
+              <td>事实性名称，只取名称与学名对照</td>
             </tr>
             <tr>
               <th scope="row">插图</th>
@@ -70,7 +89,11 @@ export function AboutPage({ source }: { source: SpeciesSource }) {
             </tr>
             <tr>
               <th scope="row">识别模型</th>
-              <td><Ext href="https://birdnet.cornell.edu/">BirdNET</Ext> 3.0（经 BirdNET-Go）</td>
+              <td>
+                监测站运行 <Ext href="https://birdnet.cornell.edu/">BirdNET</Ext>+ 3.0.1（经{' '}
+                <Ext href="https://github.com/tphakala/birdnet-go">BirdNET-Go</Ext>
+                {'）；下文 82% 的准确率实测用的是 BirdNET 3.0（经 birdnet Python 包）'}
+              </td>
               <td>只在监测站本机运行，不随本站分发</td>
             </tr>
           </tbody>
@@ -82,7 +105,7 @@ export function AboutPage({ source }: { source: SpeciesSource }) {
 
       <h2>AI 认鸟准不准</h2>
       <p>
-        {'建站前先做了一次实测：用 88 条中国境内、经社区鉴定的鸟鸣录音（19 种上海常见鸟），BirdNET 2.4（BirdNET-Go 默认模型）的第一答案正确率是 64%，BirdNET 3.0 是 82%（均开地理过滤）。约三分之一的录音里还会同时冒出别的鸟。所以电台的识别结果必须经人工复核才公开。'}
+        {'建站前先做了一次实测：用 88 条中国境内、经社区鉴定的鸟鸣录音（19 种上海常见鸟），BirdNET 2.4（BirdNET-Go 默认模型）的第一答案正确率是 64%，BirdNET 3.0 是 82%（均开地理过滤，经 birdnet Python 包运行）。约三分之一的录音里还会同时冒出别的鸟。所以电台的识别结果必须经人工复核才公开。'}
         方法、各物种明细与局限见 <Ext href={`${REPO}/blob/main/eval/README.md`}>eval/README.md</Ext>。
       </p>
 

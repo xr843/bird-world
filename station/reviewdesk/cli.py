@@ -16,7 +16,7 @@ def build(cfg_path: str | None):
     cfg = Config.load(cfg_path)
     con = db.connect(cfg.path("db"))
     rule = ReleaseRule.load(cfg.path("release_rule"))
-    species = SpeciesIndex(cfg.path("species_json"), cfg.synonyms)
+    species = SpeciesIndex(cfg.path("species_json"), cfg.synonyms, cfg.path("birdnet_labels"))
     client = birdnetgo.Client(cfg.birdnetgo_url)
     return cfg, con, rule, species, client
 
@@ -36,7 +36,7 @@ def main(argv=None) -> int:
     if a.cmd == "poll":
         print(json.dumps(birdnetgo.ingest(con, client, species), ensure_ascii=False))
     elif a.cmd == "export":
-        f = feed.build_feed(con, rule, cfg.station, cfg.raw.get("export", {}).get("max_detections", 500))
+        f = feed.build_feed(con, rule, cfg.station, cfg.raw.get("export", {}).get("max_detections", 500), species)
         p = feed.write_feed(f, Path(a.out) if a.out else cfg.path("feed"))
         n = count_reviews(f)
         print(f"已写 {p}：上墙 {len(f['detections'])} 条（人工确认 {n['confirmed']}，自动放行 {n['auto']}）")

@@ -10,12 +10,23 @@ export function NoPlate({ species, reason = 'none', large = false }: {
 }) {
   return (
     <div className={`noplate${large ? ' noplate--large' : ''}`} role="img" aria-label={`${species.zh}：${reason === 'none' ? '暂无插图' : '插图未能载入'}`}>
-      <span className="noplate__zh" aria-hidden="true">{species.zh}</span>
+      <span className="noplate__zh" aria-hidden="true" style={{ ['--n' as string]: species.zh.length }}>
+        {species.zh}
+      </span>
       <span className="noplate__rule" aria-hidden="true" />
       <span className="noplate__sci" aria-hidden="true">{species.sci}</span>
       <span className="noplate__note" aria-hidden="true">{reason === 'none' ? '暂无插图' : '插图未能载入'}</span>
     </div>
   )
+}
+
+/**
+ * 是否整页扫描图（白底矩形，带页边与图注），而不是透明切图。
+ * 目前只有 Fugleramme 提供切图，其余来源（Wikimedia Commons 等）都是整页扫描。
+ * 契约里没有直接的字段，这里按 via 推断 —— 已建议在 Plate 上加 kind 字段。
+ */
+export function isScan(plate: Plate): boolean {
+  return plate.via !== 'Fugleramme'
 }
 
 /** 插图本体：懒加载；文件缺失时退回排印卡 */
@@ -26,7 +37,7 @@ export function PlateImage({ species, large = false }: { species: Species; large
   if (failed) return <NoPlate species={species} reason="error" large={large} />
   return (
     <img
-      className={`plate${large ? ' plate--large' : ''}`}
+      className={`plate${large ? ' plate--large' : ''}${isScan(plate) ? ' plate--scan' : ''}`}
       // loading 必须写在 src 前面：React 按属性顺序设置，先设 src 会让浏览器立刻发起请求，
       // 懒加载形同虚设（实测 60 种的墙首屏一次拉了 37 张图）
       loading={large ? 'eager' : 'lazy'}

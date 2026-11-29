@@ -39,22 +39,37 @@ describe('电台页', () => {
     }
   })
 
-  it('有数据：今天 / 近期分组，徽章与实测正确率', async () => {
+  it('有数据：按物种合并，计数、时间范围、徽章计数与实测正确率', async () => {
     renderStation(async () => ({ status: 'ready', feed: sampleFeed(NOW) }))
     const today = await screen.findByRole('region', { name: /今天/ })
-    const card = within(today).getByRole('link', { name: /白头鹎/ })
+    const card = within(today).getByRole('link', { name: /白头鹎，听到 2 次/ })
     expect(card.getAttribute('href')).toBe('/species/pycnonotus-sinensis')
-    expect(within(card).getByText('高置信自动放行')).toBeTruthy()
+    expect(card.textContent).toContain('听到 2 次 · 07:12–07:40 · 最高置信 93%')
+    expect(within(card).getByText('人工确认 1')).toBeTruthy()
+    expect(within(card).getByText('自动放行 1')).toBeTruthy()
     expect(within(card).getByText('实测正确率 92%（n=25）')).toBeTruthy()
+    // 逐条记录可展开
+    const more = within(today).getByText('逐条记录')
+    expect(more.closest('details')!.querySelectorAll('li')).toHaveLength(2)
 
     const recent = screen.getByRole('region', { name: /近期/ })
-    expect(within(recent).getAllByText('人工确认')).toHaveLength(2)
-    // 乌鸫 0/0、图鉴外物种无记录：都显示「尚无复核数据」而不是 0%
-    expect(within(recent).getAllByText('尚无复核数据', { selector: '.det__acc' })).toHaveLength(2)
-    // 图鉴里没有的物种：显示学名，不生成死链
-    expect(within(recent).getByText('Avis ignota')).toBeTruthy()
-    expect(within(recent).getByText('图鉴未收录的物种')).toBeTruthy()
+    // 图鉴外物种：feed 中文名 + 学名 + 图鉴未收，不生成死链
+    expect(within(recent).getByText('红头穗鹛')).toBeTruthy()
+    expect(within(recent).getByText(/Cyanoderma ruficeps · 图鉴未收/)).toBeTruthy()
+    expect(within(recent).queryByRole('link', { name: /红头穗鹛/ })).toBeNull()
     expect(screen.getByText(/测试站 · 上海/)).toBeTruthy()
+
+    // 正确率表：图鉴外的行显示中文名 + 学名 + 图鉴未收
+    const table = screen.getByRole('table')
+    expect(within(table).getByText('红头穗鹛')).toBeTruthy()
+    expect(screen.queryByText(/不代表模型的真实准确率/)).toBeNull()
+  })
+
+  it('演示模式：正确率表注明是模拟复核', async () => {
+    const feed = sampleFeed(NOW)
+    renderStation(async () => ({ status: 'ready', feed: { ...feed, station: { ...feed.station, demo: true } } }))
+    expect(await screen.findByText(/不代表模型的真实准确率/)).toBeTruthy()
+    expect(screen.getByRole('columnheader', { name: '模拟正确率' })).toBeTruthy()
   })
 
   it('演示数据：demo 字段或站名含「演示」都显示醒目提示', async () => {

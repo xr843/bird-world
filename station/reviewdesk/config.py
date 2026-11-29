@@ -18,8 +18,9 @@ class Config:
         p = Path(path or DEFAULT_CONFIG).resolve()
         return cls(tomllib.loads(p.read_text(encoding="utf-8")), p.parent)
 
-    def path(self, key: str) -> Path:
-        return (self.base / self.raw["paths"][key]).resolve()
+    def path(self, key: str) -> Path | None:
+        v = self.raw["paths"].get(key)
+        return (self.base / v).resolve() if v else None
 
     @property
     def station(self) -> dict:

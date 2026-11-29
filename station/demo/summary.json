@@ -1,5 +1,5 @@
 {
- "note": "演示数据：音源是 eval/ 的 iNaturalist 录音，复核是脚本按文件名模拟的，不是真实监测站数据。",
+ "note": "演示数据：音源是 eval/ 的 iNaturalist 录音，复核是脚本按文件名模拟的，不是真实监测站数据。 模拟复核规则：与录音答案一致判「对」；离线评测中 BirdNET 3.0 在同一录音里以≥0.5 听到的别的鸟判「不确定」；其余判「错」。",
  "clipsFed": 88,
  "ingested": 100,
  "queuesBeforeReview": {
@@ -10,7 +10,8 @@
  "simulatedReviews": {
   "auto/correct": 5,
   "pending/correct": 11,
-  "pending/wrong": 9
+  "pending/unsure": 7,
+  "pending/wrong": 2
  },
  "pipelineTop1": {
   "clipsWithDetection": 61,
@@ -117,7 +118,7 @@
    "sci": "Phylloscopus inornatus",
    "confidence": 0.84,
    "truth": "Zosterops simplex",
-   "decision": "wrong",
+   "decision": "unsure",
    "rule": "不在本地常见种名单，必须人工确认"
   },
   {
@@ -135,7 +136,7 @@
    "sci": "Spilopelia chinensis",
    "confidence": 0.53,
    "truth": "Turdus mandarinus",
-   "decision": "wrong",
+   "decision": "unsure",
    "rule": "置信 53% 低于 85%，需人工确认"
   },
   {
@@ -153,7 +154,7 @@
    "sci": "Pycnonotus sinensis",
    "confidence": 0.54,
    "truth": "Turdus mandarinus",
-   "decision": "wrong",
+   "decision": "unsure",
    "rule": "置信 54% 低于 85%，需人工确认"
   },
   {
@@ -198,7 +199,7 @@
    "sci": "Passer montanus",
    "confidence": 0.71,
    "truth": "Spilopelia chinensis",
-   "decision": "wrong",
+   "decision": "unsure",
    "rule": "置信 71% 低于 85%，需人工确认"
   },
   {
@@ -234,7 +235,7 @@
    "sci": "Passer montanus",
    "confidence": 0.78,
    "truth": "Pycnonotus sinensis",
-   "decision": "wrong",
+   "decision": "unsure",
    "rule": "置信 78% 低于 85%，需人工确认"
   },
   {
@@ -252,7 +253,7 @@
    "sci": "Passer montanus",
    "confidence": 0.76,
    "truth": "Phylloscopus proregulus",
-   "decision": "wrong",
+   "decision": "unsure",
    "rule": "置信 76% 低于 85%，需人工确认"
   },
   {
@@ -261,7 +262,7 @@
    "sci": "Cyanoderma ruficeps",
    "confidence": 0.59,
    "truth": "Phylloscopus proregulus",
-   "decision": "wrong",
+   "decision": "unsure",
    "rule": "不在本地常见种名单，必须人工确认"
   },
   {

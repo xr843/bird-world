@@ -6,11 +6,12 @@
     "model": "BirdNET+ v3.0.1 + Geomodel v3.0.2 地理过滤（BirdNET-Go）",
     "demo": true
   },
-  "generatedAt": "2026-11-29T06:51:13+00:00",
+  "generatedAt": "2026-11-29T08:57:53+00:00",
   "detections": [
     {
       "speciesId": "zosterops-simplex",
       "sci": "Zosterops simplex",
+      "zh": "暗绿绣眼鸟",
       "time": "2026-11-29T14:46:09+08:00",
       "confidence": 0.87,
       "review": "confirmed"
@@ -18,6 +19,7 @@
     {
       "speciesId": "zosterops-simplex",
       "sci": "Zosterops simplex",
+      "zh": "暗绿绣眼鸟",
       "time": "2026-11-29T14:45:30+08:00",
       "confidence": 0.82,
       "review": "confirmed"
@@ -25,6 +27,7 @@
     {
       "speciesId": "zosterops-simplex",
       "sci": "Zosterops simplex",
+      "zh": "暗绿绣眼鸟",
       "time": "2026-11-29T14:44:59+08:00",
       "confidence": 0.77,
       "review": "confirmed"
@@ -32,6 +35,7 @@
     {
       "speciesId": "turdus-mandarinus",
       "sci": "Turdus mandarinus",
+      "zh": "乌鸫",
       "time": "2026-11-29T14:44:26+08:00",
       "confidence": 0.66,
       "review": "confirmed"
@@ -39,6 +43,7 @@
     {
       "speciesId": "turdus-mandarinus",
       "sci": "Turdus mandarinus",
+      "zh": "乌鸫",
       "time": "2026-11-29T14:43:52+08:00",
       "confidence": 0.97,
       "review": "confirmed"
@@ -46,6 +51,7 @@
     {
       "speciesId": "turdus-mandarinus",
       "sci": "Turdus mandarinus",
+      "zh": "乌鸫",
       "time": "2026-11-29T14:43:11+08:00",
       "confidence": 0.81,
       "review": "confirmed"
@@ -53,6 +59,7 @@
     {
       "speciesId": "turdus-mandarinus",
       "sci": "Turdus mandarinus",
+      "zh": "乌鸫",
       "time": "2026-11-29T14:42:20+08:00",
       "confidence": 0.9,
       "review": "confirmed"
@@ -60,6 +67,7 @@
     {
       "speciesId": "spodiopsar-sericeus",
       "sci": "Spodiopsar sericeus",
+      "zh": "丝光椋鸟",
       "time": "2026-11-29T14:41:56+08:00",
       "confidence": 0.52,
       "review": "confirmed"
@@ -67,6 +75,7 @@
     {
       "speciesId": "spilopelia-chinensis",
       "sci": "Spilopelia chinensis",
+      "zh": "珠颈斑鸠",
       "time": "2026-11-29T14:41:18+08:00",
       "confidence": 0.8,
       "review": "confirmed"
@@ -74,6 +83,7 @@
     {
       "speciesId": "spilopelia-chinensis",
       "sci": "Spilopelia chinensis",
+      "zh": "珠颈斑鸠",
       "time": "2026-11-29T14:40:56+08:00",
       "confidence": 0.85,
       "review": "confirmed"
@@ -81,6 +91,7 @@
     {
       "speciesId": "pycnonotus-sinensis",
       "sci": "Pycnonotus sinensis",
+      "zh": "白头鹎",
       "time": "2026-11-29T14:40:08+08:00",
       "confidence": 0.85,
       "review": "confirmed"
@@ -88,6 +99,7 @@
     {
       "speciesId": "pycnonotus-sinensis",
       "sci": "Pycnonotus sinensis",
+      "zh": "白头鹎",
       "time": "2026-11-29T14:39:22+08:00",
       "confidence": 0.71,
       "review": "confirmed"
@@ -95,6 +107,7 @@
     {
       "speciesId": "pycnonotus-sinensis",
       "sci": "Pycnonotus sinensis",
+      "zh": "白头鹎",
       "time": "2026-11-29T14:39:01+08:00",
       "confidence": 0.68,
       "review": "confirmed"
@@ -102,6 +115,7 @@
     {
       "speciesId": "pica-serica",
       "sci": "Pica serica",
+      "zh": "喜鹊",
       "time": "2026-11-29T14:38:35+08:00",
       "confidence": 0.88,
       "review": "auto"
@@ -109,6 +123,7 @@
     {
       "speciesId": "pica-serica",
       "sci": "Pica serica",
+      "zh": "喜鹊",
       "time": "2026-11-29T14:38:07+08:00",
       "confidence": 0.74,
       "review": "confirmed"
@@ -116,6 +131,7 @@
     {
       "speciesId": "pica-serica",
       "sci": "Pica serica",
+      "zh": "喜鹊",
       "time": "2026-11-29T14:37:31+08:00",
       "confidence": 0.93,
       "review": "auto"
@@ -123,6 +139,7 @@
     {
       "speciesId": "phylloscopus-proregulus",
       "sci": "Phylloscopus proregulus",
+      "zh": "黄腰柳莺",
       "time": "2026-11-29T14:36:21+08:00",
       "confidence": 0.93,
       "review": "confirmed"
@@ -130,6 +147,7 @@
     {
       "speciesId": "phylloscopus-proregulus",
       "sci": "Phylloscopus proregulus",
+      "zh": "黄腰柳莺",
       "time": "2026-11-29T14:35:58+08:00",
       "confidence": 0.83,
       "review": "confirmed"
@@ -137,6 +155,7 @@
     {
       "speciesId": "phoenicurus-auroreus",
       "sci": "Phoenicurus auroreus",
+      "zh": "北红尾鸲",
       "time": "2026-11-29T14:34:30+08:00",
       "confidence": 0.95,
       "review": "auto"
@@ -144,6 +163,7 @@
     {
       "speciesId": "phoenicurus-auroreus",
       "sci": "Phoenicurus auroreus",
+      "zh": "北红尾鸲",
       "time": "2026-11-29T14:33:18+08:00",
       "confidence": 0.93,
       "review": "auto"
@@ -151,6 +171,7 @@
     {
       "speciesId": "phoenicurus-auroreus",
       "sci": "Phoenicurus auroreus",
+      "zh": "北红尾鸲",
       "time": "2026-11-29T14:32:52+08:00",
       "confidence": 0.94,
       "review": "auto"
@@ -158,6 +179,7 @@
     {
       "speciesId": "eophona-migratoria",
       "sci": "Eophona migratoria",
+      "zh": "黑尾蜡嘴雀",
       "time": "2026-11-29T14:26:58+08:00",
       "confidence": 0.93,
       "review": "auto"
@@ -165,6 +187,7 @@
     {
       "speciesId": "eophona-migratoria",
       "sci": "Eophona migratoria",
+      "zh": "黑尾蜡嘴雀",
       "time": "2026-11-29T14:25:31+08:00",
       "confidence": 0.95,
       "review": "auto"
@@ -172,6 +195,7 @@
     {
       "speciesId": "cyanopica-cyanus",
       "sci": "Cyanopica cyanus",
+      "zh": "灰喜鹊",
       "time": "2026-11-29T14:25:05+08:00",
       "confidence": 0.86,
       "review": "auto"
@@ -179,6 +203,7 @@
     {
       "speciesId": "cyanopica-cyanus",
       "sci": "Cyanopica cyanus",
+      "zh": "灰喜鹊",
       "time": "2026-11-29T14:24:29+08:00",
       "confidence": 0.87,
       "review": "auto"
@@ -186,6 +211,7 @@
     {
       "speciesId": "cyanopica-cyanus",
       "sci": "Cyanopica cyanus",
+      "zh": "灰喜鹊",
       "time": "2026-11-29T14:23:53+08:00",
       "confidence": 0.88,
       "review": "auto"
@@ -193,6 +219,7 @@
     {
       "speciesId": "corvus-macrorhynchos",
       "sci": "Corvus macrorhynchos",
+      "zh": "大嘴乌鸦",
       "time": "2026-11-29T14:21:00+08:00",
       "confidence": 0.85,
       "review": "auto"
@@ -200,6 +227,7 @@
     {
       "speciesId": "copsychus-saularis",
       "sci": "Copsychus saularis",
+      "zh": "鹊鸲",
       "time": "2026-11-29T14:20:31+08:00",
       "confidence": 0.86,
       "review": "auto"
@@ -207,6 +235,7 @@
     {
       "speciesId": "copsychus-saularis",
       "sci": "Copsychus saularis",
+      "zh": "鹊鸲",
       "time": "2026-11-29T14:19:09+08:00",
       "confidence": 0.88,
       "review": "auto"
@@ -214,6 +243,7 @@
     {
       "speciesId": "chloris-sinica",
       "sci": "Chloris sinica",
+      "zh": "金翅雀",
       "time": "2026-11-29T14:18:54+08:00",
       "confidence": 0.95,
       "review": "auto"
@@ -221,6 +251,7 @@
     {
       "speciesId": "chloris-sinica",
       "sci": "Chloris sinica",
+      "zh": "金翅雀",
       "time": "2026-11-29T14:18:13+08:00",
       "confidence": 0.9,
       "review": "auto"
@@ -228,6 +259,7 @@
     {
       "speciesId": "chloris-sinica",
       "sci": "Chloris sinica",
+      "zh": "金翅雀",
       "time": "2026-11-29T14:17:59+08:00",
       "confidence": 0.9,
       "review": "auto"
@@ -235,6 +267,7 @@
     {
       "speciesId": "chloris-sinica",
       "sci": "Chloris sinica",
+      "zh": "金翅雀",
       "time": "2026-11-29T14:17:26+08:00",
       "confidence": 0.94,
       "review": "auto"
@@ -242,6 +275,7 @@
     {
       "speciesId": "alcedo-atthis",
       "sci": "Alcedo atthis",
+      "zh": "普通翠鸟",
       "time": "2026-11-29T14:17:13+08:00",
       "confidence": 0.94,
       "review": "auto"
@@ -249,6 +283,7 @@
     {
       "speciesId": "alcedo-atthis",
       "sci": "Alcedo atthis",
+      "zh": "普通翠鸟",
       "time": "2026-11-29T14:16:50+08:00",
       "confidence": 0.93,
       "review": "auto"
@@ -256,6 +291,7 @@
     {
       "speciesId": "aegithalos-concinnus",
       "sci": "Aegithalos concinnus",
+      "zh": "红头长尾山雀",
       "time": "2026-11-29T14:15:22+08:00",
       "confidence": 0.92,
       "review": "auto"
@@ -263,6 +299,7 @@
     {
       "speciesId": "aegithalos-concinnus",
       "sci": "Aegithalos concinnus",
+      "zh": "红头长尾山雀",
       "time": "2026-11-29T14:15:04+08:00",
       "confidence": 0.87,
       "review": "auto"
@@ -270,6 +307,7 @@
     {
       "speciesId": "aegithalos-concinnus",
       "sci": "Aegithalos concinnus",
+      "zh": "红头长尾山雀",
       "time": "2026-11-29T14:14:49+08:00",
       "confidence": 0.88,
       "review": "auto"
@@ -277,6 +315,7 @@
     {
       "speciesId": "acridotheres-cristatellus",
       "sci": "Acridotheres cristatellus",
+      "zh": "八哥",
       "time": "2026-11-29T14:12:17+08:00",
       "confidence": 0.89,
       "review": "auto"
@@ -284,6 +323,7 @@
     {
       "speciesId": "acridotheres-cristatellus",
       "sci": "Acridotheres cristatellus",
+      "zh": "八哥",
       "time": "2026-11-29T14:11:43+08:00",
       "confidence": 0.95,
       "review": "auto"
@@ -291,6 +331,7 @@
     {
       "speciesId": "acridotheres-cristatellus",
       "sci": "Acridotheres cristatellus",
+      "zh": "八哥",
       "time": "2026-11-29T14:11:22+08:00",
       "confidence": 0.89,
       "review": "auto"
@@ -298,57 +339,58 @@
   ],
   "speciesAccuracy": [
     {
-      "speciesId": "cyanoderma-ruficeps",
-      "confirmed": 0,
-      "rejected": 1
-    },
-    {
-      "speciesId": "passer-montanus",
-      "confirmed": 0,
-      "rejected": 3
-    },
-    {
-      "speciesId": "phylloscopus-inornatus",
-      "confirmed": 0,
-      "rejected": 1
-    },
-    {
       "speciesId": "phylloscopus-proregulus",
+      "sci": "Phylloscopus proregulus",
+      "zh": "黄腰柳莺",
       "confirmed": 2,
       "rejected": 0
     },
     {
       "speciesId": "pica-serica",
+      "sci": "Pica serica",
+      "zh": "喜鹊",
       "confirmed": 1,
       "rejected": 0
     },
     {
       "speciesId": "pycnonotus-sinensis",
+      "sci": "Pycnonotus sinensis",
+      "zh": "白头鹎",
       "confirmed": 3,
-      "rejected": 1
+      "rejected": 0
     },
     {
       "speciesId": "spilopelia-chinensis",
+      "sci": "Spilopelia chinensis",
+      "zh": "珠颈斑鸠",
       "confirmed": 2,
-      "rejected": 2
+      "rejected": 1
     },
     {
       "speciesId": "spodiopsar-cineraceus",
+      "sci": "Spodiopsar cineraceus",
+      "zh": "灰椋鸟",
       "confirmed": 0,
       "rejected": 1
     },
     {
       "speciesId": "spodiopsar-sericeus",
+      "sci": "Spodiopsar sericeus",
+      "zh": "丝光椋鸟",
       "confirmed": 1,
       "rejected": 0
     },
     {
       "speciesId": "turdus-mandarinus",
+      "sci": "Turdus mandarinus",
+      "zh": "乌鸫",
       "confirmed": 4,
       "rejected": 0
     },
     {
       "speciesId": "zosterops-simplex",
+      "sci": "Zosterops simplex",
+      "zh": "暗绿绣眼鸟",
       "confirmed": 3,
       "rejected": 0
     }

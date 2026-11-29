@@ -54,7 +54,7 @@ export interface Species {
   /** 简体中文名 */
   zh: string
   en: string
-  /** 中文名出自哪份名录，如 "中国鸟类分类与分布名录（第四版）" 或 "iNaturalist zh-CN" */
+  /** 中文名的实际来源，如 "iNaturalist zh-CN"；只写真正取自的那份名录 */
   zhSource: string
   order: Taxon
   family: Taxon
@@ -86,13 +86,15 @@ export interface StationFeed {
   }
   generatedAt: string
   detections: StationDetection[]
-  /** 本站每个物种的人工复核结果，用来算实测正确率 */
-  speciesAccuracy: { speciesId: string; confirmed: number; rejected: number }[]
+  /** 本站每个物种的人工复核结果，用来算实测正确率。sci/zh 供图鉴未收的物种显示名称 */
+  speciesAccuracy: { speciesId: string; sci?: string; zh?: string; confirmed: number; rejected: number }[]
 }
 
 export interface StationDetection {
   speciesId: string
   sci: string
+  /** 简体中文名（取自 BirdNET 3.0 中文标签；图鉴收录的物种以图鉴名为准） */
+  zh?: string
   /** ISO 时间 */
   time: string
   confidence: number

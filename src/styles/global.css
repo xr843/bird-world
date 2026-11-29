@@ -450,7 +450,8 @@ a:hover {
   padding: 12px;
 }
 .card--text .noplate__zh {
-  font-size: 22px;
+  --zh-max: 22px;
+  letter-spacing: 0.06em;
 }
 .card--text .noplate__sci {
   font-size: 12.5px;
@@ -463,6 +464,17 @@ a:hover {
 }
 .card--text:hover .noplate__zh {
   color: var(--seal);
+}
+
+/*
+ * 整页扫描图：正片叠底让白纸底融进页面纸色，再用椭圆羽化遮罩淡出页边与图注，
+ * 让它和透明切图一样「落在纸上」，而不是一块贴上去的方框。不加投影（遮罩会把投影切成方块）。
+ */
+.plate.plate--scan {
+  mix-blend-mode: multiply;
+  filter: saturate(1.05) contrast(1.02);
+  -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 50% 50% at 50% 48%, #000 62%, transparent 100%);
 }
 
 /* 迷你季节条 */
@@ -502,9 +514,15 @@ a:hover {
   background: var(--raise);
   text-align: center;
 }
+.noplate {
+  /* 名字按卡片宽度缩放，最长 6–7 字的名字也排在一行（不在「红头长尾山/雀」这种地方断开） */
+  container-type: inline-size;
+}
 .noplate__zh {
+  white-space: nowrap;
   font-family: var(--serif);
-  font-size: 34px;
+  /* 按字数缩放：n 个字连同字距占卡片宽度约 75%（--n 由组件写入） */
+  font-size: min(var(--zh-max, 34px), calc(75cqw / (var(--n, 6) * 1.14)));
   font-weight: 600;
   letter-spacing: 0.14em;
   line-height: 1.2;
@@ -530,7 +548,7 @@ a:hover {
   min-height: 380px;
 }
 .noplate--large .noplate__zh {
-  font-size: 56px;
+  --zh-max: 56px;
 }
 
 /* ───────── 物种页 ───────── */
@@ -894,19 +912,81 @@ a:hover {
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 16px;
 }
+.det {
+  display: flex;
+  flex-direction: column;
+  background: var(--raise);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.det:hover {
+  border-color: var(--line-strong);
+}
 .det__link {
   display: flex;
   gap: 14px;
   padding: 14px;
-  height: 100%;
-  background: var(--raise);
-  border: 1px solid var(--line);
+  flex: 1;
   border-radius: var(--radius);
   text-decoration: none;
 }
 a.det__link:hover {
   color: inherit;
-  border-color: var(--seal);
+}
+a.det__link:hover .det__zh {
+  color: var(--seal);
+}
+.det__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.det__more {
+  border-top: 1px solid var(--line);
+  padding: 6px 14px 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.det__more summary {
+  cursor: pointer;
+  padding: 4px 0;
+  color: var(--ink);
+}
+.det__more ul {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.det__more li {
+  display: grid;
+  grid-template-columns: 3.5em 6em 1fr;
+  font-variant-numeric: tabular-nums;
+}
+.demo-note {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-left: 3px solid var(--seal);
+  background: var(--tint);
+  font-size: 14px;
+}
+.demo-note strong {
+  display: block;
+  color: var(--ink);
+}
+/* 演示模式下正确率数字压暗：它们是模拟产物，不能和真实数字一样醒目 */
+.is-demo .acc td,
+.det__acc.is-demo {
+  color: var(--muted);
+  font-style: italic;
+}
+.notin__zh {
+  font-weight: 600;
+}
+.notin i {
+  font-family: var(--latin);
+  font-weight: 400;
 }
 .det__img {
   flex: none;
@@ -931,7 +1011,8 @@ a.det__link:hover {
   padding: 4px;
 }
 .det__img .noplate__zh {
-  font-size: 16px;
+  --zh-max: 18px;
+  letter-spacing: 0;
 }
 .det__img .noplate__sci,
 .det__img .noplate__rule {
@@ -1083,17 +1164,17 @@ a.det__link:hover {
     font-size: 12.5px;
   }
   .noplate__zh {
-    font-size: 24px;
+    --zh-max: 24px;
   }
   .wall--text {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
   .card--text .noplate__zh {
-    font-size: 19px;
+    --zh-max: 19px;
   }
   .noplate--large .noplate__zh {
-    font-size: 44px;
+    --zh-max: 44px;
   }
   .noplate--large {
     min-height: 260px;

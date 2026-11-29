@@ -131,7 +131,7 @@ def make_handler(app: App):
                 if u.path == "/api/export":
                     with app.lock:
                         f = feed.build_feed(app.con, app.rule, app.cfg.station,
-                                            app.cfg.raw.get("export", {}).get("max_detections", 500))
+                                            app.cfg.raw.get("export", {}).get("max_detections", 500), app.species)
                         p = feed.write_feed(f, Path(body.get("path") or app.cfg.path("feed")))
                     return self._json({"ok": True, "path": str(p), "detections": len(f["detections"])})
             except KeyError as e:

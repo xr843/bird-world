@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { accuracy, dayKey, formatAccuracy, loadFeed } from '../lib/station'
+import { accuracy, dayKey, displayName, formatAccuracy, groupDetections, loadFeed } from '../lib/station'
 import { sampleFeed } from './fixtures'
 
 describe('实测正确率', () => {
@@ -47,5 +47,25 @@ describe('loadFeed：拿不到真数据一律 empty', () => {
 describe('dayKey', () => {
   it('用本地日期', () => {
     expect(dayKey(new Date(2026, 0, 5, 23, 59))).toBe('2026-01-05')
+  })
+})
+
+describe('groupDetections', () => {
+  const d = (id: string, time: string, review: 'confirmed' | 'auto', c = 0.8) => ({ speciesId: id, sci: id, time, confidence: c, review })
+  it('同种同日合并，组间按最后听到倒序，计数与最高置信正确', () => {
+    const g = groupDetections([
+      d('a', '2026-11-29T08:00:00+08:00', 'auto', 0.6),
+      d('b', '2026-11-29T09:00:00+08:00', 'confirmed'),
+      d('a', '2026-11-29T10:00:00+08:00', 'confirmed', 0.9),
+      d('a', '2026-11-28T10:00:00+08:00', 'auto'),
+    ])
+    expect(g.map((x) => x.speciesId)).toEqual(['a', 'b', 'a'])
+    expect(g[0].items).toHaveLength(2)
+    expect(g[0]).toMatchObject({ confirmed: 1, auto: 1, maxConfidence: 0.9, first: '2026-11-29T08:00:00+08:00', last: '2026-11-29T10:00:00+08:00' })
+  })
+  it('显示名：图鉴名 > feed 中文名 > 学名', () => {
+    expect(displayName('白头鹎', '白头翁', 'P s')).toBe('白头鹎')
+    expect(displayName(undefined, '红头穗鹛', 'C r')).toBe('红头穗鹛')
+    expect(displayName(undefined, undefined, 'C r')).toBe('C r')
   })
 })

@@ -51,6 +51,23 @@ def clip_of(item: dict, clips: list, tol: float = 6.0) -> int | None:
     return best if gap <= tol else None
 
 
+def background_species() -> dict[str, set[str]]:
+    """离线评测（eval/result_3.0_geo.json）里，每条录音中 BirdNET 3.0 以 ≥0.5 置信听到的「别的鸟」。
+    iNaturalist 录音常混着别的鸟叫；模拟复核遇到这些种不判「错」，判「不确定」——真人复核员也无法单凭文件名确认。"""
+    f = STATION.parent / "eval" / "result_3.0_geo.json"
+    if not f.exists():
+        return {}
+    return {Path(r["file"]).name: set(r["others_ge50"]) for r in json.loads(f.read_text(encoding="utf-8"))}
+
+
+def simulate(sci: str, clip: dict | None, bg: dict[str, set[str]]) -> str:
+    if clip is None:
+        return "unsure"
+    if sci == clip["truthSci"]:
+        return "correct"
+    return "unsure" if sci in bg.get(clip["file"], set()) else "wrong"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--pending", type=int, default=20, help="模拟复核多少条「待人工」记录")
@@ -59,6 +76,7 @@ def main() -> int:
     a = ap.parse_args()
 
     sched = json.loads((STATION / "var" / "schedule.json").read_text(encoding="utf-8"))
+    bg = background_species()
     if sched.get("timing") != "measured" and sched.get("mediaS"):
         # 旧版推流脚本只记了总漂移：按匀速漂移把每段录音的时间等比拉长
         t0, k = datetime.fromisoformat(sched["startedAt"]), sched["wallS"] / sched["mediaS"]
@@ -84,8 +102,9 @@ def main() -> int:
         log = []
         for kind, it in todo:
             ci = clip_of(it, sched["clips"])
-            truth = None if ci is None else sched["clips"][ci]["truthSci"]
-            decision = "unsure" if truth is None else ("correct" if it["sci"] == truth else "wrong")
+            clip = None if ci is None else sched["clips"][ci]
+            truth = clip and clip["truthSci"]
+            decision = simulate(it["sci"], clip, bg)
             call("POST", "/api/reviews", {"detectionId": it["id"], "decision": decision,
                                           "reviewer": REVIEWER, "simulated": True})
             log.append({"id": it["id"], "queue": kind, "sci": it["sci"], "confidence": it["confidence"],

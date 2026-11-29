@@ -39,6 +39,37 @@ def test_validator_matches_types_ts():
     assert got == {k: r for k, (_, r) in schema.STATION.items()}
 
 
+def test_accuracy_fields_match_types_ts():
+    src = TYPES_TS.read_text(encoding="utf-8")
+    inline = re.search(r"speciesAccuracy: \{(.*?)\}\[\]", src).group(1)
+    got = {m[0]: m[1] == "" for m in re.findall(r"(\w+)(\??):", inline)}
+    assert got == {k: r for k, (_, r) in schema.ACCURACY.items()}
+
+
+REPO = STATION.parent
+REAL_SPECIES = REPO / "src" / "data" / "species.json"
+REAL_LABELS = REPO / "pipeline" / "data" / "birdnet" / "labels_3.0.tsv"
+
+
+@pytest.mark.skipif(not (REAL_SPECIES.exists() and REAL_LABELS.exists()), reason="需要图鉴与标签表")
+def test_chinese_names_for_guide_and_non_guide_species(con, rule):
+    from reviewdesk.species import SpeciesIndex
+    idx = SpeciesIndex(REAL_SPECIES, {"Parus cinereus": "Parus minor"}, REAL_LABELS)
+    add(con, 1, "cyanoderma-ruficeps", 0.9, "correct", sci="Cyanoderma ruficeps")   # 图鉴未收
+    add(con, 2, "parus-cinereus", 0.9, "correct", sci="Parus cinereus")             # BirdNET 旧名 -> 图鉴种
+    add(con, 3, "pycnonotus-sinensis", 0.95, sci="Pycnonotus sinensis")             # 自动放行
+    f = build_feed(con, rule, STATION_CFG, species=idx)
+    schema.validate_feed(f)
+    by = {d["speciesId"]: d for d in f["detections"]}
+    assert by["cyanoderma-ruficeps"]["zh"] == "红头穗鹛"
+    assert by["parus-minor"]["sci"] == "Parus minor" and by["parus-minor"]["zh"]
+    assert by["pycnonotus-sinensis"]["zh"] == "白头鹎"
+    acc = {a["speciesId"]: a for a in f["speciesAccuracy"]}
+    assert acc["cyanoderma-ruficeps"] == {"speciesId": "cyanoderma-ruficeps", "sci": "Cyanoderma ruficeps",
+                                          "zh": "红头穗鹛", "confirmed": 1, "rejected": 0}
+    assert all("sci" in a for a in f["speciesAccuracy"])
+
+
 def make_feed(con, rule):
     add(con, 1, "pycnonotus-sinensis", 0.95)                    # 常见+高置信 -> auto
     add(con, 2, "anser-caerulescens", 0.99)                     # 雪雁 0.99 没人看 -> 不上墙
@@ -103,8 +134,8 @@ def test_species_accuracy(con, rule):
     add(con, 5, "lanius-schach", 0.9, "wrong")
     add(con, 6, "pica-serica", 0.9)                      # 没复核，不出现
     acc = build_feed(con, rule, STATION_CFG)["speciesAccuracy"]
-    assert acc == [{"speciesId": "lanius-schach", "confirmed": 0, "rejected": 1},
-                   {"speciesId": "pycnonotus-sinensis", "confirmed": 2, "rejected": 1}]
+    assert acc == [{"speciesId": "lanius-schach", "sci": "Lanius schach", "confirmed": 0, "rejected": 1},
+                   {"speciesId": "pycnonotus-sinensis", "sci": "Pycnonotus sinensis", "confirmed": 2, "rejected": 1}]
 
 
 def test_demo_flag_set_only_when_simulated(con, rule):

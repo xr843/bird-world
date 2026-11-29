@@ -13,6 +13,7 @@ from pathlib import Path
 
 from . import db
 from .rule import ReleaseRule
+from .species import SpeciesIndex
 
 CITY_RE = re.compile(r"^[一-鿿A-Za-z ·'-]{1,20}$")
 FINE_PLACE = re.compile(r"(区|县|镇|乡|街道|路|号|弄|村|小区|公园)$")
@@ -29,15 +30,33 @@ def check_city(city: str) -> str:
     return c
 
 
+def _names(rows, species: SpeciesIndex | None) -> list[dict]:
+    """导出时按当前的图鉴/标签表重新对一遍名称：库里存的 id 和中文名可能早于 species.json 生成。"""
+    out = []
+    for r in rows:
+        d = dict(r)
+        if species is not None:
+            res = species.resolve(r["birdnet_sci"])
+            d.update(species_id=res.species_id, sci=res.sci, zh=res.zh)
+        out.append(d)
+    return out
+
+
 def species_accuracy(rows) -> list[dict]:
     """每个物种的人工复核结果：confirmed=标「对」的条数，rejected=标「错」的条数（「不确定」不计）。"""
-    ok, bad = Counter(), Counter()
+    ok, bad, name = Counter(), Counter(), {}
     for r in rows:
+        name.setdefault(r["species_id"], (r["sci"], r["zh"]))
         if r["decision"] == "correct":
             ok[r["species_id"]] += 1
         elif r["decision"] == "wrong":
             bad[r["species_id"]] += 1
-    return [{"speciesId": s, "confirmed": ok[s], "rejected": bad[s]} for s in sorted(set(ok) | set(bad))]
+    out = []
+    for s in sorted(set(ok) | set(bad)):
+        sci, zh = name[s]
+        out.append({"speciesId": s, "sci": sci, **({"zh": zh} if zh else {}),
+                    "confirmed": ok[s], "rejected": bad[s]})
+    return out
 
 
 def classify(row, rule: ReleaseRule) -> str | None:
@@ -50,8 +69,9 @@ def classify(row, rule: ReleaseRule) -> str | None:
     return None
 
 
-def build_feed(con, rule: ReleaseRule, station: dict, max_detections: int = 500) -> dict:
-    rows = db.all_rows(con)
+def build_feed(con, rule: ReleaseRule, station: dict, max_detections: int = 500,
+               species: SpeciesIndex | None = None) -> dict:
+    rows = _names(db.all_rows(con), species)
     simulated = any(r["simulated"] for r in rows if r["decision"] is not None)
     demo = simulated or db.get_meta(con, "demo") == "1"
     name = station["name"]
@@ -62,8 +82,8 @@ def build_feed(con, rule: ReleaseRule, station: dict, max_detections: int = 500)
         review = classify(r, rule)
         if review is None:
             continue
-        dets.append({"speciesId": r["species_id"], "sci": r["sci"], "time": r["time"],
-                     "confidence": round(float(r["confidence"]), 3), "review": review})
+        dets.append({"speciesId": r["species_id"], "sci": r["sci"], **({"zh": r["zh"]} if r["zh"] else {}),
+                     "time": r["time"], "confidence": round(float(r["confidence"]), 3), "review": review})
         if len(dets) >= max_detections:
             break
     return {

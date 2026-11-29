@@ -11,9 +11,10 @@ STATION = {"name": (str, True), "city": (str, True), "since": (str, True), "mode
            "demo": (bool, False)}
 FEED = {"station": (dict, True), "generatedAt": (str, True), "detections": (list, True),
         "speciesAccuracy": (list, True)}
-DETECTION = {"speciesId": (str, True), "sci": (str, True), "time": (str, True),
+DETECTION = {"speciesId": (str, True), "sci": (str, True), "zh": (str, False), "time": (str, True),
              "confidence": ((int, float), True), "review": (str, True), "clip": (str, False)}
-ACCURACY = {"speciesId": (str, True), "confirmed": (int, True), "rejected": (int, True)}
+ACCURACY = {"speciesId": (str, True), "sci": (str, False), "zh": (str, False), "confirmed": (int, True),
+            "rejected": (int, True)}
 REVIEW_VALUES = {"confirmed", "auto"}
 
 
