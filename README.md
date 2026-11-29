@@ -4,7 +4,17 @@
 
 中文鸟类图鉴 + 自建 24 小时鸟鸣电台。与 [昆虫世界 insect-world](https://github.com/xr843/insect-world) 是姊妹项目。
 
-> 🚧 **开发中**。目前完成了第 0 步：实测 AI 认中国常见鸟到底准不准（见下）。图鉴站和电台都还没上线。
+**线上：https://bird-world.pages.dev**
+
+> 🚧 **第一版**。图鉴收录 60 种华东常见鸟（37 种有古典插图、170 段鸣声，每段都经 BirdNET 3.0 核对确为本种）。
+> 电台页目前是**演示数据**：用公开录音模拟的监测站，复核也是模拟的；真实窗外监测站待硬件到位后接入。
+
+| 目录 | 内容 |
+|---|---|
+| `src/` | 网站（Vite + React + TypeScript），`npm run dev` / `npm test` / `npm run build` |
+| `pipeline/` | 数据管线：物种名表、插图、鸣声、月份统计，见 [pipeline/README.md](pipeline/README.md) |
+| `station/` | 电台：本地 BirdNET-Go 与人工复核台、树莓派部署与硬件清单，见 [station/README.md](station/README.md) |
+| `eval/` | 准确率实测 |
 
 ## 它解决什么问题
 
