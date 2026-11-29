@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # bird-world 监测站自检：麦克风、硬盘、温度、服务、模型、最近识别、复核台口令。
-#   sudo station/deploy/doctor.sh [--data /mnt/ssd/bird-world]
+#   sudo station/deploy/doctor.sh [--data /var/lib/bird-world]
 # 每项输出「正常 / 注意 / 故障」，有故障时退出码为 1。
 set -uo pipefail
 
-DATA="${BW_DATA:-/mnt/ssd/bird-world}"
+DATA="${BW_DATA:-/var/lib/bird-world}"
 BNG="http://127.0.0.1:8765"
 RD_PORT=8766
 while [ $# -gt 0 ]; do
@@ -30,7 +30,6 @@ else bad "没装 alsa-utils（arecord）"; fi
 if [ -d "$DATA" ]; then
   USE="$(df -P "$DATA" | awk 'NR==2 {gsub("%","",$5); print $5}')"
   DEV="$(df -P "$DATA" | awk 'NR==2 {print $1}')"
-  case "$DEV" in /dev/mmcblk*) warn "数据目录在 microSD 卡（$DEV）上，长期写入易坏，建议挪到 USB 固态硬盘" ;; esac
   if [ "$USE" -ge 90 ]; then bad "数据盘已用 ${USE}%"
   elif [ "$USE" -ge 80 ]; then warn "数据盘已用 ${USE}%（BirdNET-Go 在 80% 时开始删旧录音片段）"
   else ok "数据盘已用 ${USE}%（$DEV）"; fi

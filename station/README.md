@@ -65,14 +65,14 @@ BirdNET-Go 发行包有 `linux-arm64` 版。它的模型目录里记着 BirdNET+
 
 ```bash
 git clone https://github.com/xr843/bird-world.git /opt/bird-world
-sudo /opt/bird-world/station/deploy/install.sh --lat 31.23 --lon 121.47 --city 上海 --data /mnt/ssd/bird-world
-sudo /opt/bird-world/station/deploy/doctor.sh --data /mnt/ssd/bird-world   # 自检
+sudo /opt/bird-world/station/deploy/install.sh --lat <纬度> --lon <经度> --city <城市名>
+sudo /opt/bird-world/station/deploy/doctor.sh   # 自检
 ```
 
 `install.sh` 做的事：装 ffmpeg 等依赖；建服务用户 `birder`；下载 arm64 版 BirdNET-Go 并核对 sha256；
 自动选第一个 USB 声卡（或 `--mic` 指定）；生成 BirdNET-Go 配置（坐标只用于本机地理过滤）和复核台配置（公开只写城市）；
 生成复核台访问口令（权限 0600）；装 systemd 单元 `birdnet-go`、`bird-world-reviewdesk`、`bird-world-export.timer`（每 10 分钟导出）；
-给 BirdNET-Go 日志配 logrotate、给 journald 封顶 200 MB。数据都放在 `--data` 指定的 USB 固态硬盘目录。
+给 BirdNET-Go 日志配 logrotate、给 journald 封顶 200 MB。数据默认放在 `/var/lib/bird-world`（高耐用 microSD 卡上），可用 `--data` 改。
 
 装模型时会把 BirdNET 使用条款全文显示出来，**必须由站长自己输入 yes**；没有终端时跳过，绝不代为同意。
 
@@ -91,18 +91,21 @@ BirdNET-Go 是否可达且装了 v3.0、最近一条识别距今多久、复核�
 手机打开 `http://100.x.y.z:8766/`。不要监听 `0.0.0.0`，也不要做公网端口转发。
 Tailscale 本身对流量加密，所以 cookie 没有设 `Secure`（纯 http）；如果以后改走公网反向代理，必须换成 https 并加上 `Secure`。
 
-## 硬件清单（价格为 2026 年 11 月的估计价，未逐一核实）
+## 推荐硬件
 
-| 物品 | 估计价（元） | 为什么 |
-|---|---|---|
-| 树莓派 5，4 GB（或 8 GB） | 450（8 GB 约 650） | BirdNET+ v3.0 推理约占 460 MB，4 GB 够用；想同时跑第二个模型（如 2.4 做交叉印证）或 Perch，选 8 GB |
-| 官方主动散热器 | 40 | 24 小时满负荷推理，被动散热在夏天的密封盒里会降频 |
-| 官方 27 W 电源 | 80 | 供电不足会让 USB 麦克风和硬盘掉线 |
-| USB 固态硬盘 128–256 GB（或 NVMe 扩展板 + 固态） | 150–250 | 系统和录音片段长期频繁写入，microSD 卡容易写坏 |
-| USB 麦克风（全向，低底噪；或 USB 声卡 + EM272 类驻极体咪头） | 150–350 | 识别准确率主要取决于收音质量；笔记本或摄像头自带的麦克风底噪太高 |
-| 防风毛套（"死猫"） | 30 | 户外风噪是误报和漏报的主要来源 |
-| 防水接线盒（IP65）+ 防水格兰头 | 60 | 主机放室内、只把麦克风伸出窗外最省事；整机放室外则需要防水盒，并注意散热 |
-| 合计 | 约 960–1,260 | |
+| 物品 | 为什么 |
+|---|---|
+| 树莓派 5，4 GB | BirdNET+ 3.0 推理约占 460 MB；官方文档称 2 GB 够跑单个模型，4 GB 留出跑第二个模型交叉印证的余量 |
+| 树莓派 5 官方外壳（自带风扇） | 放在窗边桌上，防灰防磕碰；温度过高时自检会报警，可换主动散热器 |
+| 官方 27 W 电源（5.1 V 5 A） | 3 A 充电器会让树莓派 5 限制 USB 供电，麦克风可能不稳 |
+| 高耐用 microSD 卡，64 GB 起 | 行车记录仪级别，适合全天写入；磁盘到 80% 时 BirdNET-Go 自动删旧片段 |
+| USB 外置声卡（耳机、麦克风分开两个孔） | BirdNET-Go 官方文档推荐的做法之一：USB 声卡 + 3.5 mm 麦克风 |
+| 全向领夹麦克风，3.5 mm、**无需电池**（如 BOYA BY-M1S） | 线长约 6 米，主机在室内也够得着窗外；不用电池，24 小时运行不会断电 |
+| USB 读卡器 | 在电脑上把系统写进 microSD 卡 |
+| 领夹麦防风毛套 | 按麦头直径选；户外风噪是误报和漏报的主要来源 |
+| 防雨罩 | 自制即可：倒扣的小塑料盒或漏斗，开口朝下 |
+
+未验证：领夹麦接 USB 声卡的供电与灵敏度。若声音太小，换 BirdNET-Go 文档点名的 USB 领夹麦 BOYA BY-LM40。
 
 ## 已知局限
 

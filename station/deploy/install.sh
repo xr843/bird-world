@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # bird-world 监测站一键安装（树莓派 5 / Raspberry Pi OS 64 位）。
 #
-#   sudo station/deploy/install.sh --lat 31.23 --lon 121.47 --city 上海 [选项]
+#   sudo station/deploy/install.sh --lat <纬度> --lon <经度> --city <城市名> [选项]
 #
 # 选项：
 #   --lat/--lon      站点坐标（只写进本机 BirdNET-Go 配置，用于地理过滤；不会进公开数据）。也可用环境变量 BW_LAT/BW_LON
 #   --city           公开显示的城市名（只到城市一级）。环境变量 BW_CITY
 #   --name           公开站名，默认「bird-world 电台」
-#   --data DIR       数据目录，放在 USB 固态硬盘上，默认 /mnt/ssd/bird-world。环境变量 BW_DATA
+#   --data DIR       数据目录，默认 /var/lib/bird-world（在高耐用 microSD 卡上；BirdNET-Go 磁盘用到 80% 时自动删旧片段）。环境变量 BW_DATA
 #   --user NAME      运行服务的用户，默认 birder（不存在则创建）
 #   --mic DEVICE     ALSA 录音设备（arecord -L 里的名字），默认自动选第一个 USB 声卡
 #   --bind ADDR      复核台监听地址，默认 127.0.0.1；手机经 Tailscale 访问时填 Tailscale IP
@@ -25,7 +25,7 @@ STATION="$(cd "$HERE/.." && pwd)"
 APP="$(cd "$STATION/.." && pwd)"          # bird-world 仓库根目录（复核台读其中的图鉴与标签表）
 
 LAT="${BW_LAT:-}"; LON="${BW_LON:-}"; CITY="${BW_CITY:-}"; NAME="${BW_NAME:-bird-world 电台}"
-DATA="${BW_DATA:-/mnt/ssd/bird-world}"; SVC_USER="${BW_USER:-birder}"; MIC="${BW_MIC:-}"
+DATA="${BW_DATA:-/var/lib/bird-world}"; SVC_USER="${BW_USER:-birder}"; MIC="${BW_MIC:-}"
 BIND="${BW_BIND:-127.0.0.1}"; VER="${BW_VERSION:-20261122}"; BNG_PORT=8765
 DRY=0; RENDER=""; MODELS=1
 
@@ -88,9 +88,11 @@ if [ "$ARCH" != "aarch64" ]; then
 fi
 [ "$DRY" = 1 ] || [ "$(id -u)" = 0 ] || die "请用 sudo 运行"
 grep -qi "debian\|raspbian" /etc/os-release 2>/dev/null || echo "提醒：不是 Raspberry Pi OS / Debian，apt 步骤可能不适用"
-if [ "$DRY" = 0 ] && ! mountpoint -q "$(dirname "$DATA")" 2>/dev/null; then
-  echo "提醒：$(dirname "$DATA") 不是独立挂载点——确认 USB 固态硬盘已挂载，否则数据会写在 microSD 卡上"
-fi
+case "$DATA" in /mnt/*|/media/*)
+  if [ "$DRY" = 0 ] && ! mountpoint -q "$(dirname "$DATA")" 2>/dev/null; then
+    echo "提醒：$(dirname "$DATA") 不是独立挂载点——确认外接硬盘已挂载，否则数据会写在 microSD 卡上"
+  fi ;;
+esac
 
 say "安装依赖"
 run apt-get update
