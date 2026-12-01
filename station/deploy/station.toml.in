@@ -22,6 +22,8 @@ species_json = "@APP@/src/data/species.json"
 birdnet_labels = "@APP@/pipeline/data/birdnet/labels_3.0.tsv"
 release_rule = "@APP@/station/config/release.toml"
 feed = "public/feed.json"
+# 最近一次推送网站的结果（doctor.sh 检查）
+push_state = "push-state.json"
 
 [export]
 max_detections = 500
@@ -32,3 +34,7 @@ max_detections = 500
 "Sturnus sericeus" = "Spodiopsar sericeus"
 "Pica pica" = "Pica serica"
 "Parus cinereus" = "Parus minor"
+
+[push]
+endpoint = "@FEED_ENDPOINT@"
+token_file = "/etc/bird-world/feed-token"

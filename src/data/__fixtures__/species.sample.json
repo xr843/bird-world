@@ -5,17 +5,53 @@
     "zh": "白头鹎",
     "en": "Light-vented Bulbul",
     "zhSource": "iNaturalist zh-CN",
-    "order": { "sci": "Passeriformes", "zh": "雀形目" },
-    "family": { "sci": "Pycnonotidae", "zh": "鹎科" },
-    "birdnetLabels": ["Pycnonotus sinensis"],
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Pycnonotidae",
+      "zh": "鹎科"
+    },
+    "birdnetLabels": [
+      "Pycnonotus sinensis"
+    ],
     "inatTaxonId": 13491,
-    "months": [820, 760, 910, 1040, 1120, 980, 760, 690, 720, 780, 830, 870],
+    "months": [
+      820,
+      760,
+      910,
+      1040,
+      1120,
+      980,
+      760,
+      690,
+      720,
+      780,
+      830,
+      870
+    ],
     "provinces": [
-      { "name": "上海", "count": 2410 },
-      { "name": "浙江", "count": 1880 },
-      { "name": "江苏", "count": 1320 },
-      { "name": "广东", "count": 1105 },
-      { "name": "福建", "count": 760 }
+      {
+        "name": "上海",
+        "count": 2410
+      },
+      {
+        "name": "浙江",
+        "count": 1880
+      },
+      {
+        "name": "江苏",
+        "count": 1320
+      },
+      {
+        "name": "广东",
+        "count": 1105
+      },
+      {
+        "name": "福建",
+        "count": 760
+      }
     ],
     "chinaObs": 10280,
     "plate": {
@@ -48,7 +84,45 @@
         "place": "浙江杭州",
         "month": 11
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "白头鹎是华东城市里最常见的鸟之一。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "成鸟头顶后部有一块白斑，由此得名。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "杂食，春夏多吃昆虫，秋冬多吃果实。",
+          "sourceIds": [
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：白头鹎（样例）",
+          "url": "https://zh.wikipedia.org/wiki/%E7%99%BD%E5%A4%B4%E9%B9%8E",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "iNaturalist：Light-vented Bulbul（样例）",
+          "url": "https://www.inaturalist.org/taxa/14621"
+        },
+        {
+          "title": "样例出处三",
+          "url": "https://example.org/fixture-3"
+        }
+      ]
+    }
   },
   {
     "id": "turdus-mandarinus",
@@ -56,16 +130,50 @@
     "zh": "乌鸫",
     "en": "Chinese Blackbird",
     "zhSource": "iNaturalist zh-CN",
-    "order": { "sci": "Passeriformes", "zh": "雀形目" },
-    "family": { "sci": "Turdidae", "zh": "鸫科" },
-    "birdnetLabels": ["Turdus mandarinus", "Turdus merula"],
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Turdidae",
+      "zh": "鸫科"
+    },
+    "birdnetLabels": [
+      "Turdus mandarinus",
+      "Turdus merula"
+    ],
     "inatTaxonId": 979738,
-    "months": [610, 590, 720, 760, 700, 560, 430, 380, 420, 480, 540, 600],
+    "months": [
+      610,
+      590,
+      720,
+      760,
+      700,
+      560,
+      430,
+      380,
+      420,
+      480,
+      540,
+      600
+    ],
     "provinces": [
-      { "name": "上海", "count": 1630 },
-      { "name": "江苏", "count": 1010 },
-      { "name": "浙江", "count": 980 },
-      { "name": "四川", "count": 540 }
+      {
+        "name": "上海",
+        "count": 1630
+      },
+      {
+        "name": "江苏",
+        "count": 1010
+      },
+      {
+        "name": "浙江",
+        "count": 980
+      },
+      {
+        "name": "四川",
+        "count": 540
+      }
     ],
     "chinaObs": 6800,
     "plate": {
@@ -95,15 +203,46 @@
     "zh": "珠颈斑鸠",
     "en": "Spotted Dove",
     "zhSource": "iNaturalist zh-CN",
-    "order": { "sci": "Columbiformes", "zh": "鸽形目" },
-    "family": { "sci": "Columbidae", "zh": "鸠鸽科" },
-    "birdnetLabels": ["Streptopelia chinensis", "Spilopelia chinensis"],
+    "order": {
+      "sci": "Columbiformes",
+      "zh": "鸽形目"
+    },
+    "family": {
+      "sci": "Columbidae",
+      "zh": "鸠鸽科"
+    },
+    "birdnetLabels": [
+      "Streptopelia chinensis",
+      "Spilopelia chinensis"
+    ],
     "inatTaxonId": 144551,
-    "months": [480, 470, 560, 640, 690, 620, 520, 470, 480, 500, 470, 460],
+    "months": [
+      480,
+      470,
+      560,
+      640,
+      690,
+      620,
+      520,
+      470,
+      480,
+      500,
+      470,
+      460
+    ],
     "provinces": [
-      { "name": "广东", "count": 1210 },
-      { "name": "上海", "count": 990 },
-      { "name": "浙江", "count": 870 }
+      {
+        "name": "广东",
+        "count": 1210
+      },
+      {
+        "name": "上海",
+        "count": 990
+      },
+      {
+        "name": "浙江",
+        "count": 870
+      }
     ],
     "chinaObs": 6360,
     "plate": null,
@@ -116,14 +255,41 @@
     "zh": "黄腰柳莺",
     "en": "Pallas's Leaf Warbler",
     "zhSource": "iNaturalist zh-CN",
-    "order": { "sci": "Passeriformes", "zh": "雀形目" },
-    "family": { "sci": "Phylloscopidae", "zh": "柳莺科" },
-    "birdnetLabels": ["Phylloscopus proregulus"],
+    "order": {
+      "sci": "Passeriformes",
+      "zh": "雀形目"
+    },
+    "family": {
+      "sci": "Phylloscopidae",
+      "zh": "柳莺科"
+    },
+    "birdnetLabels": [
+      "Phylloscopus proregulus"
+    ],
     "inatTaxonId": 15057,
-    "months": [210, 190, 160, 60, 20, 8, 6, 9, 40, 150, 260, 240],
+    "months": [
+      210,
+      190,
+      160,
+      60,
+      20,
+      8,
+      6,
+      9,
+      40,
+      150,
+      260,
+      240
+    ],
     "provinces": [
-      { "name": "上海", "count": 420 },
-      { "name": "江苏", "count": 260 }
+      {
+        "name": "上海",
+        "count": 420
+      },
+      {
+        "name": "江苏",
+        "count": 260
+      }
     ],
     "chinaObs": 1353,
     "plate": null,

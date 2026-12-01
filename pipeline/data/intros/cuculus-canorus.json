@@ -1,0 +1,50 @@
+{
+  "sentences": [
+    {
+      "text": "体长32–34厘米，身体灰色修长、尾巴长，腹部有横纹，飞行时很像雀鹰。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "雄鸟常在开阔处鸣叫“goo-ko”，一连10到20声；它的别名正是“布谷”。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "雌鸟的叫声则不同，是一种响亮的、冒泡般的声音。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "繁殖区横跨欧亚大陆，在中国北方和西南都有繁殖，冬季飞往非洲和南亚。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "著名的巢寄生鸟：把蛋产在别的鸟巢里，而且蛋的样子往往与寄主的蛋相似。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：大杜鹃",
+      "url": "https://zh.wikipedia.org/zh-cn/%E5%A4%A7%E6%9D%9C%E9%B9%83",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Common cuckoo",
+      "url": "https://en.wikipedia.org/wiki/Common_cuckoo",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

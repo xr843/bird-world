@@ -1,0 +1,47 @@
+{
+  "sentences": [
+    {
+      "text": "体长约45厘米，长尾巴，羽毛黑白分明，与欧亚喜鹊相比白色部分略少。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "叫声与欧亚喜鹊相同，只是稍微柔和一些。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "在中国，除新疆和西藏外各地都有分布。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "在中国被视为好运的象征，名字里的“喜”字就是幸福的意思。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "七夕的牛郎织女传说中，喜鹊每年搭成鹊桥让两人相会。",
+      "sourceIds": [
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：喜鹊属",
+      "url": "https://zh.wikipedia.org/wiki/%E5%96%9C%E9%B9%8A%E5%B1%9E",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Oriental magpie",
+      "url": "https://en.wikipedia.org/wiki/Oriental_magpie",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "sentences": [
+    {
+      "text": "身体短圆的小型水鸟，尾巴短到几乎看不见，后端像一团蓬松的粉扑。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "繁殖期脸颊和颈部呈红褐色，嘴基有亮色斑；非繁殖期则变成暗淡的褐色调。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "繁殖期叫声是一串响亮、持续的高音颤鸣，听起来像马在嘶叫。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "在中国东部直到海南都有分布，多见于水流平缓的湖泊、池塘和沼泽。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "擅长潜水追捕小鱼和水生昆虫，遇到人时常钻进水里或躲进水草中。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：小䴙䴘",
+      "url": "https://zh.wikipedia.org/wiki/%E5%B0%8F%E9%B8%8A%E9%B7%89",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Little grebe",
+      "url": "https://en.wikipedia.org/wiki/Little_grebe",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

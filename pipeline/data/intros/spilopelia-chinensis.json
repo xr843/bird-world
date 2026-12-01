@@ -1,0 +1,48 @@
+{
+  "sentences": [
+    {
+      "text": "比家鸽略小、尾巴较长，颈后到颈侧有一片缀满白点的黑色斑块。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "鸣叫时颈羽会鼓起，声音低沉，重音落在后头，像“咕-咕-咕～咕”。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "是常见的留鸟，指名亚种在中国大部分地区都能见到。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "多在地面上找种子、谷物和果实吃，偶尔也吃昆虫。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "巢只用少量树枝搭成，相当简陋，常筑在阳台、空调外机等建筑物上。",
+      "sourceIds": [
+        0
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：珠颈斑鸠",
+      "url": "https://zh.wikipedia.org/wiki/%E7%8F%A0%E9%A2%88%E6%96%91%E9%B8%A0",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Spotted dove",
+      "url": "https://en.wikipedia.org/wiki/Spotted_dove",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

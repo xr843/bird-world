@@ -12,7 +12,7 @@ export function sampleFeed(now: Date): StationFeed {
   earlier.setDate(earlier.getDate() - 2)
   earlier.setHours(16, 40, 0, 0)
   return {
-    station: { name: '测试站', city: '上海', since: '2026-12-01', model: 'BirdNET 3.0' },
+    station: { name: '测试站', city: '示例市', since: '2026-12-01', model: 'BirdNET 3.0' },
     generatedAt: now.toISOString(),
     detections: [
       { speciesId: 'pycnonotus-sinensis', sci: 'Pycnonotus sinensis', time: today.toISOString(), confidence: 0.93, review: 'auto' },

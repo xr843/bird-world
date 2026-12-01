@@ -1,0 +1,48 @@
+{
+  "sentences": [
+    {
+      "text": "体长11–12.5厘米的小型树莺，全身棕褐，有细长的淡色眉纹和暗褐色贯眼纹。",
+      "sourceIds": [
+        0,
+        2
+      ]
+    },
+    {
+      "text": "鸣唱很好认：先是一声拖长的哨音，紧接着一串清脆短促的音符。",
+      "sourceIds": [
+        0,
+        2
+      ]
+    },
+    {
+      "text": "繁殖季常常鸣唱，却总躲在稠密灌丛里，很难看见。",
+      "sourceIds": [
+        0,
+        2
+      ]
+    },
+    {
+      "text": "在中国广布于华南、华中、西南和台湾等地，冬季下到低处，出没于公园、农田和村庄一带。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：强脚树莺",
+      "url": "https://zh.wikipedia.org/zh-cn/%E5%BC%BA%E8%84%9A%E6%A0%91%E8%8E%BA",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Brown-flanked bush warbler",
+      "url": "https://en.wikipedia.org/wiki/Brown-flanked_bush_warbler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Brownish-flanked Bush Warbler",
+      "url": "https://ebird.org/species/bfbwar1"
+    }
+  ]
+}

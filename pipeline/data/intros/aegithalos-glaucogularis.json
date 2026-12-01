@@ -1,0 +1,51 @@
+{
+  "sentences": [
+    {
+      "text": "银喉长尾山雀是中国特有的鸟，主要生活在长江中下游和黄河流域。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "分布向西延伸到甘肃中部、青海东部，还有一小片在云南。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "它过去算作北长尾山雀的亚种，因羽色和基因差异明显而独立成种。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "模式产地是上海，古尔德在1855年给它起了学名。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "种名由拉丁语“灰白色”和“喉部的”两部分组合而成。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：银喉长尾山雀",
+      "url": "https://zh.wikipedia.org/wiki/%E9%93%B6%E5%96%89%E9%95%BF%E5%B0%BE%E5%B1%B1%E9%9B%80",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Silver-throated bushtit",
+      "url": "https://en.wikipedia.org/wiki/Silver-throated_bushtit",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

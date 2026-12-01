@@ -1,0 +1,49 @@
+{
+  "sentences": [
+    {
+      "text": "红头长尾山雀个头很小，头顶栗红色，喉部有一块黑斑，腹部白色。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "在中国见于西藏和长江流域，北到甘肃、陕西、河南南部，南抵云南、广东、福建等地。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "多在山区林中活动，阔叶林和松林里都能见到。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "红头长尾山雀非常合群，可结成多达40只的大群，还常加入多种鸟混合的觅食群。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "吃小昆虫和蜘蛛，也吃果实；巢用苔藓和地衣编成，挂在树枝上。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：红头长尾山雀",
+      "url": "https://zh.wikipedia.org/wiki/%E7%BA%A2%E5%A4%B4%E9%95%BF%E5%B0%BE%E5%B1%B1%E9%9B%80",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Black-throated bushtit",
+      "url": "https://en.wikipedia.org/wiki/Black-throated_bushtit",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

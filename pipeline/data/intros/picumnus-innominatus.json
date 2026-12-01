@@ -1,0 +1,48 @@
+{
+  "sentences": [
+    {
+      "text": "体重仅10–13克的迷你啄木鸟，背部橄榄绿，头侧有两道白纹。",
+      "sourceIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "下体乳白色，布满黑色斑点；雄鸟额头带橙褐色。",
+      "sourceIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "叫声是极尖细的“tsik tsik tsik”；以它的个头来说，敲木声相当响亮。",
+      "sourceIds": [
+        2
+      ]
+    },
+    {
+      "text": "见于东亚和东南亚（包括中国），常在海拔2500米以下有竹丛的森林里。",
+      "sourceIds": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：斑姬啄木鸟",
+      "url": "https://zh.wikipedia.org/zh-cn/%E6%96%91%E5%A7%AC%E5%95%84%E6%9C%A8%E9%B8%9F",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Speckled piculet",
+      "url": "https://en.wikipedia.org/wiki/Speckled_piculet",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Speckled Piculet",
+      "url": "https://ebird.org/species/spepic1"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "sentences": [
+    {
+      "text": "长尾巴的中型鸦科鸟，体长36–40厘米，脸和喉黑色，背部棕色，头颈灰色。",
+      "sourceIds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "text": "黑色翅膀上有明显的白斑，飞行时尤其醒目；尾下覆羽棕红色。",
+      "sourceIds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "text": "叫声嘈杂多变，有刺耳的“k-r-r-r-r”，也会吹出悦耳的哨音。",
+      "sourceIds": [
+        0,
+        2
+      ]
+    },
+    {
+      "text": "在中国东南部多见于海拔400–1200米的林地，也到农田和村落附近。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "常成对或成群活动，有时与白喉噪鹛等鸟组成混合鸟群。",
+      "sourceIds": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：灰树鹊",
+      "url": "https://zh.wikipedia.org/zh-cn/%E7%81%B0%E6%A0%91%E9%B9%8A",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Grey treepie",
+      "url": "https://en.wikipedia.org/wiki/Grey_treepie",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Gray Treepie",
+      "url": "https://ebird.org/species/grytre1"
+    }
+  ]
+}

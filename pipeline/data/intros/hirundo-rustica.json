@@ -1,0 +1,51 @@
+{
+  "sentences": [
+    {
+      "text": "家燕背部钢蓝，额头和喉部红棕，胸前一道深蓝带，延长的外侧尾羽形成深叉的“燕尾”。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "家燕常发出短促的“witt”或“witt-witt”，兴奋或驱赶入侵者时会发出响亮的“splee-plink”。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "繁殖季雄鸟会鸣唱：先是一串呢喃般的啁啾，接着是一阵颤动的“嘎嘎”脉冲声。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "东亚繁殖的家燕冬季南迁到热带亚洲；在台湾，它既是夏候鸟，也是冬候鸟和过境鸟。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "家燕常在谷仓、桥下等人造建筑里用泥团筑杯状巢，并在飞行中捕捉昆虫。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：家燕",
+      "url": "https://zh.wikipedia.org/wiki/%E5%AE%B6%E7%87%95",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Barn swallow",
+      "url": "https://en.wikipedia.org/wiki/Barn_swallow",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

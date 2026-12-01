@@ -1,0 +1,50 @@
+{
+  "sentences": [
+    {
+      "text": "八哥全身黑色，带一点绿色光泽，额前有一簇像冠子的羽毛。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "嘴和脚是黄色；翅上有白斑，飞行时格外显眼，尾羽末端也是白色。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "鸣叫花样很多，有口哨声和婉转的调子；受惊时会发出沙哑的“jaaay”。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "据记载，它会模仿其他鸟的叫声，甚至人说话的声音。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "原产中国东南部和中南半岛，常在城镇和农田附近的开阔地活动。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：八哥",
+      "url": "https://zh.wikipedia.org/wiki/%E5%85%AB%E5%93%A5",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Crested myna",
+      "url": "https://en.wikipedia.org/wiki/Crested_myna",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

@@ -48,7 +48,9 @@ if command -v vcgencmd >/dev/null; then
 fi
 
 # 服务
-for u in birdnet-go.service bird-world-reviewdesk.service bird-world-export.timer; do
+# 定时任务二选一：有网站推送口令时是 push，否则是只导出的 export
+if systemctl is-enabled --quiet bird-world-push.timer 2>/dev/null; then TIMER=bird-world-push.timer; else TIMER=bird-world-export.timer; fi
+for u in birdnet-go.service bird-world-reviewdesk.service "$TIMER"; do
   if systemctl is-active --quiet "$u"; then ok "$u 在运行"; else bad "$u 没在运行（journalctl -u $u -n 50）"; fi
 done
 
@@ -86,5 +88,25 @@ if [ -f "$FEED" ]; then
   AGE=$(( $(date +%s) - $(stat -c %Y "$FEED") ))
   if [ "$AGE" -gt 3600 ]; then warn "feed.json 已 $((AGE / 60)) 分钟没更新"; else ok "feed.json $((AGE / 60)) 分钟前更新"; fi
 else warn "还没导出过 feed.json"; fi
+
+# 推送到网站（只在启用了推送定时任务时检查）
+STATE="${BW_PUSH_STATE:-$DATA/reviewdesk/push-state.json}"
+FEED_TOKEN="${BW_FEED_TOKEN_DST:-/etc/bird-world/feed-token}"
+if [ "$TIMER" = bird-world-push.timer ] || [ -n "${BW_CHECK_PUSH:-}" ]; then
+  if [ -f "$FEED_TOKEN" ]; then
+    M="$(stat -c '%a %U' "$FEED_TOKEN")"
+    case "$M" in "640 root"|"600 root") ok "推送口令文件权限 $M" ;; *) bad "推送口令文件权限/属主是 $M，应为 640 root（chmod 640 $FEED_TOKEN）" ;; esac
+  else bad "没有推送口令文件 $FEED_TOKEN"; fi
+  if [ -f "$STATE" ]; then
+    LAST="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("lastSuccess") or "")' "$STATE" 2>/dev/null)"
+    MSG="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("message",""))' "$STATE" 2>/dev/null)"
+    if [ -z "$LAST" ]; then bad "还没有成功推送过（最近一次：$MSG）"
+    else
+      AGE=$(( $(date +%s) - $(date -d "$LAST" +%s) ))
+      if [ "$AGE" -gt 1800 ]; then bad "最近一次推送成功是 $((AGE / 60)) 分钟前（超过 30 分钟）；最近一次：$MSG"
+      else ok "最近一次推送成功：$((AGE / 60)) 分钟前"; fi
+    fi
+  else bad "没有推送记录 $STATE（journalctl -u bird-world-push.service -n 50）"; fi
+fi
 
 exit "$FAIL"

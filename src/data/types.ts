@@ -71,6 +71,20 @@ export interface Species {
   recordings: Recording[]
   /** 名称或分类上需要说明的地方，如「BirdNET 仍用旧属名 Streptopelia」 */
   nameNote?: string
+  /** 物种介绍：每一句都必须能在 sources 里找到依据（sourceIds 指向 sources 的下标）。AI 起草，未经专家审核 */
+  intro?: {
+    sentences: { text: string; sourceIds: number[] }[]
+    sources: Source[]
+  }
+}
+
+/** 介绍文字的出处。只收可公开访问、读者能点开核对的页面 */
+export interface Source {
+  /** 显示名，如「维基百科：白头鹎」 */
+  title: string
+  url: string
+  /** 出处的许可（如 "CC BY-SA 4.0"），不知道就不填 */
+  license?: string
 }
 
 /** 电台对外发布的数据（station/ 产出，网站读取 /station/feed.json）。只含复核过或高可信的记录。 */

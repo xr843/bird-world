@@ -1,0 +1,50 @@
+{
+  "sentences": [
+    {
+      "text": "棕头鸦雀体长仅11到12.5厘米，尾巴长而呈阶梯状，嘴短小。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "上体暖棕色，头顶和额头红棕，喉和上胸带粉红的奶油色，雌雄相似。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "在中国东部分布很广，北起黑龙江，南到福建、广东，西边可达甘肃、四川和云南。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "常在灌丛、竹林、林缘、芦苇和沼泽中出没，也能适应茶园、苗圃等人工环境。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "棕头鸦雀非常合群，繁殖季群体最小，冬季一群可多达140只。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：棕头鸦雀",
+      "url": "https://zh.wikipedia.org/wiki/%E6%A3%95%E5%A4%B4%E9%B8%A6%E9%9B%80",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Vinous-throated parrotbill",
+      "url": "https://en.wikipedia.org/wiki/Vinous-throated_parrotbill",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

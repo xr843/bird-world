@@ -1,0 +1,45 @@
+{
+  "sentences": [
+    {
+      "text": "通体橄榄绿的鹎，头上有羽冠，喉部灰色带纵纹，下体颜色较浅。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "成群飞过头顶时很吵，叫声尖利、重复而带回音，像“zyi-zya”或“zya-zya”。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "鸣唱是把这类叫声音节长时间地反复串在一起。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "分布于印度次大陆、中国南方经中南半岛至马来半岛，栖于海拔800–2590米的常绿阔叶林。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "人如其名，常出现在山地森林的较高处。",
+      "sourceIds": [
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia: Mountain bulbul",
+      "url": "https://en.wikipedia.org/wiki/Mountain_bulbul",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Mountain Bulbul",
+      "url": "https://ebird.org/species/moubul2"
+    }
+  ]
+}

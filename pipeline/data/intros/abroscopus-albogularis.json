@@ -1,0 +1,53 @@
+{
+  "sentences": [
+    {
+      "text": "色彩亮丽的小莺，上体绿、下体白，脸部橙棕色，胸前有一道淡黄色带。",
+      "sourceIds": [
+        2
+      ]
+    },
+    {
+      "text": "头顶两侧有黑色侧冠纹，喉部有稀疏的黑色细纹。",
+      "sourceIds": [
+        2
+      ]
+    },
+    {
+      "text": "鸣唱是一串高而细的哨音；觅食时不断发出像蟋蟀一样的细碎叽喳。",
+      "sourceIds": [
+        2
+      ]
+    },
+    {
+      "text": "分布于中国（含台湾）及喜马拉雅至中南半岛，常躲在丘陵的茂密竹林里，多是先闻其声。",
+      "sourceIds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "text": "常结群觅食，经常和柳莺等鸟组成混合鸟群。",
+      "sourceIds": [
+        0,
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：棕脸鹟莺",
+      "url": "https://zh.wikipedia.org/zh-cn/%E6%A3%95%E8%84%B8%E9%B9%9F%E8%8E%BA",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Rufous-faced warbler",
+      "url": "https://en.wikipedia.org/wiki/Rufous-faced_warbler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Rufous-faced Warbler",
+      "url": "https://ebird.org/species/rufwar1"
+    }
+  ]
+}

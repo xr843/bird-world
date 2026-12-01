@@ -1,0 +1,51 @@
+{
+  "sentences": [
+    {
+      "text": "比麻雀稍大，约15厘米；背部绿褐色带深色纵纹，有白色眉纹和两道翅斑。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "下体白色到黄褐色，胸部和两胁布满深褐色纵纹，雌雄长得一样。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "歌声像云雀，在飞行中唱出，节奏快、音调高；单音叫声像“tseep”。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "夏天在中国繁殖，北到甘肃一带；冬天南迁到南亚和东南亚。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "常独自或成对在地上跑着找吃的，一受惊就飞上树，飞行起伏如波浪。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：树鹨",
+      "url": "https://zh.wikipedia.org/wiki/%E6%A0%91%E9%B9%A8",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Olive-backed pipit",
+      "url": "https://en.wikipedia.org/wiki/Olive-backed_pipit",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

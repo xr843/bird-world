@@ -1,6 +1,6 @@
 # 电台层（station/）
 
-bird-world 的「24 小时鸟鸣电台」部分：窗外麦克风 → BirdNET-Go 识别 → **复核台**人工把关 → 导出 `public/station/feed.json` 给网站展示。
+bird-world 的「24 小时鸟鸣电台」部分：窗外麦克风 → BirdNET-Go 识别 → **复核台**人工把关 → 定时推到网站（`reviewdesk push`），网站电台页展示。
 
 > 目前还没有硬件。本目录用一台电脑模拟监测站：把 `eval/` 里 88 条已知答案的 iNaturalist 录音按真实时间速度推给 BirdNET-Go，走完「识别 → 复核 → 上墙」全流程。演示数据只写在 `demo/`，不当作真实监测记录发布。
 
@@ -8,7 +8,7 @@ bird-world 的「24 小时鸟鸣电台」部分：窗外麦克风 → BirdNET-Go
 
 | 部分 | 作用 |
 |---|---|
-| BirdNET-Go（上游，不改代码） | 收音、识别、存片段。用 **BirdNET+ v3.0** 模型 + Geomodel v3 地理过滤（上海），开人声过滤 |
+| BirdNET-Go（上游，不改代码） | 收音、识别、存片段。用 **BirdNET+ v3.0** 模型 + Geomodel v3 地理过滤（站点所在地），开人声过滤 |
 | `sim/feed_udp.py` | 模拟麦克风：用 ffmpeg 把录音按实时速度经 UDP 推给 BirdNET-Go 的流输入（与真实站的 RTSP/麦克风走同一条实时识别路径） |
 | `reviewdesk/`（复核台） | 每 60 秒从 BirdNET-Go 接口拉识别记录存进 SQLite；本地网页逐条听片段、标「对 / 错 / 不确定」；按复核结果算每个物种的本站实测正确率；导出 feed.json |
 | `config/release.toml` | **自动放行规则**，全站唯一一处：置信度 ≥ 门槛 **且** 物种在本地常见种名单上，才可以不经人工上墙。罕见种置信再高也要人工确认 |
@@ -34,7 +34,7 @@ bird-world 的「24 小时鸟鸣电台」部分：窗外麦克风 → BirdNET-Go
 
 ```bash
 cd station
-scripts/setup-birdnet-go.sh            # 下载 BirdNET-Go 20261122、核对 sha256、生成配置（都在 .runtime/，不进仓库）
+BW_LAT=<纬度> BW_LON=<经度> scripts/setup-birdnet-go.sh   # 下载 BirdNET-Go 20261122、核对 sha256、生成配置（都在 .runtime/，不进仓库）
 scripts/run-birdnet-go.sh &            # BirdNET-Go 网页：http://127.0.0.1:8765
 python3 scripts/install_models.py      # 装 Geomodel v3 + BirdNET+ v3.0（约 370 MB，需阅读并同意 BirdNET 使用条款）
 #  装完把 .runtime/config/config.yaml 的 models.enabled 改为 [birdnet_plus_v3.0]，重启 BirdNET-Go
@@ -90,6 +90,24 @@ BirdNET-Go 是否可达且装了 v3.0、最近一条识别距今多久、复核�
 把 `station.toml` 的 `[server].host` 改成树莓派的 Tailscale IP（`tailscale ip -4`，形如 100.x.y.z），重启 `bird-world-reviewdesk`，
 手机打开 `http://100.x.y.z:8766/`。不要监听 `0.0.0.0`，也不要做公网端口转发。
 Tailscale 本身对流量加密，所以 cookie 没有设 `Secure`（纯 http）；如果以后改走公网反向代理，必须换成 https 并加上 `Secure`。
+
+## 把记录推到网站
+
+`reviewdesk push` 先导出 feed.json（和 `export` 相同），再用 `POST <推送地址>` 发给网站，请求头带 `Authorization: Bearer <推送口令>`。
+
+```bash
+# 树莓派上：安装时把口令文件交给安装脚本，之后每 10 分钟自动「导出 + 推送」
+sudo /opt/bird-world/station/deploy/install.sh --lat <纬度> --lon <经度> --city <城市名> \
+     --feed-token-file <口令文件路径>
+# 手动推一次
+sudo -u birder python3 -m reviewdesk.cli -c <数据目录>/reviewdesk/station.toml push
+```
+
+- **口令只放在文件里**：安装后在 `/etc/bird-world/feed-token`（属主 root、组 birder、权限 0640）。不要写进配置、命令行参数或仓库。push 不会把口令写进日志；网站回显口令时也会被隐去。
+- 推送地址默认是 `https://bird-world.pages.dev/api/station/feed`，可用 `--feed-endpoint` / `[push].endpoint` / 环境变量 `BW_FEED_ENDPOINT` 改，只接受 https。
+- 推送前再检查一遍：演示数据（`station.demo = true`）不推，除非加 `--allow-demo`；有经纬度字段、经纬度样式的文字，或城市写得比市更细，一律不推；超过 512 KB 不推；录音片段路径不外传。
+- 网络错误、超时、429/5xx 重试 3 次（间隔 2、4、8 秒）；口令错（401）或数据被拒（400）不重试。失败时退出码非 0。
+- 每次结果记在 `<数据目录>/reviewdesk/push-state.json`。`doctor.sh` 会检查最近 30 分钟内是否推成功过，以及口令文件的权限。
 
 ## 推荐硬件
 

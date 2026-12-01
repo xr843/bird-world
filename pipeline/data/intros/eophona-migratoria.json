@@ -1,0 +1,50 @@
+{
+  "sentences": [
+    {
+      "text": "黑尾蜡嘴雀的嘴粗大呈圆锥形，蜡黄色，有的嘴尖发黑；雄鸟头上罩着黑色“头罩”，雌鸟没有。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "身体大体灰褐，尾羽黑色，黑色的翅膀末端带白斑。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "在中国主要分布于东部，从东北、华北到长江中下游和华南沿海都有，在台湾为冬季来客。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "喜欢成群活动，城市公园的高大乔木和行道树上常能见到。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "粗壮的嘴善于嗑开硬壳，主要吃植物种子和果实，繁殖期也捕些昆虫。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：黑尾蜡嘴雀",
+      "url": "https://zh.wikipedia.org/wiki/%E9%BB%91%E5%B0%BE%E8%9C%A1%E5%98%B4%E9%9B%80",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Chinese grosbeak",
+      "url": "https://en.wikipedia.org/wiki/Chinese_grosbeak",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

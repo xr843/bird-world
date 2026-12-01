@@ -1,0 +1,54 @@
+{
+  "sentences": [
+    {
+      "text": "体长21–24厘米，全身棕褐色，白色眼圈向后延伸成眉纹，“画眉”之名由此而来。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "鸣唱洪亮婉转、富于变化，常由慢到快、越唱越高，还擅长模仿别的鸟。",
+      "sourceIds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "text": "除了鸣唱，它的叫声是一种粗哑的哨音或嘎嘎声。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "留居于长江以南的华南、华东、华中和西南，多在海拔1800米以内的灌丛与林地。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "性情羞怯，常在枯叶间觅食；因长期被捕作笼鸟，如今已列为国家二级保护动物。",
+      "sourceIds": [
+        0
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：画眉",
+      "url": "https://zh.wikipedia.org/zh-cn/%E7%94%BB%E7%9C%89",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Chinese hwamei",
+      "url": "https://en.wikipedia.org/wiki/Chinese_hwamei",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Chinese Hwamei",
+      "url": "https://ebird.org/species/melthr"
+    }
+  ]
+}

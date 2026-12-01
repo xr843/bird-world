@@ -57,7 +57,7 @@ describe('电台页', () => {
     expect(within(recent).getByText('红头穗鹛')).toBeTruthy()
     expect(within(recent).getByText(/Cyanoderma ruficeps · 图鉴未收/)).toBeTruthy()
     expect(within(recent).queryByRole('link', { name: /红头穗鹛/ })).toBeNull()
-    expect(screen.getByText(/测试站 · 上海/)).toBeTruthy()
+    expect(screen.getByText(/测试站 · 示例市/)).toBeTruthy()
 
     // 正确率表：图鉴外的行显示中文名 + 学名 + 图鉴未收
     const table = screen.getByRole('table')

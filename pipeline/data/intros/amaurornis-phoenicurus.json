@@ -1,0 +1,54 @@
+{
+  "sentences": [
+    {
+      "text": "体长约32厘米的秧鸡，上体深灰，脸、颈和胸纯白，尾下红褐色。",
+      "sourceIds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "text": "清晨和黄昏特别吵，会大声重复“苦啊、苦啊”般的叫声。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "鸣声变化很大，由呼呼、咕噜或嘶哑的音节单调重复，常站在显眼处叫。",
+      "sourceIds": [
+        2
+      ]
+    },
+    {
+      "text": "留居在中国南部等地，常在沼泽、池塘、水沟和河边活动，也到公园和农田。",
+      "sourceIds": [
+        0,
+        2
+      ]
+    },
+    {
+      "text": "比多数秧鸡大胆，常翘着尾巴在开阔水边慢步，甚至出现在公路旁的水沟。",
+      "sourceIds": [
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：白胸苦恶鸟",
+      "url": "https://zh.wikipedia.org/zh-cn/%E7%99%BD%E8%83%B8%E8%8B%A6%E6%81%B6%E9%B8%9F",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: White-breasted waterhen",
+      "url": "https://en.wikipedia.org/wiki/White-breasted_waterhen",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: White-breasted Waterhen",
+      "url": "https://ebird.org/species/whbwat1"
+    }
+  ]
+}

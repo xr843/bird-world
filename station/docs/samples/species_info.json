@@ -5,8 +5,8 @@
         "status": "common",
         "score": 0.786216139793396,
         "location_based": true,
-        "latitude": 31.23,
-        "longitude": 121.47,
+        "latitude": "<已隐去：站点纬度>",
+        "longitude": "<已隐去：站点经度>",
         "date": "2026-11-29",
         "threshold_applied": 0.009999999776482582
     },

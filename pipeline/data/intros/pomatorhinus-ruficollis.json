@@ -1,0 +1,46 @@
+{
+  "sentences": [
+    {
+      "text": "中等大小的钩嘴鹛，嘴亮黄色，颈部有锈红色斑块，翅膀和尾巴暖褐色。",
+      "sourceIds": [
+        2
+      ]
+    },
+    {
+      "text": "粗黑的贯眼纹与白色眉纹、白喉对比强烈，很好辨认。",
+      "sourceIds": [
+        2
+      ]
+    },
+    {
+      "text": "常结群在林子中下层窸窣穿行，边走边发出响亮的呼呼声和含糊的叫声。",
+      "sourceIds": [
+        2
+      ]
+    },
+    {
+      "text": "分布于中国、印度、越南等地，栖于森林和灌丛，也到公园，常与其他鸟混群。",
+      "sourceIds": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：棕颈钩嘴鹛",
+      "url": "https://zh.wikipedia.org/zh-cn/%E6%A3%95%E9%A2%88%E9%92%A9%E5%98%B4%E9%B9%9B",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Streak-breasted scimitar babbler",
+      "url": "https://en.wikipedia.org/wiki/Streak-breasted_scimitar_babbler",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Streak-breasted Scimitar-Babbler",
+      "url": "https://ebird.org/species/sbsbab3"
+    }
+  ]
+}

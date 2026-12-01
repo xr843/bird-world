@@ -1,0 +1,51 @@
+{
+  "sentences": [
+    {
+      "text": "红尾水鸲体长约14厘米，雄鸟灰蓝色，尾巴是铁锈般的红色。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "雌鸟是浅灰色，腰部有白斑。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "见于中国以及南亚、东南亚，喜欢多石且有树荫遮蔽的溪流和河流。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "领地意识很强，会凶猛地驱赶闯入者。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "捕捉飞虫时会垂直飞到水面上方，再盘旋着滑翔回原处。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：鉛色水鴝",
+      "url": "https://zh.wikipedia.org/wiki/%E9%89%9B%E8%89%B2%E6%B0%B4%E9%B4%9D",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Plumbeous water redstart",
+      "url": "https://en.wikipedia.org/wiki/Plumbeous_water_redstart",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

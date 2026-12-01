@@ -1,0 +1,47 @@
+{
+  "sentences": [
+    {
+      "text": "体形圆胖的小型猫头鹰，头圆、没有耳羽簇，全身褐色，下体有褐色横纹。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "清晨常发出急促的咯咯声，像把装满水的瓶子倒过来时的声音。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "夜里鸣叫更多，是一长串柔和的呼呼声。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "白天也常停在电线等显眼处；循着小鸟围攻它的吵闹声，往往能找到它。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "栖息于各种林地，也进入大型公园；在香港是常见留鸟。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：斑头鸺鹠",
+      "url": "https://zh.wikipedia.org/zh-cn/%E6%96%91%E5%A4%B4%E9%B8%BA%E9%B9%A0",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Asian Barred Owlet",
+      "url": "https://ebird.org/species/asbowl1"
+    }
+  ]
+}

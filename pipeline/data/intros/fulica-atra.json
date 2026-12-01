@@ -1,0 +1,51 @@
+{
+  "sentences": [
+    {
+      "text": "白骨顶全身大多为灰黑色，头部黑亮，嘴和额甲都是白色。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "长而有力的脚趾带有部分蹼，适合游泳；雌雄长得差不多。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "它是很吵的鸟，会发出噼啪声、爆裂般或号角般的叫声，夜里也常叫。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "不太爱飞，起飞前要在水面上助跑、溅起大片水花；游泳时脑袋一点一点。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "在中国华北、华南等地可见；亚洲多地水面封冻时，它们会往南迁。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：骨顶鸡",
+      "url": "https://zh.wikipedia.org/wiki/%E9%AA%A8%E9%A1%B6%E9%B8%A1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Eurasian coot",
+      "url": "https://en.wikipedia.org/wiki/Eurasian_coot",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

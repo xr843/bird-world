@@ -1,0 +1,51 @@
+{
+  "sentences": [
+    {
+      "text": "小巧的太阳鸟，嘴细而下弯；雄鸟背部绿色，喉和胸紫色，只有雄鸟尾巴分叉。",
+      "sourceIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "雌鸟颜色较暗，上体偏绿，下体淡橄榄黄色。",
+      "sourceIds": [
+        2
+      ]
+    },
+    {
+      "text": "常发出轻柔而频繁的“zwink-zwink”声，也有带金属感的颤音。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "在中国见于华南和西南多省，多在中低山丘陵的溪谷阔叶林和村旁树丛。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "常在花丛间觅食，也从叶片上啄取小虫，并不时在空中悬停。",
+      "sourceIds": [
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：叉尾太阳鸟",
+      "url": "https://zh.wikipedia.org/zh-cn/%E5%8F%89%E5%B0%BE%E5%A4%AA%E9%98%B3%E9%B8%9F",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Fork-tailed sunbird",
+      "url": "https://en.wikipedia.org/wiki/Fork-tailed_sunbird",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Fork-tailed Sunbird",
+      "url": "https://ebird.org/species/fotsun1"
+    }
+  ]
+}

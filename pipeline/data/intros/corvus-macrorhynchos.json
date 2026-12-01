@@ -1,0 +1,53 @@
+{
+  "sentences": [
+    {
+      "text": "雀形目里体形最大的鸟之一，通体黑色，羽毛带蓝紫色金属光泽。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "嘴特别粗厚、上缘弯曲，额头明显隆起，可借此与小嘴乌鸦区分。",
+      "sourceIds": [
+        0,
+        2
+      ]
+    },
+    {
+      "text": "常见叫声是响亮的“caa-haa-caa”，比家鸦更低沉，有些叫声像啄木鸟敲木。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "在中国分布很广，山区平原都有，近年在城市公园的高大树木上十分常见。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "杂食，吃腐肉、垃圾和昆虫，还常结伙围攻驱赶猛禽。",
+      "sourceIds": [
+        0,
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：大嘴乌鸦",
+      "url": "https://zh.wikipedia.org/zh-cn/%E5%A4%A7%E5%98%B4%E4%B9%8C%E9%B8%A6",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Large-billed crow",
+      "url": "https://en.wikipedia.org/wiki/Large-billed_crow",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Large-billed Crow",
+      "url": "https://ebird.org/species/labcro1"
+    }
+  ]
+}

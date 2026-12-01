@@ -4,7 +4,7 @@ import pytest
 from reviewdesk.rule import ReleaseRule
 
 SNOW_GOOSE = "anser-caerulescens"   # 雪雁：参考站首页 96% 置信直接上墙的那条
-BULBUL = "pycnonotus-sinensis"      # 白头鹎：上海最常见的鸟之一
+BULBUL = "pycnonotus-sinensis"      # 白头鹎：华东城市最常见的鸟之一
 
 
 def test_rare_species_at_099_is_never_auto_released(rule):

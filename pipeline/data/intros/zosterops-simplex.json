@@ -1,0 +1,49 @@
+{
+  "sentences": [
+    {
+      "text": "主要见于中国东部、台湾和越南北部，往南到马来半岛、苏门答腊和婆罗洲。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "它过去被当作日菲绣眼的一部分，2018年的分子研究之后才独立成为一个物种。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "属名由古希腊语的“腰带”和“眼睛”拼成，种名在拉丁语里是“朴素”的意思。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "喜欢在高大树木构成的半开放林子里活动，荤素都吃。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "它在香港俗称“相思”，还是台湾高雄市的市鸟。",
+      "sourceIds": [
+        0
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：暗绿绣眼鸟",
+      "url": "https://zh.wikipedia.org/wiki/%E6%9A%97%E7%BB%BF%E7%BB%A3%E7%9C%BC%E9%B8%9F",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Swinhoe's white-eye",
+      "url": "https://en.wikipedia.org/wiki/Swinhoe%27s_white-eye",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

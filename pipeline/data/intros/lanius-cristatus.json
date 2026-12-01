@@ -1,0 +1,56 @@
+{
+  "sentences": [
+    {
+      "text": "中等体形的伯劳，上体棕褐，尾巴圆，眼部有黑色“强盗面具”和白色眉纹。",
+      "sourceIds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "text": "常听到干涩的“ch-ch-ch”叫声；鸣唱反复，常混入模仿其他鸟的声音。",
+      "sourceIds": [
+        0,
+        2
+      ]
+    },
+    {
+      "text": "在温带亚洲繁殖、到热带亚洲越冬；中国从黑龙江到海南的多数省份都有分布。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "爱停在灌丛顶端守望，发现猎物便俯冲到地面捕捉。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "和其他伯劳一样，会把捉到的猎物穿挂在尖刺上。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：红尾伯劳",
+      "url": "https://zh.wikipedia.org/zh-cn/%E7%BA%A2%E5%B0%BE%E4%BC%AF%E5%8A%B3",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Brown shrike",
+      "url": "https://en.wikipedia.org/wiki/Brown_shrike",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Brown Shrike",
+      "url": "https://ebird.org/species/brnshr"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # 第三方素材署名（NOTICE-media）
 
-本文件由 `pipeline/` 自动生成（2026-11-29），请勿手改；重新运行 `cd pipeline && uv run python -m pipeline.build` 即更新。
+本文件由 `pipeline/` 自动生成（2026-12-01），请勿手改；重新运行 `cd pipeline && uv run python -m pipeline.build` 即更新。
 
 bird-world 的代码采用 MIT 许可；下列插图与录音不在 MIT 范围内，各自沿用原许可。
 录音多为 CC BY-NC / CC BY-NC-SA（禁止商用），因此本站的媒体部分只能用于非商业用途。

@@ -1,0 +1,48 @@
+{
+  "sentences": [
+    {
+      "text": "繁殖期雄鸟头部灰色，嘴和眼之间颜色发黑，背部褐色并带黑色纵纹。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "下体偏黄，两胁有褐色细纵纹；雌鸟的头部花纹较淡，整体不如雄鸟鲜明。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "叫声是很短的“tzii”，带金属质感，算不上真正的鸣唱。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "在中国分布很广，东北、华北、华中到华南大部分地区都能见到。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "性格大胆，不太怕人，常结小群在灌丛、溪边和农田一带活动。",
+      "sourceIds": [
+        0
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：灰头鹀",
+      "url": "https://zh.wikipedia.org/wiki/%E7%81%B0%E5%A4%B4%E9%B9%80",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Black-faced bunting",
+      "url": "https://en.wikipedia.org/wiki/Black-faced_bunting",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

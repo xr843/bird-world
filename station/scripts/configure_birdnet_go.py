@@ -1,6 +1,6 @@
 """把 BirdNET-Go 的默认 config.yaml 改成本站要的样子（需要 PyYAML；树莓派系统自带）。
 
-改动：上海城市中心坐标 + 地理过滤、人声过滤开、中文标签、不连天气服务、
+改动：站点坐标（--lat/--lon，必填）+ 地理过滤、人声过滤开、中文标签、不连天气服务、
 音源 = 一路 UDP 流（模拟站；真实站改成 USB 麦克风或 RTSP）、只用 BirdNET+ v3.0、网页端口 8765。
 """
 import argparse
@@ -17,8 +17,8 @@ import yaml
 ap = argparse.ArgumentParser()
 ap.add_argument("config")
 ap.add_argument("--runtime", required=True, help="station/.runtime 的绝对路径")
-ap.add_argument("--lat", type=float, default=31.23)
-ap.add_argument("--lon", type=float, default=121.47)
+ap.add_argument("--lat", type=float, required=True)
+ap.add_argument("--lon", type=float, required=True)
 ap.add_argument("--port", default="8765")
 ap.add_argument("--udp", default="udp://127.0.0.1:5600", help="模拟音源；设为空串则不配流")
 ap.add_argument("--models", default="birdnet_plus_v3.0", help="逗号分隔；模型未装时先用 birdnet")

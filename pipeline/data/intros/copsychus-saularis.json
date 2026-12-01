@@ -1,0 +1,51 @@
+{
+  "sentences": [
+    {
+      "text": "雄鸟黑白两色，雌鸟以灰色代替黑色；长尾巴在地面跳动时常高高翘起。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "以动听的歌声出名，鸣唱中还常模仿其他鸟的叫声。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "围攻天敌时会发出粗哑的嘶声，听起来像“krshhh”。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "在中国见于华南，常在疏林、耕地和靠近人居的地方活动。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "繁殖期雄鸟爱站在高处鸣唱，脾气好斗，会积极保卫领地。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：鹊鸲",
+      "url": "https://zh.wikipedia.org/wiki/%E9%B5%B2%E9%B4%9D",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Oriental magpie-robin",
+      "url": "https://en.wikipedia.org/wiki/Oriental_magpie-robin",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

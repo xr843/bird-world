@@ -1,0 +1,53 @@
+{
+  "sentences": [
+    {
+      "text": "体长20–25厘米，身体绿色，头顶黑、枕部红，耳部蓝色，喉部黄色。",
+      "sourceIds": [
+        0,
+        2
+      ]
+    },
+    {
+      "text": "叫声响亮、急促而单调，由一连串“啯”音组成，常常只闻其声不见其鸟。",
+      "sourceIds": [
+        0,
+        2
+      ]
+    },
+    {
+      "text": "海南人旧称它“打铁”，形容叫声像铁匠打铁；学名faber在拉丁语中意为铁匠。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "中国南方特有鸟，分布于长江以南，栖于海拔100–2000米的阔叶林及林缘。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "近年在越来越靠北的地方被发现，2019年首次出现在长江以北的重庆缙云山。",
+      "sourceIds": [
+        0
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：黑眉拟啄木鸟",
+      "url": "https://zh.wikipedia.org/zh-cn/%E9%BB%91%E7%9C%89%E6%8B%9F%E5%95%84%E6%9C%A8%E9%B8%9F",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Chinese barbet",
+      "url": "https://en.wikipedia.org/wiki/Chinese_barbet",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Chinese Barbet",
+      "url": "https://ebird.org/species/chibar1"
+    }
+  ]
+}

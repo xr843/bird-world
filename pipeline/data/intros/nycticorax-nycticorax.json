@@ -1,0 +1,48 @@
+{
+  "sentences": [
+    {
+      "text": "成鸟头顶和背部深色，下体白色，眼睛红色，脑后垂着几根细长的白羽。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "在繁殖群里非常吵闹，叫声常被记作“quok”或“woc”。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "在中国大陆是常见鸟，近年许多大城市都报告数量在增加。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "多在夜里、清晨或傍晚静立水边伏击猎物，白天则躲在茂密的树丛里休息。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "会把东西抛进水里引鱼靠近再捕捉，是鸟类中少见的“钓鱼”高手。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：夜鹭",
+      "url": "https://zh.wikipedia.org/wiki/%E5%A4%9C%E9%B9%AD",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Black-crowned night heron",
+      "url": "https://en.wikipedia.org/wiki/Black-crowned_night_heron",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

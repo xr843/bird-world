@@ -13,6 +13,9 @@
 #   --bind ADDR      复核台监听地址，默认 127.0.0.1；手机经 Tailscale 访问时填 Tailscale IP
 #   --version VER    BirdNET-Go 版本，默认 20261122
 #   --no-models      不装 BirdNET+ v3.0（之后可再跑 install-models）
+#   --feed-token-file PATH  网站推送口令文件；给了就把它装到 /etc/bird-world/feed-token（root:用户组 0640），
+#                    并启用每 10 分钟「导出 + 推送」的定时任务（取代只导出的定时任务）。口令内容不会显示
+#   --feed-endpoint URL  推送地址，默认 https://bird-world.pages.dev/api/station/feed
 #   --dry-run        只打印要执行的命令，不改系统
 #   --render DIR     只把生成的 systemd 单元和配置渲染到 DIR（本地检查用，不需要 root）
 #
@@ -28,6 +31,8 @@ LAT="${BW_LAT:-}"; LON="${BW_LON:-}"; CITY="${BW_CITY:-}"; NAME="${BW_NAME:-bird
 DATA="${BW_DATA:-/var/lib/bird-world}"; SVC_USER="${BW_USER:-birder}"; MIC="${BW_MIC:-}"
 BIND="${BW_BIND:-127.0.0.1}"; VER="${BW_VERSION:-20261122}"; BNG_PORT=8765
 DRY=0; RENDER=""; MODELS=1
+FEED_TOKEN_SRC="${BW_FEED_TOKEN_FILE:-}"; FEED_ENDPOINT="${BW_FEED_ENDPOINT:-https://bird-world.pages.dev/api/station/feed}"
+FEED_TOKEN_DST=/etc/bird-world/feed-token
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -41,9 +46,11 @@ while [ $# -gt 0 ]; do
     --bind) BIND="$2"; shift 2 ;;
     --version) VER="$2"; shift 2 ;;
     --no-models) MODELS=0; shift ;;
+    --feed-token-file) FEED_TOKEN_SRC="$2"; shift 2 ;;
+    --feed-endpoint) FEED_ENDPOINT="$2"; shift 2 ;;
     --dry-run) DRY=1; shift ;;
     --render) RENDER="$2"; shift 2 ;;
-    -h|--help) sed -n '2,25p' "$0"; exit 0 ;;
+    -h|--help) sed -n '2,28p' "$0"; exit 0 ;;
     *) echo "未知选项：$1" >&2; exit 2 ;;
   esac
 done
@@ -57,17 +64,24 @@ run() { if [ "$DRY" = 1 ]; then printf '[dry-run]'; printf ' %q' "$@"; echo; els
 [[ "$LAT" =~ ^-?[0-9]+(\.[0-9]+)?$ && "$LON" =~ ^-?[0-9]+(\.[0-9]+)?$ ]] || die "坐标格式不对：$LAT $LON"
 [ -n "$CITY" ] || die "需要 --city（公开只显示城市名）"
 if [[ "$CITY" =~ [0-9] || "$CITY" =~ (区|县|镇|乡|街道|路|号|弄|村|小区|公园)$ ]]; then
-  die "--city 只能写到城市一级（如「上海」），不能含数字或更细的地名：$CITY"
+  die "--city 只能写到城市一级（如「某市」），不能含数字或更细的地名：$CITY"
 fi
 case "$BIND" in 0.0.0.0|::) die "--bind 不要用 $BIND（会暴露给整个局域网）；手机访问请填 Tailscale IP" ;; esac
+case "$FEED_ENDPOINT" in https://*) ;; *) die "--feed-endpoint 必须是 https 地址" ;; esac
+if [ -n "$FEED_TOKEN_SRC" ] && [ -z "$RENDER" ] && [ "$DRY" = 0 ]; then
+  [ -s "$FEED_TOKEN_SRC" ] || die "推送口令文件不存在或为空：$FEED_TOKEN_SRC"
+fi
 
 render() {  # 模板 -> 文件：替换 @变量@
   sed -e "s|@USER@|$SVC_USER|g" -e "s|@DATA@|$DATA|g" -e "s|@APP@|$APP|g" \
       -e "s|@NAME@|$NAME|g" -e "s|@CITY@|$CITY|g" -e "s|@SINCE@|$(date +%F)|g" \
-      -e "s|@BIND@|$BIND|g" -e "s|@BNG_PORT@|$BNG_PORT|g" "$1"
+      -e "s|@BIND@|$BIND|g" -e "s|@BNG_PORT@|$BNG_PORT|g" -e "s|@FEED_ENDPOINT@|$FEED_ENDPOINT|g" "$1"
 }
 
-UNITS="birdnet-go.service bird-world-reviewdesk.service bird-world-export.service bird-world-export.timer"
+UNITS="birdnet-go.service bird-world-reviewdesk.service bird-world-export.service bird-world-export.timer bird-world-push.service bird-world-push.timer"
+# 有推送口令：定时「导出 + 推送」；没有：只定时导出到本机
+if [ -n "$FEED_TOKEN_SRC" ]; then TIMER=bird-world-push.timer; OTHER_TIMER=bird-world-export.timer
+else TIMER=bird-world-export.timer; OTHER_TIMER=bird-world-push.timer; fi
 
 if [ -n "$RENDER" ]; then
   mkdir -p "$RENDER/systemd"
@@ -75,7 +89,7 @@ if [ -n "$RENDER" ]; then
   render "$HERE/station.toml.in" > "$RENDER/station.toml"
   render "$HERE/logrotate.in" > "$RENDER/logrotate-bird-world"
   render "$HERE/journald.conf.in" > "$RENDER/journald-bird-world.conf"
-  echo "已渲染到 $RENDER"
+  echo "已渲染到 $RENDER（定时任务：$TIMER）"
   exit 0
 fi
 
@@ -153,6 +167,13 @@ elif [ ! -f "$TOKEN" ]; then
   chown "$SVC_USER:$SVC_USER" "$TOKEN"; chmod 600 "$TOKEN"
 fi
 
+if [ -n "$FEED_TOKEN_SRC" ]; then
+  say "安装网站推送口令（不显示内容）"
+  run install -d -o root -g "$SVC_USER" -m 0750 /etc/bird-world
+  run install -o root -g "$SVC_USER" -m 0640 "$FEED_TOKEN_SRC" "$FEED_TOKEN_DST"
+  [ "$DRY" = 1 ] || echo "已装到 $FEED_TOKEN_DST（root:$SVC_USER 0640）。原文件 $FEED_TOKEN_SRC 用完可删除。"
+fi
+
 say "安装 systemd 单元、日志轮转"
 for u in $UNITS; do
   if [ "$DRY" = 1 ]; then echo "[dry-run] /etc/systemd/system/$u"; else render "$HERE/systemd/$u.in" > "/etc/systemd/system/$u"; fi
@@ -164,7 +185,8 @@ if [ "$DRY" = 0 ]; then
 fi
 run systemctl daemon-reload
 run systemctl restart systemd-journald
-run systemctl enable --now birdnet-go.service bird-world-reviewdesk.service bird-world-export.timer
+run systemctl disable --now "$OTHER_TIMER"
+run systemctl enable --now birdnet-go.service bird-world-reviewdesk.service "$TIMER"
 
 if [ "$MODELS" = 1 ]; then
   say "安装 BirdNET+ v3.0 与 Geomodel v3（约 370 MB）"
@@ -189,4 +211,5 @@ BirdNET-Go：  http://127.0.0.1:$BNG_PORT/
 复核台：      http://$BIND:8766/   访问口令：sudo cat $TOKEN
 自检：        sudo $HERE/doctor.sh --data $DATA
 从手机复核：  装好 Tailscale 后用 --bind \$(tailscale ip -4) 重跑本脚本，手机上也登录同一个 tailnet。
+定时任务：    $TIMER$([ -n "$FEED_TOKEN_SRC" ] && echo "（推送到 $FEED_ENDPOINT；手动推一次：sudo -u $SVC_USER python3 -m reviewdesk.cli -c $STCFG push）")
 EOF

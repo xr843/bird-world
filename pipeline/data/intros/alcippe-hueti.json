@@ -1,0 +1,44 @@
+{
+  "sentences": [
+    {
+      "text": "毛色朴素的小型雀鹛，身体褐色，喉白，灰色头上从嘴到后颈有一道黑纹。",
+      "sourceIds": [
+        2
+      ]
+    },
+    {
+      "text": "觅食时一刻不停地大声叽喳，是混合鸟群里的主要成员。",
+      "sourceIds": [
+        2
+      ]
+    },
+    {
+      "text": "中国东南部特有鸟，见于广东到安徽的山地森林，海南另有一个亚种。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "喜欢高大树木组成的茂密森林，主要吃无脊椎动物。",
+      "sourceIds": [
+        0
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：淡眉雀鹛",
+      "url": "https://zh.wikipedia.org/zh-cn/%E6%B7%A1%E7%9C%89%E9%9B%80%E9%B9%9B",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Huet's fulvetta",
+      "url": "https://en.wikipedia.org/wiki/Huet%27s_fulvetta",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Huet's Fulvetta",
+      "url": "https://ebird.org/species/gycful5"
+    }
+  ]
+}

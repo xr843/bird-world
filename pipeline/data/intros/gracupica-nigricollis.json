@@ -1,0 +1,50 @@
+{
+  "sentences": [
+    {
+      "text": "体长26–30厘米，头是白色，眼周有一圈黄色裸皮，脖子上围着黑色领圈。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "非常爱叫，声音多变，有像松鸦的“kraak kraak”，也有口哨般的“prrü”。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "唱歌时会鼓起胸脯，尽力唱得响亮。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "在中国见于南部，从福建到云南，常出现在草地、农田和村镇附近。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "习惯在地面觅食，有时跟着家畜转，吃昆虫、蚯蚓和种子。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：黑领椋鸟",
+      "url": "https://zh.wikipedia.org/wiki/%E9%BB%91%E9%A2%86%E6%A4%8B%E9%B8%9F",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Black-collared starling",
+      "url": "https://en.wikipedia.org/wiki/Black-collared_starling",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

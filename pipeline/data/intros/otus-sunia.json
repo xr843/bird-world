@@ -1,0 +1,58 @@
+{
+  "sentences": [
+    {
+      "text": "小型角鸮，眼睛黄色，耳羽簇短，常平贴着不竖起。",
+      "sourceIds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "text": "有灰褐和棕红两种色型，也有介于两者之间的个体，雌雄长得相似。",
+      "sourceIds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "text": "鸣声是重复的“tuk tok torok”，音色空洞，末尾两个音连得很快。",
+      "sourceIds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "text": "广布于东亚和南亚，住在森林、园林和公园里，有些地方紧挨着人居。",
+      "sourceIds": [
+        0,
+        2
+      ]
+    },
+    {
+      "text": "受到打扰时，它会半闭着眼睛一动不动。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：红角鸮",
+      "url": "https://zh.wikipedia.org/zh-cn/%E7%BA%A2%E8%A7%92%E9%B8%AE",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Oriental scops owl",
+      "url": "https://en.wikipedia.org/wiki/Oriental_scops_owl",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Oriental Scops-Owl",
+      "url": "https://ebird.org/species/orsowl"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 # 公开名称。含「演示」二字的才允许用模拟复核数据写 public/station/feed.json。
 name = "bird-world 演示站（模拟数据，非真实监测）"
 # 公开位置只到城市一级。不要写区、街道或经纬度。
-city = "上海"
+city = "示例市"
 since = "2026-11-29"
 # 识别模型的公开描述；复核台拉取数据时会用 BirdNET-Go 的已装模型信息覆盖它。
 model = "BirdNET+ v3.0（BirdNET-Go）+ 地理过滤"

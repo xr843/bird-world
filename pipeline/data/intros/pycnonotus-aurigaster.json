@@ -1,0 +1,42 @@
+{
+  "sentences": [
+    {
+      "text": "中等大小的鸣禽，头上有短冠；与红臀鹎相似，但头部黑色范围较小。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "鸣声是一串哨音，音色接近红耳鹎，但唱得更急促。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "在中国主要见于南方，福建、广东、江西、广西、云南等省都有分布。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "常在森林、竹林和开阔乡间活动；在香港偏爱旱地农田和受火烧过的灌丛。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：白喉红臀鹎",
+      "url": "https://zh.wikipedia.org/zh-cn/%E7%99%BD%E5%96%89%E7%BA%A2%E8%87%80%E9%B9%8E",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Sooty-headed bulbul",
+      "url": "https://en.wikipedia.org/wiki/Sooty-headed_bulbul",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

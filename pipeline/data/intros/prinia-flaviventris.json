@@ -1,0 +1,51 @@
+{
+  "sentences": [
+    {
+      "text": "鹪莺里颜色较鲜艳的一种，上体深色、下体偏黄，喉部白色，有白眼圈。",
+      "sourceIds": [
+        2
+      ]
+    },
+    {
+      "text": "鸣唱很有特点：先是一个嗡嗡的起音，接着一串层层滚落的细碎颤音。",
+      "sourceIds": [
+        2
+      ]
+    },
+    {
+      "text": "分布于巴基斯坦、喜马拉雅南麓至东南亚，栖于低地的农田、湿地和草甸。",
+      "sourceIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "常单独或成对在低矮草丛中觅食，长尾巴不停地抽动。",
+      "sourceIds": [
+        2
+      ]
+    },
+    {
+      "text": "在台湾，鹪莺类俗称“望冬仔”，这个词也用来形容活泼好动的小孩。",
+      "sourceIds": [
+        0
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：黄腹鹪莺",
+      "url": "https://zh.wikipedia.org/zh-cn/%E9%BB%84%E8%85%B9%E9%B9%AA%E8%8E%BA",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Yellow-bellied prinia",
+      "url": "https://en.wikipedia.org/wiki/Yellow-bellied_prinia",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Yellow-bellied Prinia",
+      "url": "https://ebird.org/species/yebpri1"
+    }
+  ]
+}

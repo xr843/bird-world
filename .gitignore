@@ -18,3 +18,6 @@ pipeline/.cache/
 pipeline/.venv/
 pipeline/**/__pycache__/
 .wrangler/
+
+# wrangler pages dev 的本地机密（FEED_TOKEN 等），绝不提交
+.dev.vars

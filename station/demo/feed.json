@@ -1,12 +1,12 @@
 {
   "station": {
     "name": "bird-world 演示站（模拟数据，非真实监测）",
-    "city": "上海",
+    "city": "示例市",
     "since": "2026-11-29",
     "model": "BirdNET+ v3.0.1 + Geomodel v3.0.2 地理过滤（BirdNET-Go）",
     "demo": true
   },
-  "generatedAt": "2026-11-29T08:57:53+00:00",
+  "generatedAt": "2026-12-01T06:59:14+00:00",
   "detections": [
     {
       "speciesId": "zosterops-simplex",

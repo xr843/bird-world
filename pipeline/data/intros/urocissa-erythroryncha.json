@@ -1,0 +1,51 @@
+{
+  "sentences": [
+    {
+      "text": "身体与喜鹊差不多大，尾巴却长得多，在鸦类中属于尾巴最长的一类。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "头颈和胸部黑色，长尾紫蓝色并有宽阔的白色尾端，嘴和脚橙红色。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "叫声多变且善于模仿，最常听到刺耳的颤音和长笛般的高音哨声。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "在中国中部和东部分布广泛，北京、香港等大城市里也能见到。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "在树上和地上觅食，还会偷吃别的鸟巢里的蛋和雏鸟。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：红嘴蓝鹊",
+      "url": "https://zh.wikipedia.org/wiki/%E7%BA%A2%E5%98%B4%E8%93%9D%E9%B9%8A",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Red-billed blue magpie",
+      "url": "https://en.wikipedia.org/wiki/Red-billed_blue_magpie",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

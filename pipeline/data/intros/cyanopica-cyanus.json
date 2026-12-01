@@ -1,0 +1,49 @@
+{
+  "sentences": [
+    {
+      "text": "灰喜鹊比喜鹊身形更修长，头顶黑色，喉部偏白。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "背部灰色，翅膀和很长的尾羽是天蓝色。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "叫声是一串急促、带金属感的“kwink”，前面常先有一声“krarrah”。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "在中国见于东北，往西到甘肃、青海，往南到四川、长江中下游和福建。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "常成群在树木间穿梭，在城市的公园和小区里也很常见。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：灰喜鹊",
+      "url": "https://zh.wikipedia.org/wiki/%E7%81%B0%E5%96%9C%E9%B9%8A",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Azure-winged magpie",
+      "url": "https://en.wikipedia.org/wiki/Azure-winged_magpie",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

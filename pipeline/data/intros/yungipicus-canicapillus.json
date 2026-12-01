@@ -1,0 +1,49 @@
+{
+  "sentences": [
+    {
+      "text": "体长14–16厘米的小型深色啄木鸟，背部黑白横斑，下体有深色纵纹。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "头顶深灰，有黑色贯眼纹和宽白眉；雄鸟后颈有很小的红斑，野外常看不见。",
+      "sourceIds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "text": "最常听到的是微弱的“wik”声，以及一串略显急躁、逐渐下降的颤音。",
+      "sourceIds": [
+        2
+      ]
+    },
+    {
+      "text": "分布从喜马拉雅和中国东北一直到东南亚，见于混交落叶林和园林。",
+      "sourceIds": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：星头啄木鸟",
+      "url": "https://zh.wikipedia.org/zh-cn/%E6%98%9F%E5%A4%B4%E5%95%84%E6%9C%A8%E9%B8%9F",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Grey-capped pygmy woodpecker",
+      "url": "https://en.wikipedia.org/wiki/Grey-capped_pygmy_woodpecker",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Gray-capped Pygmy Woodpecker",
+      "url": "https://ebird.org/species/gycwoo1"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "sentences": [
+    {
+      "text": "领雀嘴鹎见于中国大陆、台湾和越南等地，喜欢海拔适中的山地森林。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "在中国大陆，从甘肃、陕西、河南往南，西到四川、云南，东南到长江以南都有分布。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "以水果为主食，如尼泊尔常春藤和鸡屎藤的果实，也吃种子和昆虫。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "领雀嘴鹎通常一夫一妻，由雌鸟在树上筑巢产卵。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：领雀嘴鹎",
+      "url": "https://zh.wikipedia.org/wiki/%E9%A2%86%E9%9B%80%E5%98%B4%E9%B9%8E",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Collared finchbill",
+      "url": "https://en.wikipedia.org/wiki/Collared_finchbill",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

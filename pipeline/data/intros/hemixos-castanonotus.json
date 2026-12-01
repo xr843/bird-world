@@ -1,0 +1,45 @@
+{
+  "sentences": [
+    {
+      "text": "背部栗褐色、下体白色，头顶和翅膀偏黑，胸部略带灰色。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "鸣唱是很有特色的三个音，最后一个是柔和沙哑的哨音；叫声有叽喳和嘎嘎声。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "主要分布在中国南方各省和越南北部，多在亚热带低地森林的树冠层活动。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "常结成小群或中等大小的群，有时与其他鸟混群，也会到公园和农田。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "以果实为主食，也吃一些无脊椎动物。",
+      "sourceIds": [
+        0
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia: Chestnut bulbul",
+      "url": "https://en.wikipedia.org/wiki/Chestnut_bulbul",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Chestnut Bulbul",
+      "url": "https://ebird.org/species/chebul1"
+    }
+  ]
+}

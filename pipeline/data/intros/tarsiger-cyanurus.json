@@ -1,0 +1,49 @@
+{
+  "sentences": [
+    {
+      "text": "体长13–14厘米的小鸟，两胁橙色，与白色的腹部对比分明；雌雄的腰和尾都是蓝色。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "雄鸟背部是蓝色调，雌鸟背部则是朴素的褐色。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "雄鸟会在树梢上唱出略带忧伤的颤音，平时的叫声是一声“tacc”。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "它是候鸟，冬天主要到东南亚、印度次大陆、喜马拉雅和台湾等地过冬。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "常像红尾鸲那样抖动尾巴，并从栖枝飞出，到空中或地面捕捉昆虫。",
+      "sourceIds": [
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：红胁蓝尾鸲",
+      "url": "https://zh.wikipedia.org/wiki/%E7%BA%A2%E8%83%81%E8%93%9D%E5%B0%BE%E9%B8%B2",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Red-flanked bluetail",
+      "url": "https://en.wikipedia.org/wiki/Red-flanked_bluetail",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

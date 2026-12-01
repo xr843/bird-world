@@ -1,0 +1,54 @@
+{
+  "sentences": [
+    {
+      "text": "体长约15厘米的鹀，头顶有一簇高高翘起的羽冠，这在鹀类中并不多见。",
+      "sourceIds": [
+        0,
+        2
+      ]
+    },
+    {
+      "text": "雄鸟羽冠、脸罩和胸斑黑色，喉与眉纹亮黄；雌鸟色淡，没有胸斑。",
+      "sourceIds": [
+        0,
+        2
+      ]
+    },
+    {
+      "text": "春天雄鸟一到繁殖地，就飞上高树顶端鸣唱，宣示自己的地盘。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "在中国北起东北、南到广东东部都有分布，西南的四川盆地和云贵高原另有一个亚种。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "常结小群在阔叶林、灌丛和草甸活动，多在地面觅食植物种子。",
+      "sourceIds": [
+        0,
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：黄喉鹀",
+      "url": "https://zh.wikipedia.org/zh-cn/%E9%BB%84%E5%96%89%E9%B9%80",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Yellow-throated bunting",
+      "url": "https://en.wikipedia.org/wiki/Yellow-throated_bunting",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Yellow-throated Bunting",
+      "url": "https://ebird.org/species/yetbun1"
+    }
+  ]
+}

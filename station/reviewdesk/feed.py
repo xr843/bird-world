@@ -1,4 +1,4 @@
-"""导出公开数据 public/station/feed.json（结构见 src/data/types.ts 的 StationFeed）。
+"""导出公开数据 feed.json（真实电台用 push 推到网站；演示数据写 public/station/demo-feed.json。结构见 src/data/types.ts 的 StationFeed）。
 
 上墙的只有两类：人工标「对」的（review=confirmed），以及没人复核过、但满足自动放行规则的（review=auto）。
 人工标「错」或「不确定」的，一律不上墙。位置只写城市；不输出经纬度、录音设备地址等任何细节。
@@ -26,7 +26,7 @@ class FeedError(ValueError):
 def check_city(city: str) -> str:
     c = (city or "").strip()
     if not CITY_RE.match(c) or FINE_PLACE.search(c):
-        raise FeedError(f"station.city 只能写到城市一级（如「上海」），不能含数字、经纬度或更细的地名：{city!r}")
+        raise FeedError(f"station.city 只能写到城市一级（如「某市」），不能含数字、经纬度或更细的地名：{city!r}")
     return c
 
 

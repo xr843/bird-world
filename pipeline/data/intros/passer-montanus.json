@@ -1,0 +1,51 @@
+{
+  "sentences": [
+    {
+      "text": "体长约12.5至14厘米，头顶和后颈栗色，白脸颊中央各有一块黑斑。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "雌雄羽色相同；比家麻雀略小，头顶是褐色而不是灰色。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "没有真正的歌，求偶的雄鸟会连发兴奋的“tschip”，飞行时则发出刺耳的“teck”。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "在东亚是城镇和城市里随处可见的鸟，而在欧洲却多住在乡间。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "主要吃种子和谷物，繁殖季也捉昆虫等小动物喂养雏鸟。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：麻雀",
+      "url": "https://zh.wikipedia.org/wiki/%E9%BA%BB%E9%9B%80",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Eurasian tree sparrow",
+      "url": "https://en.wikipedia.org/wiki/Eurasian_tree_sparrow",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

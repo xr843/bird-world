@@ -32,7 +32,7 @@ def _ts_fields(interface: str) -> tuple[set[str], set[str]]:
     body = re.sub(r"/\*\*.*?\*/", "", m.group(1), flags=re.S)
     req, opt = set(), set()
     for line in body.splitlines():
-        fm = re.match(r"\s*(\w+)(\??):", line)
+        fm = re.match(r"  (\w+)(\??):", line)  # 只看顶层字段（两格缩进），不看 intro 里嵌套的
         if fm:
             (opt if fm.group(2) else req).add(fm.group(1))
     return req, opt

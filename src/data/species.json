@@ -109,7 +109,54 @@
         "month": 12,
         "modelConfidence": 0.85
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "头顶黑色，从眼后到后脑有一片醒目的白色，老鸟尤其洁白，因此俗称“白头翁”。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "生性吵闹，鸣唱明亮而多变，常听作反复的“cha-ko-lee”。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "在中国大陆主要见于长江以南大部分地区，北方的个体冬季会往南迁。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "常成群出现在公园、校园和街边的电线与树上，是城市里很常见的鸟。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "繁殖季常能看到两只鸟在枝头一呼一应，多半是一对在对唱情歌。",
+          "sourceIds": [
+            0
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：白头鹎",
+          "url": "https://zh.wikipedia.org/wiki/%E7%99%BD%E9%A0%AD%E9%B5%AF",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Light-vented bulbul",
+          "url": "https://en.wikipedia.org/wiki/Light-vented_bulbul",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "passer-montanus",
@@ -221,7 +268,58 @@
         "month": 11,
         "modelConfidence": 0.89
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "体长约12.5至14厘米，头顶和后颈栗色，白脸颊中央各有一块黑斑。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "雌雄羽色相同；比家麻雀略小，头顶是褐色而不是灰色。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "没有真正的歌，求偶的雄鸟会连发兴奋的“tschip”，飞行时则发出刺耳的“teck”。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "在东亚是城镇和城市里随处可见的鸟，而在欧洲却多住在乡间。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "主要吃种子和谷物，繁殖季也捉昆虫等小动物喂养雏鸟。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：麻雀",
+          "url": "https://zh.wikipedia.org/wiki/%E9%BA%BB%E9%9B%80",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Eurasian tree sparrow",
+          "url": "https://en.wikipedia.org/wiki/Eurasian_tree_sparrow",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "spilopelia-chinensis",
@@ -335,7 +433,55 @@
         "modelConfidence": 0.84
       }
     ],
-    "nameNote": "BirdNET 标签里写作 Streptopelia chinensis（旧名或同义名）。"
+    "nameNote": "BirdNET 标签里写作 Streptopelia chinensis（旧名或同义名）。",
+    "intro": {
+      "sentences": [
+        {
+          "text": "比家鸽略小、尾巴较长，颈后到颈侧有一片缀满白点的黑色斑块。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "鸣叫时颈羽会鼓起，声音低沉，重音落在后头，像“咕-咕-咕～咕”。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "是常见的留鸟，指名亚种在中国大部分地区都能见到。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "多在地面上找种子、谷物和果实吃，偶尔也吃昆虫。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "巢只用少量树枝搭成，相当简陋，常筑在阳台、空调外机等建筑物上。",
+          "sourceIds": [
+            0
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：珠颈斑鸠",
+          "url": "https://zh.wikipedia.org/wiki/%E7%8F%A0%E9%A2%88%E6%96%91%E9%B8%A0",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Spotted dove",
+          "url": "https://en.wikipedia.org/wiki/Spotted_dove",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "pica-serica",
@@ -447,7 +593,54 @@
         "month": 1,
         "modelConfidence": 0.96
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "体长约45厘米，长尾巴，羽毛黑白分明，与欧亚喜鹊相比白色部分略少。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "叫声与欧亚喜鹊相同，只是稍微柔和一些。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "在中国，除新疆和西藏外各地都有分布。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "在中国被视为好运的象征，名字里的“喜”字就是幸福的意思。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "七夕的牛郎织女传说中，喜鹊每年搭成鹊桥让两人相会。",
+          "sourceIds": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：喜鹊属",
+          "url": "https://zh.wikipedia.org/wiki/%E5%96%9C%E9%B9%8A%E5%B1%9E",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Oriental magpie",
+          "url": "https://en.wikipedia.org/wiki/Oriental_magpie",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "turdus-mandarinus",
@@ -561,7 +754,54 @@
         "modelConfidence": 0.65
       }
     ],
-    "nameNote": "BirdNET 标签里写作 Turdus merula（旧名或同义名）。"
+    "nameNote": "BirdNET 标签里写作 Turdus merula（旧名或同义名）。",
+    "intro": {
+      "sentences": [
+        {
+          "text": "雄鸟全身乌黑，雌鸟样子相近但偏褐色，腹部颜色也较浅。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "在中国南部、中部和东部的大片地区繁殖，部分个体会南迁到香港乃至越南、老挝。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "杂食性，繁殖季主要靠吃蚯蚓。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "通常一雄一雌配对，但也观察到过例外。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "过去被视为欧乌鸫的同一物种，现已独立成种；台湾称它为中国黑鸫。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：乌鸫",
+          "url": "https://zh.wikipedia.org/wiki/%E7%83%8F%E9%B6%87",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Chinese blackbird",
+          "url": "https://en.wikipedia.org/wiki/Chinese_blackbird",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "motacilla-alba",
@@ -673,7 +913,58 @@
         "month": 10,
         "modelConfidence": 0.9
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "身形纤细的小鸟，长尾巴几乎一刻不停地上下摆动，英文名“摇尾巴”即由此而来。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "叫声是一声尖锐的“chissick”。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "在欧亚大陆广泛繁殖，东亚的亚种体形稍长；亚洲的鸟冬季迁往印度和东南亚等地。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "喜欢开阔地，常在水边和人居附近活动，在城市里也会到停车场找食物。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "以昆虫等小型无脊椎动物为主食，其中最重要的是苍蝇。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：白鹡鸰",
+          "url": "https://zh.wikipedia.org/wiki/%E7%99%BD%E9%B9%A1%E9%B8%B0",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: White wagtail",
+          "url": "https://en.wikipedia.org/wiki/White_wagtail",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "copsychus-saularis",
@@ -785,7 +1076,58 @@
         "month": 3,
         "modelConfidence": 0.87
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "雄鸟黑白两色，雌鸟以灰色代替黑色；长尾巴在地面跳动时常高高翘起。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "以动听的歌声出名，鸣唱中还常模仿其他鸟的叫声。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "围攻天敌时会发出粗哑的嘶声，听起来像“krshhh”。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "在中国见于华南，常在疏林、耕地和靠近人居的地方活动。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "繁殖期雄鸟爱站在高处鸣唱，脾气好斗，会积极保卫领地。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：鹊鸲",
+          "url": "https://zh.wikipedia.org/wiki/%E9%B5%B2%E9%B4%9D",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Oriental magpie-robin",
+          "url": "https://en.wikipedia.org/wiki/Oriental_magpie-robin",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "nycticorax-nycticorax",
@@ -897,7 +1239,55 @@
         "month": 6,
         "modelConfidence": 0.91
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "成鸟头顶和背部深色，下体白色，眼睛红色，脑后垂着几根细长的白羽。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "在繁殖群里非常吵闹，叫声常被记作“quok”或“woc”。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "在中国大陆是常见鸟，近年许多大城市都报告数量在增加。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "多在夜里、清晨或傍晚静立水边伏击猎物，白天则躲在茂密的树丛里休息。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "会把东西抛进水里引鱼靠近再捕捉，是鸟类中少见的“钓鱼”高手。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：夜鹭",
+          "url": "https://zh.wikipedia.org/wiki/%E5%A4%9C%E9%B9%AD",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Black-crowned night heron",
+          "url": "https://en.wikipedia.org/wiki/Black-crowned_night_heron",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "tachybaptus-ruficollis",
@@ -998,7 +1388,57 @@
         "month": 4,
         "modelConfidence": 0.91
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "身体短圆的小型水鸟，尾巴短到几乎看不见，后端像一团蓬松的粉扑。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "繁殖期脸颊和颈部呈红褐色，嘴基有亮色斑；非繁殖期则变成暗淡的褐色调。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "繁殖期叫声是一串响亮、持续的高音颤鸣，听起来像马在嘶叫。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "在中国东部直到海南都有分布，多见于水流平缓的湖泊、池塘和沼泽。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "擅长潜水追捕小鱼和水生昆虫，遇到人时常钻进水里或躲进水草中。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：小䴙䴘",
+          "url": "https://zh.wikipedia.org/wiki/%E5%B0%8F%E9%B8%8A%E9%B7%89",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Little grebe",
+          "url": "https://en.wikipedia.org/wiki/Little_grebe",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "phoenicurus-auroreus",
@@ -1110,7 +1550,58 @@
         "month": 10,
         "modelConfidence": 0.92
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "雄鸟头顶灰色、脸部黑色，胸腹橙色；雌鸟上身暖褐色，腰和尾两侧也是橙色。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "无论雌雄，翅膀上都有一块大白斑，是辨认它的关键。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "在中国东北、华北和华中都有分布，冬季会迁往东南沿海和台湾越冬。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "喜欢稀疏的林子和田地边，在公园、城市绿地里也经常能遇到。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "不太怕人，往往让人走得很近才飞走。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：黄尾鸲",
+          "url": "https://zh.wikipedia.org/wiki/%E9%BB%83%E5%B0%BE%E9%B4%9D",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Daurian redstart",
+          "url": "https://en.wikipedia.org/wiki/Daurian_redstart",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "gallinula-chloropus",
@@ -1222,7 +1713,58 @@
         "month": 6,
         "modelConfidence": 0.92
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "黑水鸡羽色以黑褐为主，体侧有一道白纹，尾下白色，双腿黄色。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "最醒目的是红色额甲和红嘴，嘴尖为黄色；幼鸟更偏褐，没有红额甲。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "叫声多是各种咕噜般含混的声音，受到威胁时会大声发出嘶嘶声。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "在中国，长江以南的种群大多是留鸟，北方种群冬季则会迁走。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "常在水边或水里找吃的，有时踩着睡莲叶走，或把身子扎进水中取食。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：黑水鸡",
+          "url": "https://zh.wikipedia.org/wiki/%E9%BB%91%E6%B0%B4%E9%B8%A1",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Common moorhen",
+          "url": "https://en.wikipedia.org/wiki/Common_moorhen",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "lanius-schach",
@@ -1334,7 +1876,58 @@
         "month": 11,
         "modelConfidence": 0.3
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "尾巴细长呈黑色，宽宽的黑眼罩一直连到前额，腰和体侧是棕红色。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "雌雄羽色一样，喜欢醒目地停在灌丛顶上或电线上。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "平时的叫声粗哑刺耳，有人形容像被蛇咬住的青蛙在尖叫。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "它还会模仿别的动物，比如布谷鸟、小狗和松鼠的声音。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "指名亚种分布在中国长江流域以南，一直到海南和台湾。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：棕背伯劳",
+          "url": "https://zh.wikipedia.org/wiki/%E6%A3%95%E8%83%8C%E4%BC%AF%E5%8A%B3",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Long-tailed shrike",
+          "url": "https://en.wikipedia.org/wiki/Long-tailed_shrike",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "cyanopica-cyanus",
@@ -1446,7 +2039,56 @@
         "month": 8,
         "modelConfidence": 0.88
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "灰喜鹊比喜鹊身形更修长，头顶黑色，喉部偏白。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "背部灰色，翅膀和很长的尾羽是天蓝色。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "叫声是一串急促、带金属感的“kwink”，前面常先有一声“krarrah”。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "在中国见于东北，往西到甘肃、青海，往南到四川、长江中下游和福建。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "常成群在树木间穿梭，在城市的公园和小区里也很常见。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：灰喜鹊",
+          "url": "https://zh.wikipedia.org/wiki/%E7%81%B0%E5%96%9C%E9%B9%8A",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Azure-winged magpie",
+          "url": "https://en.wikipedia.org/wiki/Azure-winged_magpie",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "parus-minor",
@@ -1560,7 +2202,53 @@
         "modelConfidence": 0.7
       }
     ],
-    "nameNote": "iNaturalist 没有把本种单列，而是并入 Parus cinereus（iNaturalist 编号 339691，中文名同为「大山雀」），所以本页的月份、省份统计和录音都来自这个合并类群，其中可能混有西南、华南的苍背山雀 Parus cinereus。BirdNET 2.4 写作 Parus minor，3.0 没有 Parus minor，东亚的大山雀并在 Parus cinereus 下。本种旧称「远东山雀」，中国观鸟年报名录 v10.0 已恢复为「大山雀」。"
+    "nameNote": "iNaturalist 没有把本种单列，而是并入 Parus cinereus（iNaturalist 编号 339691，中文名同为「大山雀」），所以本页的月份、省份统计和录音都来自这个合并类群，其中可能混有西南、华南的苍背山雀 Parus cinereus。BirdNET 2.4 写作 Parus minor，3.0 没有 Parus minor，东亚的大山雀并在 Parus cinereus 下。本种旧称「远东山雀」，中国观鸟年报名录 v10.0 已恢复为「大山雀」。",
+    "intro": {
+      "sentences": [
+        {
+          "text": "这里说的是东亚的大山雀，香港叫它远东山雀，台湾称白颊山雀等。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "分布于西伯利亚东部、萨哈林岛南部、中国东北和中东部、朝鲜半岛及日本。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "研究发现，它的叫声能表达“观察四周”“靠近”等信息，还能组合起来用。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "这些信息的先后顺序有讲究，研究者把它比作人类语言的语法。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "听到报告有蛇的叫声时，它们似乎会在脑中浮现蛇的样子。",
+          "sourceIds": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：大山雀",
+          "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%B1%B1%E9%9B%80",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Cinereous tit",
+          "url": "https://en.wikipedia.org/wiki/Cinereous_tit",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "fulica-atra",
@@ -1672,7 +2360,58 @@
         "month": 3,
         "modelConfidence": 0.81
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "白骨顶全身大多为灰黑色，头部黑亮，嘴和额甲都是白色。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "长而有力的脚趾带有部分蹼，适合游泳；雌雄长得差不多。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "它是很吵的鸟，会发出噼啪声、爆裂般或号角般的叫声，夜里也常叫。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "不太爱飞，起飞前要在水面上助跑、溅起大片水花；游泳时脑袋一点一点。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "在中国华北、华南等地可见；亚洲多地水面封冻时，它们会往南迁。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：骨顶鸡",
+          "url": "https://zh.wikipedia.org/wiki/%E9%AA%A8%E9%A1%B6%E9%B8%A1",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Eurasian coot",
+          "url": "https://en.wikipedia.org/wiki/Eurasian_coot",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "acridotheres-cristatellus",
@@ -1773,7 +2512,57 @@
         "month": 1,
         "modelConfidence": 0.89
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "八哥全身黑色，带一点绿色光泽，额前有一簇像冠子的羽毛。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "嘴和脚是黄色；翅上有白斑，飞行时格外显眼，尾羽末端也是白色。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "鸣叫花样很多，有口哨声和婉转的调子；受惊时会发出沙哑的“jaaay”。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "据记载，它会模仿其他鸟的叫声，甚至人说话的声音。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "原产中国东南部和中南半岛，常在城镇和农田附近的开阔地活动。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：八哥",
+          "url": "https://zh.wikipedia.org/wiki/%E5%85%AB%E5%93%A5",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Crested myna",
+          "url": "https://en.wikipedia.org/wiki/Crested_myna",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "streptopelia-orientalis",
@@ -1885,7 +2674,56 @@
         "month": 6,
         "modelConfidence": 0.94
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "山斑鸠是中等体型的鸠鸽类鸟，头、胸和腹部带红褐色调。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "背和翅膀棕褐色，羽毛中间颜色深，看上去像一片片鳞。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "脖子两侧各有一块黑白相间的条纹斑。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "叫声是四个音节的“her-her-oo-oo”，不同种群的叫法差别不小。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "在中国分布很广，北起黑龙江、新疆，南到西藏南部和海南。",
+          "sourceIds": [
+            0
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：山斑鸠",
+          "url": "https://zh.wikipedia.org/wiki/%E5%B1%B1%E6%96%91%E9%B8%A0",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Oriental turtle dove",
+          "url": "https://en.wikipedia.org/wiki/Oriental_turtle_dove",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "alcedo-atthis",
@@ -1986,7 +2824,58 @@
         "month": 5,
         "modelConfidence": 0.92
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "普通翠鸟只有麻雀大小，头大尾短嘴长，上身蓝绿，下身橙色。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "背上有一道亮蓝色条带；雄鸟嘴全黑，雌鸟下嘴为橙红色。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "它不会唱歌，飞行时常发出尖锐短促的“唧”声，连叫两三次。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "常停在水面上方一两米处等待，发现猎物就俯冲入水捉小鱼。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "在不结冰的温暖地区是留鸟，中国东北等水面封冻地区的则会迁徙。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：普通翠鸟",
+          "url": "https://zh.wikipedia.org/wiki/%E6%99%AE%E9%80%9A%E7%BF%A0%E9%B8%9F",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Common kingfisher",
+          "url": "https://en.wikipedia.org/wiki/Common_kingfisher",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "phoenicurus-fuliginosus",
@@ -2098,7 +2987,58 @@
         "month": 8,
         "modelConfidence": 0.91
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "红尾水鸲体长约14厘米，雄鸟灰蓝色，尾巴是铁锈般的红色。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "雌鸟是浅灰色，腰部有白斑。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "见于中国以及南亚、东南亚，喜欢多石且有树荫遮蔽的溪流和河流。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "领地意识很强，会凶猛地驱赶闯入者。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "捕捉飞虫时会垂直飞到水面上方，再盘旋着滑翔回原处。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：鉛色水鴝",
+          "url": "https://zh.wikipedia.org/wiki/%E9%89%9B%E8%89%B2%E6%B0%B4%E9%B4%9D",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Plumbeous water redstart",
+          "url": "https://en.wikipedia.org/wiki/Plumbeous_water_redstart",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "urocissa-erythroryncha",
@@ -2199,7 +3139,58 @@
         "month": 10,
         "modelConfidence": 0.66
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "身体与喜鹊差不多大，尾巴却长得多，在鸦类中属于尾巴最长的一类。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "头颈和胸部黑色，长尾紫蓝色并有宽阔的白色尾端，嘴和脚橙红色。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "叫声多变且善于模仿，最常听到刺耳的颤音和长笛般的高音哨声。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "在中国中部和东部分布广泛，北京、香港等大城市里也能见到。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "在树上和地上觅食，还会偷吃别的鸟巢里的蛋和雏鸟。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：红嘴蓝鹊",
+          "url": "https://zh.wikipedia.org/wiki/%E7%BA%A2%E5%98%B4%E8%93%9D%E9%B9%8A",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Red-billed blue magpie",
+          "url": "https://en.wikipedia.org/wiki/Red-billed_blue_magpie",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "hirundo-rustica",
@@ -2311,7 +3302,58 @@
         "month": 6,
         "modelConfidence": 0.87
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "家燕背部钢蓝，额头和喉部红棕，胸前一道深蓝带，延长的外侧尾羽形成深叉的“燕尾”。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "家燕常发出短促的“witt”或“witt-witt”，兴奋或驱赶入侵者时会发出响亮的“splee-plink”。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "繁殖季雄鸟会鸣唱：先是一串呢喃般的啁啾，接着是一阵颤动的“嘎嘎”脉冲声。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "东亚繁殖的家燕冬季南迁到热带亚洲；在台湾，它既是夏候鸟，也是冬候鸟和过境鸟。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "家燕常在谷仓、桥下等人造建筑里用泥团筑杯状巢，并在飞行中捕捉昆虫。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：家燕",
+          "url": "https://zh.wikipedia.org/wiki/%E5%AE%B6%E7%87%95",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Barn swallow",
+          "url": "https://en.wikipedia.org/wiki/Barn_swallow",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "chloris-sinica",
@@ -2423,7 +3465,54 @@
         "month": 4,
         "modelConfidence": 0.92
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "金翅雀嘴粗壮、尾短而微分叉；黑褐色翅膀的基部有醒目的亮黄斑，“金翅”即指此处。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "金翅雀的叫声很有特点，是一串轻柔、连绵的“滴滴”声，音量不大却能传得很远。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "在中国见于东部各地，东北、华北、华中、华南都有，往西可到青海和云贵川一带。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "冬天常在平原的高大树冠中活动，在山区则多在低矮灌丛间穿行。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "因外形漂亮、鸣声婉转，金翅雀长期被捕作笼鸟，野外种群因此受到威胁。",
+          "sourceIds": [
+            0
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：金翅雀",
+          "url": "https://zh.wikipedia.org/wiki/%E9%87%91%E7%BF%85%E9%9B%80",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Oriental greenfinch",
+          "url": "https://en.wikipedia.org/wiki/Oriental_greenfinch",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "pycnonotus-jocosus",
@@ -2535,7 +3624,57 @@
         "month": 4,
         "modelConfidence": 0.45
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "红耳鹎头顶有高耸的黑色尖冠，眼后有红色斑块，脸颊白色，尾下也是红色。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "叫声响亮，常被记作尖利的“kink-a-joo”；鸣唱则像一阵数落人似的叽叽喳喳。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "往往先闻其声，早晨常站在树梢显眼处鸣叫。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "在中国，红耳鹎分布在西南、华南南部以及藏东南。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "红耳鹎主要吃果实和小昆虫，在山地森林和城市花园里都很常见。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：红耳鹎",
+          "url": "https://zh.wikipedia.org/wiki/%E7%BA%A2%E8%80%B3%E9%B9%8E",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Red-whiskered bulbul",
+          "url": "https://en.wikipedia.org/wiki/Red-whiskered_bulbul",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "eophona-migratoria",
@@ -2647,7 +3786,57 @@
         "month": 4,
         "modelConfidence": 0.76
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "黑尾蜡嘴雀的嘴粗大呈圆锥形，蜡黄色，有的嘴尖发黑；雄鸟头上罩着黑色“头罩”，雌鸟没有。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "身体大体灰褐，尾羽黑色，黑色的翅膀末端带白斑。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "在中国主要分布于东部，从东北、华北到长江中下游和华南沿海都有，在台湾为冬季来客。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "喜欢成群活动，城市公园的高大乔木和行道树上常能见到。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "粗壮的嘴善于嗑开硬壳，主要吃植物种子和果实，繁殖期也捕些昆虫。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：黑尾蜡嘴雀",
+          "url": "https://zh.wikipedia.org/wiki/%E9%BB%91%E5%B0%BE%E8%9C%A1%E5%98%B4%E9%9B%80",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Chinese grosbeak",
+          "url": "https://en.wikipedia.org/wiki/Chinese_grosbeak",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "upupa-epops",
@@ -2759,7 +3948,58 @@
         "month": 5,
         "modelConfidence": 0.88
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "戴胜羽色以肉桂色为主，翅膀黑白相间，头顶有可竖起的高冠，嘴细长而下弯。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "戴胜的叫声柔和，多为三声一组的“oop-oop-oop”，据说英文名Hoopoe即由此而来。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "戴胜在中国分布广泛，是大陆常见鸟类；分布区北部的种群会迁徙。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "常在光秃或草木稀少的地面上踱步，用长嘴探进土里搜寻昆虫和幼虫。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "孵卵的雌鸟和雏鸟会分泌带腐肉气味的液体涂在羽毛上，被认为能吓退天敌。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：戴胜",
+          "url": "https://zh.wikipedia.org/wiki/%E6%88%B4%E8%83%9C",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Common hoopoe",
+          "url": "https://en.wikipedia.org/wiki/Common_hoopoe",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "pterorhinus-sannio",
@@ -2863,7 +4103,49 @@
         "month": 9,
         "modelConfidence": 0.97
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "白颊噪鹛分布于中国大陆和香港，以及印度、缅甸、泰国、老挝和越南。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "常出没于乡村花园和城市，也见于低地的湿润草地和灌丛。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "在中国，指名亚种见于长江以南、贵州以东；另有一个四川亚种是中国特有的。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "白颊噪鹛于1867年由Robert Swinhoe首次描述，模式标本产地在福建厦门。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：白颊噪鹛",
+          "url": "https://zh.wikipedia.org/wiki/%E7%99%BD%E9%A2%8A%E5%99%AA%E9%B9%9B",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: White-browed laughingthrush",
+          "url": "https://en.wikipedia.org/wiki/White-browed_laughingthrush",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "suthora-webbiana",
@@ -2977,7 +4259,57 @@
         "modelConfidence": 0.96
       }
     ],
-    "nameNote": "BirdNET 标签里写作 Sinosuthora webbiana（旧名或同义名）。"
+    "nameNote": "BirdNET 标签里写作 Sinosuthora webbiana（旧名或同义名）。",
+    "intro": {
+      "sentences": [
+        {
+          "text": "棕头鸦雀体长仅11到12.5厘米，尾巴长而呈阶梯状，嘴短小。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "上体暖棕色，头顶和额头红棕，喉和上胸带粉红的奶油色，雌雄相似。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "在中国东部分布很广，北起黑龙江，南到福建、广东，西边可达甘肃、四川和云南。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "常在灌丛、竹林、林缘、芦苇和沼泽中出没，也能适应茶园、苗圃等人工环境。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "棕头鸦雀非常合群，繁殖季群体最小，冬季一群可多达140只。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：棕头鸦雀",
+          "url": "https://zh.wikipedia.org/wiki/%E6%A3%95%E5%A4%B4%E9%B8%A6%E9%9B%80",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Vinous-throated parrotbill",
+          "url": "https://en.wikipedia.org/wiki/Vinous-throated_parrotbill",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "aegithalos-concinnus",
@@ -3089,7 +4421,56 @@
         "month": 11,
         "modelConfidence": 0.91
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "红头长尾山雀个头很小，头顶栗红色，喉部有一块黑斑，腹部白色。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "在中国见于西藏和长江流域，北到甘肃、陕西、河南南部，南抵云南、广东、福建等地。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "多在山区林中活动，阔叶林和松林里都能见到。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "红头长尾山雀非常合群，可结成多达40只的大群，还常加入多种鸟混合的觅食群。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "吃小昆虫和蜘蛛，也吃果实；巢用苔藓和地衣编成，挂在树枝上。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：红头长尾山雀",
+          "url": "https://zh.wikipedia.org/wiki/%E7%BA%A2%E5%A4%B4%E9%95%BF%E5%B0%BE%E5%B1%B1%E9%9B%80",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Black-throated bushtit",
+          "url": "https://en.wikipedia.org/wiki/Black-throated_bushtit",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "spodiopsar-sericeus",
@@ -3179,7 +4560,55 @@
         "month": 11,
         "modelConfidence": 0.46
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "丝光椋鸟是中等大小的椋鸟，体长21到24厘米，头部白色，嘴是红色的。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "雄鸟上体石板灰，翅和尾黑色，尾带金属绿光泽；雌鸟整体偏褐。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "在中国主要见于南方，范围从江苏、安徽、河南、陕西一线向南到海南、广东，向西到云南、四川。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "常在开阔平原、农田和树林间活动，在墙洞或树洞里筑巢。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "学名后半的sericeus来自中世纪拉丁语，意为“丝质的”。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：丝光椋鸟",
+          "url": "https://zh.wikipedia.org/wiki/%E4%B8%9D%E5%85%89%E6%A4%8B%E9%B8%9F",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Red-billed starling",
+          "url": "https://en.wikipedia.org/wiki/Red-billed_starling",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "spizixos-semitorques",
@@ -3291,7 +4720,50 @@
         "month": 7,
         "modelConfidence": 0.96
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "领雀嘴鹎见于中国大陆、台湾和越南等地，喜欢海拔适中的山地森林。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "在中国大陆，从甘肃、陕西、河南往南，西到四川、云南，东南到长江以南都有分布。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "以水果为主食，如尼泊尔常春藤和鸡屎藤的果实，也吃种子和昆虫。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "领雀嘴鹎通常一夫一妻，由雌鸟在树上筑巢产卵。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：领雀嘴鹎",
+          "url": "https://zh.wikipedia.org/wiki/%E9%A2%86%E9%9B%80%E5%98%B4%E9%B9%8E",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Collared finchbill",
+          "url": "https://en.wikipedia.org/wiki/Collared_finchbill",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "tarsiger-cyanurus",
@@ -3403,7 +4875,56 @@
         "month": 11,
         "modelConfidence": 0.91
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "体长13–14厘米的小鸟，两胁橙色，与白色的腹部对比分明；雌雄的腰和尾都是蓝色。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "雄鸟背部是蓝色调，雌鸟背部则是朴素的褐色。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "雄鸟会在树梢上唱出略带忧伤的颤音，平时的叫声是一声“tacc”。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "它是候鸟，冬天主要到东南亚、印度次大陆、喜马拉雅和台湾等地过冬。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "常像红尾鸲那样抖动尾巴，并从栖枝飞出，到空中或地面捕捉昆虫。",
+          "sourceIds": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：红胁蓝尾鸲",
+          "url": "https://zh.wikipedia.org/wiki/%E7%BA%A2%E8%83%81%E8%93%9D%E5%B0%BE%E9%B8%B2",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Red-flanked bluetail",
+          "url": "https://en.wikipedia.org/wiki/Red-flanked_bluetail",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "zosterops-simplex",
@@ -3515,7 +5036,56 @@
         "month": 11,
         "modelConfidence": 0.92
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "主要见于中国东部、台湾和越南北部，往南到马来半岛、苏门答腊和婆罗洲。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "它过去被当作日菲绣眼的一部分，2018年的分子研究之后才独立成为一个物种。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "属名由古希腊语的“腰带”和“眼睛”拼成，种名在拉丁语里是“朴素”的意思。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "喜欢在高大树木构成的半开放林子里活动，荤素都吃。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "它在香港俗称“相思”，还是台湾高雄市的市鸟。",
+          "sourceIds": [
+            0
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：暗绿绣眼鸟",
+          "url": "https://zh.wikipedia.org/wiki/%E6%9A%97%E7%BB%BF%E7%BB%A3%E7%9C%BC%E9%B8%9F",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Swinhoe's white-eye",
+          "url": "https://en.wikipedia.org/wiki/Swinhoe%27s_white-eye",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "anthus-hodgsoni",
@@ -3616,7 +5186,58 @@
         "month": 6,
         "modelConfidence": 0.85
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "比麻雀稍大，约15厘米；背部绿褐色带深色纵纹，有白色眉纹和两道翅斑。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "下体白色到黄褐色，胸部和两胁布满深褐色纵纹，雌雄长得一样。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "歌声像云雀，在飞行中唱出，节奏快、音调高；单音叫声像“tseep”。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "夏天在中国繁殖，北到甘肃一带；冬天南迁到南亚和东南亚。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "常独自或成对在地上跑着找吃的，一受惊就飞上树，飞行起伏如波浪。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：树鹨",
+          "url": "https://zh.wikipedia.org/wiki/%E6%A0%91%E9%B9%A8",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Olive-backed pipit",
+          "url": "https://en.wikipedia.org/wiki/Olive-backed_pipit",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "schoeniclus-spodocephalus",
@@ -3730,7 +5351,55 @@
         "modelConfidence": 0.6
       }
     ],
-    "nameNote": "BirdNET 标签里写作 Emberiza spodocephala（旧名或同义名）。 插图画的是日本亚种 personata（旧作独立种 Emberiza personata），与华东常见的指名亚种在头胸颜色上略有差别。"
+    "nameNote": "BirdNET 标签里写作 Emberiza spodocephala（旧名或同义名）。 插图画的是日本亚种 personata（旧作独立种 Emberiza personata），与华东常见的指名亚种在头胸颜色上略有差别。",
+    "intro": {
+      "sentences": [
+        {
+          "text": "繁殖期雄鸟头部灰色，嘴和眼之间颜色发黑，背部褐色并带黑色纵纹。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "下体偏黄，两胁有褐色细纵纹；雌鸟的头部花纹较淡，整体不如雄鸟鲜明。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "叫声是很短的“tzii”，带金属质感，算不上真正的鸣唱。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "在中国分布很广，东北、华北、华中到华南大部分地区都能见到。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "性格大胆，不太怕人，常结小群在灌丛、溪边和农田一带活动。",
+          "sourceIds": [
+            0
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：灰头鹀",
+          "url": "https://zh.wikipedia.org/wiki/%E7%81%B0%E5%A4%B4%E9%B9%80",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Black-faced bunting",
+          "url": "https://en.wikipedia.org/wiki/Black-faced_bunting",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "pterorhinus-perspicillatus",
@@ -3842,7 +5511,57 @@
         "month": 10,
         "modelConfidence": 0.94
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "体长约28厘米，额头和眼睛周围是黑色，像戴着面罩，身上大体灰褐色。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "叫声响亮刺耳，典型的是“piew”声，还夹杂各种叽叽喳喳的声音。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "分布在中国大陆、香港、澳门和越南等地。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "常几只结成一群喧闹，所以中文俗名叫“七姊妹”。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "喜欢在灌丛和竹林里翻找食物，也常出现在村落附近的树林。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：黑脸噪鹛",
+          "url": "https://zh.wikipedia.org/wiki/%E9%BB%91%E8%84%B8%E5%99%AA%E9%B9%9B",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Masked laughingthrush",
+          "url": "https://en.wikipedia.org/wiki/Masked_laughingthrush",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "aegithalos-glaucogularis",
@@ -3943,7 +5662,58 @@
         "month": 5,
         "modelConfidence": 0.6
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "银喉长尾山雀是中国特有的鸟，主要生活在长江中下游和黄河流域。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "分布向西延伸到甘肃中部、青海东部，还有一小片在云南。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "它过去算作北长尾山雀的亚种，因羽色和基因差异明显而独立成种。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "模式产地是上海，古尔德在1855年给它起了学名。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "种名由拉丁语“灰白色”和“喉部的”两部分组合而成。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：银喉长尾山雀",
+          "url": "https://zh.wikipedia.org/wiki/%E9%93%B6%E5%96%89%E9%95%BF%E5%B0%BE%E5%B1%B1%E9%9B%80",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Silver-throated bushtit",
+          "url": "https://en.wikipedia.org/wiki/Silver-throated_bushtit",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "fringilla-montifringilla",
@@ -4033,7 +5803,58 @@
         "month": 6,
         "modelConfidence": 0.83
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "体长约16厘米，个头和外形都跟苍头燕雀差不多。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "繁殖期雄鸟很好认：黑色的头、橙色的胸和白色的腹部，腰也是白色。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "它是候鸟，在北方森林繁殖，冬天迁到中国、日本等地过冬。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "冬季常聚成大群，在欧洲一群可达成千上万甚至上百万只。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "冬天以种子为主食，到了夏天则主要吃昆虫。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：燕雀",
+          "url": "https://zh.wikipedia.org/wiki/%E7%87%95%E9%9B%80",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Brambling",
+          "url": "https://en.wikipedia.org/wiki/Brambling",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "gracupica-nigricollis",
@@ -4137,7 +5958,57 @@
         "month": 10,
         "modelConfidence": 0.94
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "体长26–30厘米，头是白色，眼周有一圈黄色裸皮，脖子上围着黑色领圈。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "非常爱叫，声音多变，有像松鸦的“kraak kraak”，也有口哨般的“prrü”。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "唱歌时会鼓起胸脯，尽力唱得响亮。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "在中国见于南部，从福建到云南，常出现在草地、农田和村镇附近。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "习惯在地面觅食，有时跟着家畜转，吃昆虫、蚯蚓和种子。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：黑领椋鸟",
+          "url": "https://zh.wikipedia.org/wiki/%E9%BB%91%E9%A2%86%E6%A4%8B%E9%B8%9F",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Black-collared starling",
+          "url": "https://en.wikipedia.org/wiki/Black-collared_starling",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "prinia-inornata",
@@ -4249,7 +6120,58 @@
         "month": 12,
         "modelConfidence": 0.79
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "纯色山鹪莺体长13–14厘米，翅膀短圆，尾巴较长，嘴短而黑。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "繁殖期背部灰褐，有一道短短的白眉纹；到了冬季，尾巴会比夏天更长。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "歌声是不断重复的“tlee-tlee-tlee”。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "在中国南部全年可见，常躲在湿润低地的草丛和灌丛中，不容易看到。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "它以昆虫为食，把巢筑在灌木或高草之间。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：褐头鹪莺",
+          "url": "https://zh.wikipedia.org/wiki/%E8%A4%90%E5%A4%B4%E9%B9%AA%E8%8E%BA",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Plain prinia",
+          "url": "https://en.wikipedia.org/wiki/Plain_prinia",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "hypsipetes-leucocephalus",
@@ -4362,7 +6284,56 @@
         "modelConfidence": 0.68
       }
     ],
-    "nameNote": "插图画的是台湾亚种 nigerrimus（Gould 当时定为独立种 Hypsipetes nigerrima），通体黑色；华东常见的亚种头颈白色。"
+    "nameNote": "插图画的是台湾亚种 nigerrimus（Gould 当时定为独立种 Hypsipetes nigerrima），通体黑色；华东常见的亚种头颈白色。",
+    "intro": {
+      "sentences": [
+        {
+          "text": "中大型的鹎，长尾，身体灰黑，嘴和脚都是鲜亮的橙红色，头后羽毛蓬松。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "分布在中国东南部的指名亚种头颈纯白，身体其余部分为黑色。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "叫声嘈杂多变，爱边飞边叫，常见拖长的“weenh”声，也会发出像猫的“喵”声。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "多栖息在中海拔的阔叶林，也到农田和园林；常几只一群停在树梢。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "会随食物多少上下迁移，冬季有时聚成上百只的大群。",
+          "sourceIds": [
+            0
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：黑短脚鹎",
+          "url": "https://zh.wikipedia.org/zh-cn/%E9%BB%91%E7%9F%AD%E8%84%9A%E9%B9%8E",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Black bulbul",
+          "url": "https://en.wikipedia.org/wiki/Black_bulbul",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "pycnonotus-aurigaster",
@@ -4474,7 +6445,49 @@
         "month": 3,
         "modelConfidence": 0.84
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "中等大小的鸣禽，头上有短冠；与红臀鹎相似，但头部黑色范围较小。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "鸣声是一串哨音，音色接近红耳鹎，但唱得更急促。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "在中国主要见于南方，福建、广东、江西、广西、云南等省都有分布。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "常在森林、竹林和开阔乡间活动；在香港偏爱旱地农田和受火烧过的灌丛。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：白喉红臀鹎",
+          "url": "https://zh.wikipedia.org/zh-cn/%E7%99%BD%E5%96%89%E7%BA%A2%E8%87%80%E9%B9%8E",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Sooty-headed bulbul",
+          "url": "https://en.wikipedia.org/wiki/Sooty-headed_bulbul",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "phasianus-colchicus",
@@ -4586,7 +6599,53 @@
         "month": 3,
         "modelConfidence": 0.95
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "雄鸟体形大、尾巴极长，头部深绿，脸上有红色肉垂，不少个体带白色颈环。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "雌鸟体形较小，全身是带杂斑的棕褐色，不如雄鸟艳丽。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "受惊时会猛然飞起，翅膀呼呼作响，并发出“kok kok kok”的叫声报警。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "除西藏羌塘高原和海南外，中国各地都有自然分布，可见于农田附近的丘陵和灌丛。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "它能飞但更爱奔跑，只在地上觅食，晚上会飞上树过夜。",
+          "sourceIds": [
+            0
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：环颈雉",
+          "url": "https://zh.wikipedia.org/zh-cn/%E7%8E%AF%E9%A2%88%E9%9B%89",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Common pheasant",
+          "url": "https://en.wikipedia.org/wiki/Common_pheasant",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "dendrocopos-major",
@@ -4698,7 +6757,56 @@
         "month": 2,
         "modelConfidence": 0.88
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "黑白花纹的中型啄木鸟，肩上有大块白斑，下腹和尾下是鲜红色。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "雄鸟后枕有一块红斑，雌鸟没有，这是区分雌雄的要点。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "叫声是尖利短促的“kik”，受惊时连成木质般的嘎嘎颤音。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "它用嘴快速敲击枯树“打鼓”，用来联络配偶、宣示领地，声音能传很远。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "中国大部分地区都能见到（西藏没有），常年栖息在各类林地和公园。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：大斑啄木鸟",
+          "url": "https://zh.wikipedia.org/zh-cn/%E5%A4%A7%E6%96%91%E5%95%84%E6%9C%A8%E9%B8%9F",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Great spotted woodpecker",
+          "url": "https://en.wikipedia.org/wiki/Great_spotted_woodpecker",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "phylloscopus-proregulus",
@@ -4810,7 +6918,48 @@
         "month": 3,
         "modelConfidence": 0.88
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "头大尾短，是古北界体形最小的柳莺之一，上体绿、下体白，腰部柠檬黄。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "翅上有两道淡黄色翼带，还有黄色眉纹和头顶中央的一道黄纹。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "鸣唱响亮持久，以哨音为主，夹杂似金丝雀的音节和颤音；叫声是柔和的“dju-ee”。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "在中国东北的山地针叶林繁殖，冬季主要到中国南方越冬。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "几乎一刻不停地在枝叶间移动，常短暂悬停在空中啄食小虫。",
+          "sourceIds": [
+            0
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：黄腰柳莺",
+          "url": "https://zh.wikipedia.org/zh-cn/%E9%BB%84%E8%85%B0%E6%9F%B3%E8%8E%BA",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "corvus-macrorhynchos",
@@ -4922,7 +7071,60 @@
         "month": 4,
         "modelConfidence": 0.86
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "雀形目里体形最大的鸟之一，通体黑色，羽毛带蓝紫色金属光泽。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "嘴特别粗厚、上缘弯曲，额头明显隆起，可借此与小嘴乌鸦区分。",
+          "sourceIds": [
+            0,
+            2
+          ]
+        },
+        {
+          "text": "常见叫声是响亮的“caa-haa-caa”，比家鸦更低沉，有些叫声像啄木鸟敲木。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "在中国分布很广，山区平原都有，近年在城市公园的高大树木上十分常见。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "杂食，吃腐肉、垃圾和昆虫，还常结伙围攻驱赶猛禽。",
+          "sourceIds": [
+            0,
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：大嘴乌鸦",
+          "url": "https://zh.wikipedia.org/zh-cn/%E5%A4%A7%E5%98%B4%E4%B9%8C%E9%B8%A6",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Large-billed crow",
+          "url": "https://en.wikipedia.org/wiki/Large-billed_crow",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Large-billed Crow",
+          "url": "https://ebird.org/species/labcro1"
+        }
+      ]
+    }
   },
   {
     "id": "yungipicus-canicapillus",
@@ -5012,7 +7214,56 @@
         "month": 12,
         "modelConfidence": 0.73
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "体长14–16厘米的小型深色啄木鸟，背部黑白横斑，下体有深色纵纹。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "头顶深灰，有黑色贯眼纹和宽白眉；雄鸟后颈有很小的红斑，野外常看不见。",
+          "sourceIds": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "text": "最常听到的是微弱的“wik”声，以及一串略显急躁、逐渐下降的颤音。",
+          "sourceIds": [
+            2
+          ]
+        },
+        {
+          "text": "分布从喜马拉雅和中国东北一直到东南亚，见于混交落叶林和园林。",
+          "sourceIds": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：星头啄木鸟",
+          "url": "https://zh.wikipedia.org/zh-cn/%E6%98%9F%E5%A4%B4%E5%95%84%E6%9C%A8%E9%B8%9F",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Grey-capped pygmy woodpecker",
+          "url": "https://en.wikipedia.org/wiki/Grey-capped_pygmy_woodpecker",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Gray-capped Pygmy Woodpecker",
+          "url": "https://ebird.org/species/gycwoo1"
+        }
+      ]
+    }
   },
   {
     "id": "lanius-cristatus",
@@ -5116,7 +7367,63 @@
         "month": 7,
         "modelConfidence": 0.82
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "中等体形的伯劳，上体棕褐，尾巴圆，眼部有黑色“强盗面具”和白色眉纹。",
+          "sourceIds": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "text": "常听到干涩的“ch-ch-ch”叫声；鸣唱反复，常混入模仿其他鸟的声音。",
+          "sourceIds": [
+            0,
+            2
+          ]
+        },
+        {
+          "text": "在温带亚洲繁殖、到热带亚洲越冬；中国从黑龙江到海南的多数省份都有分布。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "爱停在灌丛顶端守望，发现猎物便俯冲到地面捕捉。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "和其他伯劳一样，会把捉到的猎物穿挂在尖刺上。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：红尾伯劳",
+          "url": "https://zh.wikipedia.org/zh-cn/%E7%BA%A2%E5%B0%BE%E4%BC%AF%E5%8A%B3",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Brown shrike",
+          "url": "https://en.wikipedia.org/wiki/Brown_shrike",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Brown Shrike",
+          "url": "https://ebird.org/species/brnshr"
+        }
+      ]
+    }
   },
   {
     "id": "orthotomus-sutorius",
@@ -5228,7 +7535,61 @@
         "month": 3,
         "modelConfidence": 0.94
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "体长约11厘米，尾巴约占一半且常翘起；背部橄榄绿，头顶红褐色。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "叫声响亮，反复发出“tuui-tuui”或“whee-whee”，在人居附近很常听到。",
+          "sourceIds": [
+            1,
+            2
+          ]
+        },
+        {
+          "text": "生性怕人，多藏身枝叶间，往往是先听到叫声才发现它。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "会在大叶子边缘穿孔，用丝线把叶片“缝”成筒状做巢，因此得名。",
+          "sourceIds": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "text": "广布于热带和亚热带亚洲，是城市园林中常见的留鸟。",
+          "sourceIds": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：长尾缝叶莺",
+          "url": "https://zh.wikipedia.org/zh-cn/%E9%95%BF%E5%B0%BE%E7%BC%9D%E5%8F%B6%E8%8E%BA",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Common tailorbird",
+          "url": "https://en.wikipedia.org/wiki/Common_tailorbird",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Common Tailorbird",
+          "url": "https://ebird.org/species/comtai1"
+        }
+      ]
+    }
   },
   {
     "id": "periparus-venustulus",
@@ -5340,7 +7701,58 @@
         "month": 6,
         "modelConfidence": 0.87
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "小巧的山雀，雄鸟头部亮黑，脸颊和后颈白色，腹部鲜黄。",
+          "sourceIds": [
+            2
+          ]
+        },
+        {
+          "text": "雌鸟头顶灰色、喉部白色，腹部的黄色较暗淡。",
+          "sourceIds": [
+            2
+          ]
+        },
+        {
+          "text": "中国特有鸟，多栖于海拔500–2000米的山地林中，冬季也下到平原。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "雄鸟领域性很强，却能容忍熟悉的邻居，这被称为“亲敌效应”。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "在东部越冬区时多时少，某年很常见，下一年可能完全不见。",
+          "sourceIds": [
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：黄腹山雀",
+          "url": "https://zh.wikipedia.org/zh-cn/%E9%BB%84%E8%85%B9%E5%B1%B1%E9%9B%80",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Yellow-bellied tit",
+          "url": "https://en.wikipedia.org/wiki/Yellow-bellied_tit",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Yellow-bellied Tit",
+          "url": "https://ebird.org/species/yebtit4"
+        }
+      ]
+    }
   },
   {
     "id": "schoeniclus-elegans",
@@ -5454,7 +7866,61 @@
         "modelConfidence": 0.89
       }
     ],
-    "nameNote": "BirdNET 标签里写作 Emberiza elegans（旧名或同义名）。"
+    "nameNote": "BirdNET 标签里写作 Emberiza elegans（旧名或同义名）。",
+    "intro": {
+      "sentences": [
+        {
+          "text": "体长约15厘米的鹀，头顶有一簇高高翘起的羽冠，这在鹀类中并不多见。",
+          "sourceIds": [
+            0,
+            2
+          ]
+        },
+        {
+          "text": "雄鸟羽冠、脸罩和胸斑黑色，喉与眉纹亮黄；雌鸟色淡，没有胸斑。",
+          "sourceIds": [
+            0,
+            2
+          ]
+        },
+        {
+          "text": "春天雄鸟一到繁殖地，就飞上高树顶端鸣唱，宣示自己的地盘。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "在中国北起东北、南到广东东部都有分布，西南的四川盆地和云贵高原另有一个亚种。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "常结小群在阔叶林、灌丛和草甸活动，多在地面觅食植物种子。",
+          "sourceIds": [
+            0,
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：黄喉鹀",
+          "url": "https://zh.wikipedia.org/zh-cn/%E9%BB%84%E5%96%89%E9%B9%80",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Yellow-throated bunting",
+          "url": "https://en.wikipedia.org/wiki/Yellow-throated_bunting",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Yellow-throated Bunting",
+          "url": "https://ebird.org/species/yetbun1"
+        }
+      ]
+    }
   },
   {
     "id": "ixos-mcclellandii",
@@ -5558,7 +8024,52 @@
         "month": 11,
         "modelConfidence": 0.88
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "通体橄榄绿的鹎，头上有羽冠，喉部灰色带纵纹，下体颜色较浅。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "成群飞过头顶时很吵，叫声尖利、重复而带回音，像“zyi-zya”或“zya-zya”。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "鸣唱是把这类叫声音节长时间地反复串在一起。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "分布于印度次大陆、中国南方经中南半岛至马来半岛，栖于海拔800–2590米的常绿阔叶林。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "人如其名，常出现在山地森林的较高处。",
+          "sourceIds": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia: Mountain bulbul",
+          "url": "https://en.wikipedia.org/wiki/Mountain_bulbul",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Mountain Bulbul",
+          "url": "https://ebird.org/species/moubul2"
+        }
+      ]
+    }
   },
   {
     "id": "hemixos-castanonotus",
@@ -5670,7 +8181,52 @@
         "month": 7,
         "modelConfidence": 0.92
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "背部栗褐色、下体白色，头顶和翅膀偏黑，胸部略带灰色。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "鸣唱是很有特色的三个音，最后一个是柔和沙哑的哨音；叫声有叽喳和嘎嘎声。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "主要分布在中国南方各省和越南北部，多在亚热带低地森林的树冠层活动。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "常结成小群或中等大小的群，有时与其他鸟混群，也会到公园和农田。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "以果实为主食，也吃一些无脊椎动物。",
+          "sourceIds": [
+            0
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia: Chestnut bulbul",
+          "url": "https://en.wikipedia.org/wiki/Chestnut_bulbul",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Chestnut Bulbul",
+          "url": "https://ebird.org/species/chebul1"
+        }
+      ]
+    }
   },
   {
     "id": "turdus-hortulorum",
@@ -5782,7 +8338,55 @@
         "month": 5,
         "modelConfidence": 0.67
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "体长20–23厘米的鸫，雄鸟背部和胸部石板灰色，两胁橙红色。",
+          "sourceIds": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "text": "雌鸟背部偏灰或偏褐，胸前有深色斑点。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "在中国东北繁殖，冬季主要到长江以南越冬，在城市公园也能见到。",
+          "sourceIds": [
+            1,
+            2
+          ]
+        },
+        {
+          "text": "常单独或成对在荫蔽的林下翻找食物，动静很大，往往不太怕人。",
+          "sourceIds": [
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：灰背鸫",
+          "url": "https://zh.wikipedia.org/zh-cn/%E7%81%B0%E8%83%8C%E9%B8%AB",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Grey-backed thrush",
+          "url": "https://en.wikipedia.org/wiki/Grey-backed_thrush",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Gray-backed Thrush",
+          "url": "https://ebird.org/species/gybthr1"
+        }
+      ]
+    }
   },
   {
     "id": "aethopyga-christinae",
@@ -5894,7 +8498,58 @@
         "month": 11,
         "modelConfidence": 0.94
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "小巧的太阳鸟，嘴细而下弯；雄鸟背部绿色，喉和胸紫色，只有雄鸟尾巴分叉。",
+          "sourceIds": [
+            1,
+            2
+          ]
+        },
+        {
+          "text": "雌鸟颜色较暗，上体偏绿，下体淡橄榄黄色。",
+          "sourceIds": [
+            2
+          ]
+        },
+        {
+          "text": "常发出轻柔而频繁的“zwink-zwink”声，也有带金属感的颤音。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "在中国见于华南和西南多省，多在中低山丘陵的溪谷阔叶林和村旁树丛。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "常在花丛间觅食，也从叶片上啄取小虫，并不时在空中悬停。",
+          "sourceIds": [
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：叉尾太阳鸟",
+          "url": "https://zh.wikipedia.org/zh-cn/%E5%8F%89%E5%B0%BE%E5%A4%AA%E9%98%B3%E9%B8%9F",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Fork-tailed sunbird",
+          "url": "https://en.wikipedia.org/wiki/Fork-tailed_sunbird",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Fork-tailed Sunbird",
+          "url": "https://ebird.org/species/fotsun1"
+        }
+      ]
+    }
   },
   {
     "id": "dendrocitta-formosae",
@@ -6007,7 +8662,65 @@
         "modelConfidence": 0.95
       }
     ],
-    "nameNote": "插图依据的是喜马拉雅地区的标本（当时题名 Pica ginensis），与华东的亚种同属本种。"
+    "nameNote": "插图依据的是喜马拉雅地区的标本（当时题名 Pica ginensis），与华东的亚种同属本种。",
+    "intro": {
+      "sentences": [
+        {
+          "text": "长尾巴的中型鸦科鸟，体长36–40厘米，脸和喉黑色，背部棕色，头颈灰色。",
+          "sourceIds": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "text": "黑色翅膀上有明显的白斑，飞行时尤其醒目；尾下覆羽棕红色。",
+          "sourceIds": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "text": "叫声嘈杂多变，有刺耳的“k-r-r-r-r”，也会吹出悦耳的哨音。",
+          "sourceIds": [
+            0,
+            2
+          ]
+        },
+        {
+          "text": "在中国东南部多见于海拔400–1200米的林地，也到农田和村落附近。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "常成对或成群活动，有时与白喉噪鹛等鸟组成混合鸟群。",
+          "sourceIds": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：灰树鹊",
+          "url": "https://zh.wikipedia.org/zh-cn/%E7%81%B0%E6%A0%91%E9%B9%8A",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Grey treepie",
+          "url": "https://en.wikipedia.org/wiki/Grey_treepie",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Gray Treepie",
+          "url": "https://ebird.org/species/grytre1"
+        }
+      ]
+    }
   },
   {
     "id": "amaurornis-phoenicurus",
@@ -6119,7 +8832,61 @@
         "month": 7,
         "modelConfidence": 0.88
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "体长约32厘米的秧鸡，上体深灰，脸、颈和胸纯白，尾下红褐色。",
+          "sourceIds": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "text": "清晨和黄昏特别吵，会大声重复“苦啊、苦啊”般的叫声。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "鸣声变化很大，由呼呼、咕噜或嘶哑的音节单调重复，常站在显眼处叫。",
+          "sourceIds": [
+            2
+          ]
+        },
+        {
+          "text": "留居在中国南部等地，常在沼泽、池塘、水沟和河边活动，也到公园和农田。",
+          "sourceIds": [
+            0,
+            2
+          ]
+        },
+        {
+          "text": "比多数秧鸡大胆，常翘着尾巴在开阔水边慢步，甚至出现在公路旁的水沟。",
+          "sourceIds": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：白胸苦恶鸟",
+          "url": "https://zh.wikipedia.org/zh-cn/%E7%99%BD%E8%83%B8%E8%8B%A6%E6%81%B6%E9%B8%9F",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: White-breasted waterhen",
+          "url": "https://en.wikipedia.org/wiki/White-breasted_waterhen",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: White-breasted Waterhen",
+          "url": "https://ebird.org/species/whbwat1"
+        }
+      ]
+    }
   },
   {
     "id": "myophonus-caeruleus",
@@ -6212,7 +8979,56 @@
         "month": 10,
         "modelConfidence": 0.53
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "鹟科中体形最大的鸟，全身深紫蓝色，羽尖带细小的亮斑，嘴黑色。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "以黎明和黄昏响亮、像人吹口哨的鸣声闻名，叫声能盖过湍急的水声。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "鸣唱绵长空灵，也以哨音为主；报警时发出尖厉的“kree”。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "在中国中部和东部繁殖，常见于山林中荫蔽的溪流边。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "常站在水边岩石上展开尾巴，有时在山间小路上觅食，不太怕人。",
+          "sourceIds": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Wikipedia: Chinese whistling thrush",
+          "url": "https://en.wikipedia.org/wiki/Chinese_whistling_thrush",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Chinese Whistling-Thrush",
+          "url": "https://ebird.org/species/bluwht1"
+        }
+      ]
+    }
   },
   {
     "id": "leiothrix-lutea",
@@ -6324,7 +9140,55 @@
         "month": 8,
         "modelConfidence": 0.91
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "体态圆胖、色彩鲜艳的小鸟，嘴鲜红，喉黄色，胸部橙黄，背部暗橄榄绿。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "雌鸟颜色淡得多，翅上没有红斑。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "鸣唱由一段段悦耳却略不连贯的短句组成；叫声有粗哑的责骂声和反复的“peter-peter”。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "原产中国南部和喜马拉雅地区，在中国西起西藏东部、东到东南沿海都有分布。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "性格隐秘，多在林下浓密的灌丛中活动；非繁殖期常结成小群。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：红嘴相思鸟",
+          "url": "https://zh.wikipedia.org/zh-cn/%E7%BA%A2%E5%98%B4%E7%9B%B8%E6%80%9D%E9%B8%9F",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Red-billed Leiothrix",
+          "url": "https://ebird.org/species/reblei"
+        }
+      ]
+    }
   },
   {
     "id": "phylloscopus-inornatus",
@@ -6436,7 +9300,65 @@
         "month": 4,
         "modelConfidence": 0.92
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "体长9.5–11厘米的小柳莺，上体绿、下体白，有长长的黄色眉纹和两道淡色翼带。",
+          "sourceIds": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "text": "叫声尖锐，常为双音节的“tseeweest”，以它的体形来说格外响亮。",
+          "sourceIds": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "text": "鸣唱是一连串高亢的哨音。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "在中国东北等地繁殖，冬季到华南、台湾至东南亚越冬。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "几乎一刻不停地在树上移动，有时悬停在叶尖啄食小虫。",
+          "sourceIds": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：黄眉柳莺",
+          "url": "https://zh.wikipedia.org/zh-cn/%E9%BB%84%E7%9C%89%E6%9F%B3%E8%8E%BA",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Yellow-browed warbler",
+          "url": "https://en.wikipedia.org/wiki/Yellow-browed_warbler",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Yellow-browed Warbler",
+          "url": "https://ebird.org/species/yebwar3"
+        }
+      ]
+    }
   },
   {
     "id": "garrulax-canorus",
@@ -6540,7 +9462,61 @@
         "month": 3,
         "modelConfidence": 0.8
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "体长21–24厘米，全身棕褐色，白色眼圈向后延伸成眉纹，“画眉”之名由此而来。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "鸣唱洪亮婉转、富于变化，常由慢到快、越唱越高，还擅长模仿别的鸟。",
+          "sourceIds": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "text": "除了鸣唱，它的叫声是一种粗哑的哨音或嘎嘎声。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "留居于长江以南的华南、华东、华中和西南，多在海拔1800米以内的灌丛与林地。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "性情羞怯，常在枯叶间觅食；因长期被捕作笼鸟，如今已列为国家二级保护动物。",
+          "sourceIds": [
+            0
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：画眉",
+          "url": "https://zh.wikipedia.org/zh-cn/%E7%94%BB%E7%9C%89",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Chinese hwamei",
+          "url": "https://en.wikipedia.org/wiki/Chinese_hwamei",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Chinese Hwamei",
+          "url": "https://ebird.org/species/melthr"
+        }
+      ]
+    }
   },
   {
     "id": "picumnus-innominatus",
@@ -6652,7 +9628,55 @@
         "month": 4,
         "modelConfidence": 0.84
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "体重仅10–13克的迷你啄木鸟，背部橄榄绿，头侧有两道白纹。",
+          "sourceIds": [
+            1,
+            2
+          ]
+        },
+        {
+          "text": "下体乳白色，布满黑色斑点；雄鸟额头带橙褐色。",
+          "sourceIds": [
+            1,
+            2
+          ]
+        },
+        {
+          "text": "叫声是极尖细的“tsik tsik tsik”；以它的个头来说，敲木声相当响亮。",
+          "sourceIds": [
+            2
+          ]
+        },
+        {
+          "text": "见于东亚和东南亚（包括中国），常在海拔2500米以下有竹丛的森林里。",
+          "sourceIds": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：斑姬啄木鸟",
+          "url": "https://zh.wikipedia.org/zh-cn/%E6%96%91%E5%A7%AC%E5%95%84%E6%9C%A8%E9%B8%9F",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Speckled piculet",
+          "url": "https://en.wikipedia.org/wiki/Speckled_piculet",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Speckled Piculet",
+          "url": "https://ebird.org/species/spepic1"
+        }
+      ]
+    }
   },
   {
     "id": "pomatorhinus-ruficollis",
@@ -6756,7 +9780,53 @@
         "month": 11,
         "modelConfidence": 0.78
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "中等大小的钩嘴鹛，嘴亮黄色，颈部有锈红色斑块，翅膀和尾巴暖褐色。",
+          "sourceIds": [
+            2
+          ]
+        },
+        {
+          "text": "粗黑的贯眼纹与白色眉纹、白喉对比强烈，很好辨认。",
+          "sourceIds": [
+            2
+          ]
+        },
+        {
+          "text": "常结群在林子中下层窸窣穿行，边走边发出响亮的呼呼声和含糊的叫声。",
+          "sourceIds": [
+            2
+          ]
+        },
+        {
+          "text": "分布于中国、印度、越南等地，栖于森林和灌丛，也到公园，常与其他鸟混群。",
+          "sourceIds": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：棕颈钩嘴鹛",
+          "url": "https://zh.wikipedia.org/zh-cn/%E6%A3%95%E9%A2%88%E9%92%A9%E5%98%B4%E9%B9%9B",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Streak-breasted scimitar babbler",
+          "url": "https://en.wikipedia.org/wiki/Streak-breasted_scimitar_babbler",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Streak-breasted Scimitar-Babbler",
+          "url": "https://ebird.org/species/sbsbab3"
+        }
+      ]
+    }
   },
   {
     "id": "cuculus-canorus",
@@ -6868,7 +9938,57 @@
         "month": 5,
         "modelConfidence": 0.93
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "体长32–34厘米，身体灰色修长、尾巴长，腹部有横纹，飞行时很像雀鹰。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "雄鸟常在开阔处鸣叫“goo-ko”，一连10到20声；它的别名正是“布谷”。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "雌鸟的叫声则不同，是一种响亮的、冒泡般的声音。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "繁殖区横跨欧亚大陆，在中国北方和西南都有繁殖，冬季飞往非洲和南亚。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "著名的巢寄生鸟：把蛋产在别的鸟巢里，而且蛋的样子往往与寄主的蛋相似。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：大杜鹃",
+          "url": "https://zh.wikipedia.org/zh-cn/%E5%A4%A7%E6%9D%9C%E9%B9%83",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Common cuckoo",
+          "url": "https://en.wikipedia.org/wiki/Common_cuckoo",
+          "license": "CC BY-SA 4.0"
+        }
+      ]
+    }
   },
   {
     "id": "alcippe-hueti",
@@ -6972,7 +10092,51 @@
         "month": 11,
         "modelConfidence": 0.6
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "毛色朴素的小型雀鹛，身体褐色，喉白，灰色头上从嘴到后颈有一道黑纹。",
+          "sourceIds": [
+            2
+          ]
+        },
+        {
+          "text": "觅食时一刻不停地大声叽喳，是混合鸟群里的主要成员。",
+          "sourceIds": [
+            2
+          ]
+        },
+        {
+          "text": "中国东南部特有鸟，见于广东到安徽的山地森林，海南另有一个亚种。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "喜欢高大树木组成的茂密森林，主要吃无脊椎动物。",
+          "sourceIds": [
+            0
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：淡眉雀鹛",
+          "url": "https://zh.wikipedia.org/zh-cn/%E6%B7%A1%E7%9C%89%E9%9B%80%E9%B9%9B",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Huet's fulvetta",
+          "url": "https://en.wikipedia.org/wiki/Huet%27s_fulvetta",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Huet's Fulvetta",
+          "url": "https://ebird.org/species/gycful5"
+        }
+      ]
+    }
   },
   {
     "id": "psilopogon-virens",
@@ -7084,7 +10248,59 @@
         "month": 3,
         "modelConfidence": 0.95
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "拟啄木鸟中体形最大的一种，嘴粗大色浅，头色深，尾下覆羽红色。",
+          "sourceIds": [
+            1,
+            2
+          ]
+        },
+        {
+          "text": "鸣声是响亮的呼呼声，通常两音一组反复，往往只闻其声不见其鸟。",
+          "sourceIds": [
+            2
+          ]
+        },
+        {
+          "text": "也会发出类似海鸥的嘶哑尖叫，听起来像“karrrrr”。",
+          "sourceIds": [
+            2
+          ]
+        },
+        {
+          "text": "留居在喜马拉雅山区至东南亚的森林；最早被科学描述的标本采自中国。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "动作迟缓、生性怕人，多躲在茂密的树冠层，不易看清。",
+          "sourceIds": [
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：大拟啄木鸟",
+          "url": "https://zh.wikipedia.org/zh-cn/%E5%A4%A7%E6%8B%9F%E5%95%84%E6%9C%A8%E9%B8%9F",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Great barbet",
+          "url": "https://en.wikipedia.org/wiki/Great_barbet",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Great Barbet",
+          "url": "https://ebird.org/species/grebar1"
+        }
+      ]
+    }
   },
   {
     "id": "cyanoderma-ruficeps",
@@ -7196,7 +10412,53 @@
         "month": 5,
         "modelConfidence": 0.86
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "体长约12厘米的小鸟，头顶和后颈鲜棕红色，身体浅橄榄色。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "鸣唱是一串清亮、逐级下降的铃声般哨音；受惊时会发出带鼻音的叽喳。",
+          "sourceIds": [
+            2
+          ]
+        },
+        {
+          "text": "分布于东喜马拉雅至中国东部、台湾，住在灌丛或竹林茂密的森林里。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "常成对或结群在低矮的灌丛和竹丛中穿行，也常和别的鸟混群。",
+          "sourceIds": [
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：红头穗鹛",
+          "url": "https://zh.wikipedia.org/zh-cn/%E7%BA%A2%E5%A4%B4%E7%A9%97%E9%B9%9B",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Rufous-capped babbler",
+          "url": "https://en.wikipedia.org/wiki/Rufous-capped_babbler",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Rufous-capped Babbler",
+          "url": "https://ebird.org/species/rucbab1"
+        }
+      ]
+    }
   },
   {
     "id": "otus-sunia",
@@ -7309,7 +10571,65 @@
         "modelConfidence": 0.94
       }
     ],
-    "nameNote": "插图画的是印度的指名亚种；不是日本领角鸮或欧亚角鸮。"
+    "nameNote": "插图画的是印度的指名亚种；不是日本领角鸮或欧亚角鸮。",
+    "intro": {
+      "sentences": [
+        {
+          "text": "小型角鸮，眼睛黄色，耳羽簇短，常平贴着不竖起。",
+          "sourceIds": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "text": "有灰褐和棕红两种色型，也有介于两者之间的个体，雌雄长得相似。",
+          "sourceIds": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "text": "鸣声是重复的“tuk tok torok”，音色空洞，末尾两个音连得很快。",
+          "sourceIds": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "text": "广布于东亚和南亚，住在森林、园林和公园里，有些地方紧挨着人居。",
+          "sourceIds": [
+            0,
+            2
+          ]
+        },
+        {
+          "text": "受到打扰时，它会半闭着眼睛一动不动。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：红角鸮",
+          "url": "https://zh.wikipedia.org/zh-cn/%E7%BA%A2%E8%A7%92%E9%B8%AE",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Oriental scops owl",
+          "url": "https://en.wikipedia.org/wiki/Oriental_scops_owl",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Oriental Scops-Owl",
+          "url": "https://ebird.org/species/orsowl"
+        }
+      ]
+    }
   },
   {
     "id": "glaucidium-cuculoides",
@@ -7422,7 +10742,54 @@
         "modelConfidence": 0.52
       }
     ],
-    "nameNote": "插图画的是喜马拉雅的指名亚种；华南的亚种羽色略偏棕。"
+    "nameNote": "插图画的是喜马拉雅的指名亚种；华南的亚种羽色略偏棕。",
+    "intro": {
+      "sentences": [
+        {
+          "text": "体形圆胖的小型猫头鹰，头圆、没有耳羽簇，全身褐色，下体有褐色横纹。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "清晨常发出急促的咯咯声，像把装满水的瓶子倒过来时的声音。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "夜里鸣叫更多，是一长串柔和的呼呼声。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "白天也常停在电线等显眼处；循着小鸟围攻它的吵闹声，往往能找到它。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "栖息于各种林地，也进入大型公园；在香港是常见留鸟。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：斑头鸺鹠",
+          "url": "https://zh.wikipedia.org/zh-cn/%E6%96%91%E5%A4%B4%E9%B8%BA%E9%B9%A0",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Asian Barred Owlet",
+          "url": "https://ebird.org/species/asbowl1"
+        }
+      ]
+    }
   },
   {
     "id": "abroscopus-albogularis",
@@ -7526,7 +10893,60 @@
         "month": 5,
         "modelConfidence": 0.96
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "色彩亮丽的小莺，上体绿、下体白，脸部橙棕色，胸前有一道淡黄色带。",
+          "sourceIds": [
+            2
+          ]
+        },
+        {
+          "text": "头顶两侧有黑色侧冠纹，喉部有稀疏的黑色细纹。",
+          "sourceIds": [
+            2
+          ]
+        },
+        {
+          "text": "鸣唱是一串高而细的哨音；觅食时不断发出像蟋蟀一样的细碎叽喳。",
+          "sourceIds": [
+            2
+          ]
+        },
+        {
+          "text": "分布于中国（含台湾）及喜马拉雅至中南半岛，常躲在丘陵的茂密竹林里，多是先闻其声。",
+          "sourceIds": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "text": "常结群觅食，经常和柳莺等鸟组成混合鸟群。",
+          "sourceIds": [
+            0,
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：棕脸鹟莺",
+          "url": "https://zh.wikipedia.org/zh-cn/%E6%A3%95%E8%84%B8%E9%B9%9F%E8%8E%BA",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Rufous-faced warbler",
+          "url": "https://en.wikipedia.org/wiki/Rufous-faced_warbler",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Rufous-faced Warbler",
+          "url": "https://ebird.org/species/rufwar1"
+        }
+      ]
+    }
   },
   {
     "id": "prinia-flaviventris",
@@ -7630,7 +11050,58 @@
         "month": 3,
         "modelConfidence": 0.98
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "鹪莺里颜色较鲜艳的一种，上体深色、下体偏黄，喉部白色，有白眼圈。",
+          "sourceIds": [
+            2
+          ]
+        },
+        {
+          "text": "鸣唱很有特点：先是一个嗡嗡的起音，接着一串层层滚落的细碎颤音。",
+          "sourceIds": [
+            2
+          ]
+        },
+        {
+          "text": "分布于巴基斯坦、喜马拉雅南麓至东南亚，栖于低地的农田、湿地和草甸。",
+          "sourceIds": [
+            1,
+            2
+          ]
+        },
+        {
+          "text": "常单独或成对在低矮草丛中觅食，长尾巴不停地抽动。",
+          "sourceIds": [
+            2
+          ]
+        },
+        {
+          "text": "在台湾，鹪莺类俗称“望冬仔”，这个词也用来形容活泼好动的小孩。",
+          "sourceIds": [
+            0
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：黄腹鹪莺",
+          "url": "https://zh.wikipedia.org/zh-cn/%E9%BB%84%E8%85%B9%E9%B9%AA%E8%8E%BA",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Yellow-bellied prinia",
+          "url": "https://en.wikipedia.org/wiki/Yellow-bellied_prinia",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Yellow-bellied Prinia",
+          "url": "https://ebird.org/species/yebpri1"
+        }
+      ]
+    }
   },
   {
     "id": "oriolus-chinensis",
@@ -7742,7 +11213,62 @@
         "month": 6,
         "modelConfidence": 0.65
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "体长23–28厘米的黄鹂，全身金黄，翅膀和尾巴黑色，嘴粉红色。",
+          "sourceIds": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "text": "一道宽阔的黑纹穿过眼睛，向后延伸到后颈连成环状。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "歌声如流水般婉转，带着笛音，听起来类似“iwee wee wee-leeow”。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "夏季在中国东北等地繁殖，冬季南迁到东南亚和印度一带越冬。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "多在大树上层成对活动，飞行呈波浪状，巢像摇篮一样挂在枝梢间。",
+          "sourceIds": [
+            0,
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：黑枕黄鹂",
+          "url": "https://zh.wikipedia.org/zh-cn/%E9%BB%91%E6%9E%95%E9%BB%84%E9%B9%82",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Black-naped oriole",
+          "url": "https://en.wikipedia.org/wiki/Black-naped_oriole",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Black-naped Oriole",
+          "url": "https://ebird.org/species/blnori1"
+        }
+      ]
+    }
   },
   {
     "id": "centropus-sinensis",
@@ -7846,7 +11372,61 @@
         "month": 5,
         "modelConfidence": 0.86
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "体长约48厘米，像乌鸦和雉鸡的混合体：身体黑色，翅膀栗褐色，尾巴又长又重。",
+          "sourceIds": [
+            1,
+            2
+          ]
+        },
+        {
+          "text": "眼睛深红色，下体黑色并带紫色光泽。",
+          "sourceIds": [
+            1,
+            2
+          ]
+        },
+        {
+          "text": "叫声是一串低沉而有共鸣的“oop-oop-oop”，在许多地方被当作某种征兆。",
+          "sourceIds": [
+            1,
+            2
+          ]
+        },
+        {
+          "text": "在中国见于浙江、福建、两广、云南和海南等地，喜欢近水的灌丛和芦苇丛。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "不善飞行，常在植丛间攀爬或在地上行走，捕食昆虫及别的鸟的蛋和雏鸟。",
+          "sourceIds": [
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：褐翅鸦鹃",
+          "url": "https://zh.wikipedia.org/zh-cn/%E8%A4%90%E7%BF%85%E9%B8%A6%E9%B9%83",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Greater coucal",
+          "url": "https://en.wikipedia.org/wiki/Greater_coucal",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Greater Coucal",
+          "url": "https://ebird.org/species/grecou1"
+        }
+      ]
+    }
   },
   {
     "id": "pterorhinus-chinensis",
@@ -7958,7 +11538,59 @@
         "month": 3,
         "modelConfidence": 0.63
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "身形修长的灰色噪鹛，脸和喉部黑色，脸颊有白斑；海南亚种身体偏褐，没有白斑。",
+          "sourceIds": [
+            2
+          ]
+        },
+        {
+          "text": "歌声嘹亮婉转、音色丰富，还常把别种鸟的叫声巧妙地编进去。",
+          "sourceIds": [
+            2
+          ]
+        },
+        {
+          "text": "分布于中国南方（包括海南）和中南半岛大部，栖于低地到山地的森林。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "常成对或结小群在地面翻动落叶枯枝找虫吃，动静很大。",
+          "sourceIds": [
+            2
+          ]
+        },
+        {
+          "text": "作为笼鸟很受欢迎，部分地区因此减少甚至消失；香港的种群被认为源自放生笼鸟。",
+          "sourceIds": [
+            1,
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：黑喉噪鹛",
+          "url": "https://zh.wikipedia.org/zh-cn/%E9%BB%91%E5%96%89%E5%99%AA%E9%B9%9B",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Black-throated laughingthrush",
+          "url": "https://en.wikipedia.org/wiki/Black-throated_laughingthrush",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Black-throated Laughingthrush",
+          "url": "https://ebird.org/species/bltlau1"
+        }
+      ]
+    }
   },
   {
     "id": "horornis-fortipes",
@@ -8062,7 +11694,55 @@
         "month": 5,
         "modelConfidence": 0.87
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "体长11–12.5厘米的小型树莺，全身棕褐，有细长的淡色眉纹和暗褐色贯眼纹。",
+          "sourceIds": [
+            0,
+            2
+          ]
+        },
+        {
+          "text": "鸣唱很好认：先是一声拖长的哨音，紧接着一串清脆短促的音符。",
+          "sourceIds": [
+            0,
+            2
+          ]
+        },
+        {
+          "text": "繁殖季常常鸣唱，却总躲在稠密灌丛里，很难看见。",
+          "sourceIds": [
+            0,
+            2
+          ]
+        },
+        {
+          "text": "在中国广布于华南、华中、西南和台湾等地，冬季下到低处，出没于公园、农田和村庄一带。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：强脚树莺",
+          "url": "https://zh.wikipedia.org/zh-cn/%E5%BC%BA%E8%84%9A%E6%A0%91%E8%8E%BA",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Brown-flanked bush warbler",
+          "url": "https://en.wikipedia.org/wiki/Brown-flanked_bush_warbler",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Brownish-flanked Bush Warbler",
+          "url": "https://ebird.org/species/bfbwar1"
+        }
+      ]
+    }
   },
   {
     "id": "caprimulgus-jotaka",
@@ -8174,7 +11854,61 @@
         "month": 4,
         "modelConfidence": 0.95
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "中型夜鹰，头大眼大、尾长、嘴弱、腿短，全身是银灰与褐色交织的细密斑纹。",
+          "sourceIds": [
+            1,
+            2
+          ]
+        },
+        {
+          "text": "鸣声是一串空洞的“byuck”音，每串2–4秒，短暂停顿后反复，像动画里的激光枪。",
+          "sourceIds": [
+            1,
+            2
+          ]
+        },
+        {
+          "text": "这种鸣声是把它与林夜鹰分为两个物种的决定性证据。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "在中国等东亚地区繁殖，多数会迁徙，冬季南下到中南半岛直至爪哇。",
+          "sourceIds": [
+            1
+          ]
+        },
+        {
+          "text": "白天在地面或树上栖息，晨昏时活动，主要吃无脊椎动物。",
+          "sourceIds": [
+            0,
+            1,
+            2
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：普通夜鹰",
+          "url": "https://zh.wikipedia.org/zh-cn/%E6%99%AE%E9%80%9A%E5%A4%9C%E9%B9%B0",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Grey nightjar",
+          "url": "https://en.wikipedia.org/wiki/Grey_nightjar",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Gray Nightjar",
+          "url": "https://ebird.org/species/grynig1"
+        }
+      ]
+    }
   },
   {
     "id": "dicaeum-ignipectus",
@@ -8286,7 +12020,63 @@
         "month": 2,
         "modelConfidence": 0.97
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "体长不到7厘米，在啄花鸟中属最小的一类；雄鸟上体蓝黑，胸前一块鲜红斑。",
+          "sourceIds": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "text": "雄鸟红斑下有一道黑纹沿腹部中央延伸；雌鸟上体橄榄色，朴素得多。",
+          "sourceIds": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "text": "叫声尖细，常被比作剪刀剪东西的声音，还有短促的“tsit”。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "鸣唱是高而细、上下起伏的“tsee’ip, tsee’ip”。",
+          "sourceIds": [
+            2
+          ]
+        },
+        {
+          "text": "大多生活在海拔1000米以上的山林，在中国冬季可能下到较低处；常停在树梢的槲寄生上。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：红胸啄花鸟",
+          "url": "https://zh.wikipedia.org/zh-cn/%E7%BA%A2%E8%83%B8%E5%95%84%E8%8A%B1%E9%B8%9F",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Fire-breasted flowerpecker",
+          "url": "https://en.wikipedia.org/wiki/Fire-breasted_flowerpecker",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Fire-breasted Flowerpecker",
+          "url": "https://ebird.org/species/fibflo1"
+        }
+      ]
+    }
   },
   {
     "id": "psilopogon-faber",
@@ -8398,7 +12188,60 @@
         "month": 6,
         "modelConfidence": 0.91
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "体长20–25厘米，身体绿色，头顶黑、枕部红，耳部蓝色，喉部黄色。",
+          "sourceIds": [
+            0,
+            2
+          ]
+        },
+        {
+          "text": "叫声响亮、急促而单调，由一连串“啯”音组成，常常只闻其声不见其鸟。",
+          "sourceIds": [
+            0,
+            2
+          ]
+        },
+        {
+          "text": "海南人旧称它“打铁”，形容叫声像铁匠打铁；学名faber在拉丁语中意为铁匠。",
+          "sourceIds": [
+            0
+          ]
+        },
+        {
+          "text": "中国南方特有鸟，分布于长江以南，栖于海拔100–2000米的阔叶林及林缘。",
+          "sourceIds": [
+            0,
+            1
+          ]
+        },
+        {
+          "text": "近年在越来越靠北的地方被发现，2019年首次出现在长江以北的重庆缙云山。",
+          "sourceIds": [
+            0
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：黑眉拟啄木鸟",
+          "url": "https://zh.wikipedia.org/zh-cn/%E9%BB%91%E7%9C%89%E6%8B%9F%E5%95%84%E6%9C%A8%E9%B8%9F",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Chinese barbet",
+          "url": "https://en.wikipedia.org/wiki/Chinese_barbet",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Chinese Barbet",
+          "url": "https://ebird.org/species/chibar1"
+        }
+      ]
+    }
   },
   {
     "id": "erythrogenys-swinhoei",
@@ -8502,6 +12345,52 @@
         "month": 6,
         "modelConfidence": 0.5
       }
-    ]
+    ],
+    "intro": {
+      "sentences": [
+        {
+          "text": "体形较大的钩嘴鹛，上体是均匀的暖橙褐色，下体白色，喉和胸有少量黑色纵纹和斑点。",
+          "sourceIds": [
+            2
+          ]
+        },
+        {
+          "text": "生性害羞，常藏在浓密灌丛里，靠柔和的两音节“呼—呼”声暴露行踪。",
+          "sourceIds": [
+            2
+          ]
+        },
+        {
+          "text": "中国特有鸟，见于南方，常年留居在山地森林和灌丛中。",
+          "sourceIds": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "text": "主要以地面上的无脊椎动物为食。",
+          "sourceIds": [
+            0
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "维基百科：华南斑胸钩嘴鹛",
+          "url": "https://zh.wikipedia.org/zh-cn/%E5%8D%8E%E5%8D%97%E6%96%91%E8%83%B8%E9%92%A9%E5%98%B4%E9%B9%9B",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "Wikipedia: Grey-sided scimitar babbler",
+          "url": "https://en.wikipedia.org/wiki/Grey-sided_scimitar_babbler",
+          "license": "CC BY-SA 4.0"
+        },
+        {
+          "title": "eBird: Gray-sided Scimitar-Babbler",
+          "url": "https://ebird.org/species/gysscb1"
+        }
+      ]
+    }
   }
 ]

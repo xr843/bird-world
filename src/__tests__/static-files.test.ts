@@ -28,12 +28,17 @@ describe('index.html', () => {
 describe('_headers', () => {
   const h = read('public/_headers')
   const csp = /Content-Security-Policy:\s*(.+)/.exec(h)![1]
-  it('script-src 只允许同源', () => {
-    expect(/script-src ([^;]+)/.exec(csp)![1].trim()).toBe("'self'")
+  const directive = (name: string) => new RegExp(`${name} ([^;]+)`).exec(csp)![1].trim()
+  it('script-src 只允许同源 + Cloudflare Web Analytics 的脚本域', () => {
+    expect(directive('script-src')).toBe("'self' https://static.cloudflareinsights.com")
+    expect(csp).not.toMatch(/unsafe-eval/)
+    expect(directive('script-src')).not.toMatch(/unsafe-inline/)
   })
-  it('媒体与数据只走同源', () => {
-    expect(csp).toMatch(/media-src 'self'/)
-    expect(csp).toMatch(/connect-src 'self'/)
+  it('connect-src 只允许同源 + 统计上报域；媒体只走同源', () => {
+    expect(directive('connect-src')).toBe("'self' https://cloudflareinsights.com")
+    expect(directive('media-src')).toBe("'self'")
+    expect(directive('img-src')).toBe("'self' data:")
+    expect(directive('default-src')).toBe("'self'")
   })
 })
 

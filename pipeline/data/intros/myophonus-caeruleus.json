@@ -1,0 +1,49 @@
+{
+  "sentences": [
+    {
+      "text": "鹟科中体形最大的鸟，全身深紫蓝色，羽尖带细小的亮斑，嘴黑色。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "以黎明和黄昏响亮、像人吹口哨的鸣声闻名，叫声能盖过湍急的水声。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "鸣唱绵长空灵，也以哨音为主；报警时发出尖厉的“kree”。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "在中国中部和东部繁殖，常见于山林中荫蔽的溪流边。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "常站在水边岩石上展开尾巴，有时在山间小路上觅食，不太怕人。",
+      "sourceIds": [
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia: Chinese whistling thrush",
+      "url": "https://en.wikipedia.org/wiki/Chinese_whistling_thrush",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Chinese Whistling-Thrush",
+      "url": "https://ebird.org/species/bluwht1"
+    }
+  ]
+}

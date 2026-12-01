@@ -78,7 +78,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--pending", type=int, default=20, help="模拟复核多少条「待人工」记录")
     ap.add_argument("--spot", type=int, default=5, help="再抽查多少条「将自动放行」的记录")
-    ap.add_argument("--public", action="store_true", help="同时写 public/station/feed.json（名称含「演示」）")
+    ap.add_argument("--public", action="store_true", help="同时写 public/station/demo-feed.json（网站在电台还没推送真实数据时显示它）")
     a = ap.parse_args()
 
     sched = json.loads((STATION / "var" / "schedule.json").read_text(encoding="utf-8"))
@@ -118,7 +118,7 @@ def main() -> int:
         out = STATION / "demo" / "feed.json"
         exp = call("POST", "/api/export", {"path": str(out)})
         if a.public:
-            call("POST", "/api/export", {"path": str(STATION.parent / "public" / "station" / "feed.json")})
+            call("POST", "/api/export", {"path": str(STATION.parent / "public" / "station" / "demo-feed.json")})
         stats = call("GET", "/api/stats")
         call_all = call("GET", "/api/queue?view=all")
     finally:

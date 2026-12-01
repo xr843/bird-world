@@ -1,0 +1,51 @@
+{
+  "sentences": [
+    {
+      "text": "黑水鸡羽色以黑褐为主，体侧有一道白纹，尾下白色，双腿黄色。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "最醒目的是红色额甲和红嘴，嘴尖为黄色；幼鸟更偏褐，没有红额甲。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "叫声多是各种咕噜般含混的声音，受到威胁时会大声发出嘶嘶声。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "在中国，长江以南的种群大多是留鸟，北方种群冬季则会迁走。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "常在水边或水里找吃的，有时踩着睡莲叶走，或把身子扎进水中取食。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：黑水鸡",
+      "url": "https://zh.wikipedia.org/wiki/%E9%BB%91%E6%B0%B4%E9%B8%A1",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Common moorhen",
+      "url": "https://en.wikipedia.org/wiki/Common_moorhen",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

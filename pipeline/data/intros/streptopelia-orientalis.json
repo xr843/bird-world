@@ -1,0 +1,49 @@
+{
+  "sentences": [
+    {
+      "text": "山斑鸠是中等体型的鸠鸽类鸟，头、胸和腹部带红褐色调。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "背和翅膀棕褐色，羽毛中间颜色深，看上去像一片片鳞。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "脖子两侧各有一块黑白相间的条纹斑。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "叫声是四个音节的“her-her-oo-oo”，不同种群的叫法差别不小。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "在中国分布很广，北起黑龙江、新疆，南到西藏南部和海南。",
+      "sourceIds": [
+        0
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：山斑鸠",
+      "url": "https://zh.wikipedia.org/wiki/%E5%B1%B1%E6%96%91%E9%B8%A0",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Oriental turtle dove",
+      "url": "https://en.wikipedia.org/wiki/Oriental_turtle_dove",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

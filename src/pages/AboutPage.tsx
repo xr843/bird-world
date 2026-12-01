@@ -107,6 +107,9 @@ export function AboutPage({ source, species }: { source: SpeciesSource; species:
         方法、各物种明细与局限见 <Ext href={`${REPO}/blob/main/eval/README.md`}>eval/README.md</Ext>。
       </p>
 
+      <h2>隐私</h2>
+      <p>访问统计使用 Cloudflare Web Analytics，不使用 cookie、不收集个人信息。监测站公开的位置只到城市一级，不公开录音片段。</p>
+
       <h2>致谢</h2>
       <p>
         <Ext href="https://birdnet.cornell.edu/">BirdNET</Ext>（康奈尔鸟类学实验室与开姆尼茨工业大学）、

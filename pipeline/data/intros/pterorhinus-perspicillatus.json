@@ -1,0 +1,50 @@
+{
+  "sentences": [
+    {
+      "text": "体长约28厘米，额头和眼睛周围是黑色，像戴着面罩，身上大体灰褐色。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "叫声响亮刺耳，典型的是“piew”声，还夹杂各种叽叽喳喳的声音。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "分布在中国大陆、香港、澳门和越南等地。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "常几只结成一群喧闹，所以中文俗名叫“七姊妹”。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "喜欢在灌丛和竹林里翻找食物，也常出现在村落附近的树林。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：黑脸噪鹛",
+      "url": "https://zh.wikipedia.org/wiki/%E9%BB%91%E8%84%B8%E5%99%AA%E9%B9%9B",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Masked laughingthrush",
+      "url": "https://en.wikipedia.org/wiki/Masked_laughingthrush",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

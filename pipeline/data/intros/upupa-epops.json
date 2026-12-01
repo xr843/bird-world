@@ -1,0 +1,51 @@
+{
+  "sentences": [
+    {
+      "text": "戴胜羽色以肉桂色为主，翅膀黑白相间，头顶有可竖起的高冠，嘴细长而下弯。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "戴胜的叫声柔和，多为三声一组的“oop-oop-oop”，据说英文名Hoopoe即由此而来。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "戴胜在中国分布广泛，是大陆常见鸟类；分布区北部的种群会迁徙。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "常在光秃或草木稀少的地面上踱步，用长嘴探进土里搜寻昆虫和幼虫。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "孵卵的雌鸟和雏鸟会分泌带腐肉气味的液体涂在羽毛上，被认为能吓退天敌。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：戴胜",
+      "url": "https://zh.wikipedia.org/wiki/%E6%88%B4%E8%83%9C",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Common hoopoe",
+      "url": "https://en.wikipedia.org/wiki/Common_hoopoe",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

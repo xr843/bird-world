@@ -1,0 +1,48 @@
+{
+  "sentences": [
+    {
+      "text": "体态圆胖、色彩鲜艳的小鸟，嘴鲜红，喉黄色，胸部橙黄，背部暗橄榄绿。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "雌鸟颜色淡得多，翅上没有红斑。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "鸣唱由一段段悦耳却略不连贯的短句组成；叫声有粗哑的责骂声和反复的“peter-peter”。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "原产中国南部和喜马拉雅地区，在中国西起西藏东部、东到东南沿海都有分布。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "性格隐秘，多在林下浓密的灌丛中活动；非繁殖期常结成小群。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：红嘴相思鸟",
+      "url": "https://zh.wikipedia.org/zh-cn/%E7%BA%A2%E5%98%B4%E7%9B%B8%E6%80%9D%E9%B8%9F",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Red-billed Leiothrix",
+      "url": "https://ebird.org/species/reblei"
+    }
+  ]
+}

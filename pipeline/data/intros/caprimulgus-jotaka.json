@@ -1,0 +1,54 @@
+{
+  "sentences": [
+    {
+      "text": "中型夜鹰，头大眼大、尾长、嘴弱、腿短，全身是银灰与褐色交织的细密斑纹。",
+      "sourceIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "鸣声是一串空洞的“byuck”音，每串2–4秒，短暂停顿后反复，像动画里的激光枪。",
+      "sourceIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "这种鸣声是把它与林夜鹰分为两个物种的决定性证据。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "在中国等东亚地区繁殖，多数会迁徙，冬季南下到中南半岛直至爪哇。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "白天在地面或树上栖息，晨昏时活动，主要吃无脊椎动物。",
+      "sourceIds": [
+        0,
+        1,
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：普通夜鹰",
+      "url": "https://zh.wikipedia.org/zh-cn/%E6%99%AE%E9%80%9A%E5%A4%9C%E9%B9%B0",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Grey nightjar",
+      "url": "https://en.wikipedia.org/wiki/Grey_nightjar",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Gray Nightjar",
+      "url": "https://ebird.org/species/grynig1"
+    }
+  ]
+}

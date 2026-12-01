@@ -1,0 +1,52 @@
+{
+  "sentences": [
+    {
+      "text": "拟啄木鸟中体形最大的一种，嘴粗大色浅，头色深，尾下覆羽红色。",
+      "sourceIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "鸣声是响亮的呼呼声，通常两音一组反复，往往只闻其声不见其鸟。",
+      "sourceIds": [
+        2
+      ]
+    },
+    {
+      "text": "也会发出类似海鸥的嘶哑尖叫，听起来像“karrrrr”。",
+      "sourceIds": [
+        2
+      ]
+    },
+    {
+      "text": "留居在喜马拉雅山区至东南亚的森林；最早被科学描述的标本采自中国。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "动作迟缓、生性怕人，多躲在茂密的树冠层，不易看清。",
+      "sourceIds": [
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：大拟啄木鸟",
+      "url": "https://zh.wikipedia.org/zh-cn/%E5%A4%A7%E6%8B%9F%E5%95%84%E6%9C%A8%E9%B8%9F",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Great barbet",
+      "url": "https://en.wikipedia.org/wiki/Great_barbet",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Great Barbet",
+      "url": "https://ebird.org/species/grebar1"
+    }
+  ]
+}

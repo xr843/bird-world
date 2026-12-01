@@ -1,0 +1,55 @@
+{
+  "sentences": [
+    {
+      "text": "体长23–28厘米的黄鹂，全身金黄，翅膀和尾巴黑色，嘴粉红色。",
+      "sourceIds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "text": "一道宽阔的黑纹穿过眼睛，向后延伸到后颈连成环状。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "歌声如流水般婉转，带着笛音，听起来类似“iwee wee wee-leeow”。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "夏季在中国东北等地繁殖，冬季南迁到东南亚和印度一带越冬。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "多在大树上层成对活动，飞行呈波浪状，巢像摇篮一样挂在枝梢间。",
+      "sourceIds": [
+        0,
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：黑枕黄鹂",
+      "url": "https://zh.wikipedia.org/zh-cn/%E9%BB%91%E6%9E%95%E9%BB%84%E9%B9%82",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Black-naped oriole",
+      "url": "https://en.wikipedia.org/wiki/Black-naped_oriole",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Black-naped Oriole",
+      "url": "https://ebird.org/species/blnori1"
+    }
+  ]
+}

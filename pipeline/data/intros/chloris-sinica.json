@@ -1,0 +1,47 @@
+{
+  "sentences": [
+    {
+      "text": "金翅雀嘴粗壮、尾短而微分叉；黑褐色翅膀的基部有醒目的亮黄斑，“金翅”即指此处。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "金翅雀的叫声很有特点，是一串轻柔、连绵的“滴滴”声，音量不大却能传得很远。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "在中国见于东部各地，东北、华北、华中、华南都有，往西可到青海和云贵川一带。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "冬天常在平原的高大树冠中活动，在山区则多在低矮灌丛间穿行。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "因外形漂亮、鸣声婉转，金翅雀长期被捕作笼鸟，野外种群因此受到威胁。",
+      "sourceIds": [
+        0
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：金翅雀",
+      "url": "https://zh.wikipedia.org/wiki/%E9%87%91%E7%BF%85%E9%9B%80",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Oriental greenfinch",
+      "url": "https://en.wikipedia.org/wiki/Oriental_greenfinch",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

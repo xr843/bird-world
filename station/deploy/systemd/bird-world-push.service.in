@@ -1,0 +1,18 @@
+[Unit]
+Description=bird-world 导出公开数据并推到网站
+After=bird-world-reviewdesk.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=@USER@
+Group=@USER@
+WorkingDirectory=@APP@/station
+# 口令文件 /etc/bird-world/feed-token（root:@USER@ 0640）；push 不会把口令写进日志
+ExecStart=/usr/bin/python3 -m reviewdesk.cli -c @DATA@/reviewdesk/station.toml push
+TimeoutStartSec=5min
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=@DATA@/reviewdesk
+PrivateTmp=yes

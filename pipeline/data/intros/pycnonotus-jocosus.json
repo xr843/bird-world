@@ -1,0 +1,50 @@
+{
+  "sentences": [
+    {
+      "text": "红耳鹎头顶有高耸的黑色尖冠，眼后有红色斑块，脸颊白色，尾下也是红色。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "叫声响亮，常被记作尖利的“kink-a-joo”；鸣唱则像一阵数落人似的叽叽喳喳。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "往往先闻其声，早晨常站在树梢显眼处鸣叫。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "在中国，红耳鹎分布在西南、华南南部以及藏东南。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "红耳鹎主要吃果实和小昆虫，在山地森林和城市花园里都很常见。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：红耳鹎",
+      "url": "https://zh.wikipedia.org/wiki/%E7%BA%A2%E8%80%B3%E9%B9%8E",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Red-whiskered bulbul",
+      "url": "https://en.wikipedia.org/wiki/Red-whiskered_bulbul",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

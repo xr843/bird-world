@@ -1,0 +1,17 @@
+# Cloudflare Pages 项目配置（直接上传部署：npm run deploy）。
+#
+# 有 pages_build_output_dir 这一行，wrangler 才把本文件当 Pages 配置读；缺了它绑定会被静默忽略
+# （insect-world 实测过同一个坑）。
+#
+# compatibility_date：本机 wrangler 4.107 的运行时最高只支持到 2026-07-08，写更新的日期
+# `wrangler pages dev` 会起不来。
+name = "bird-world"
+compatibility_date = "2026-07-01"
+pages_build_output_dir = "dist"
+
+# 电台数据：监测站 POST /api/station/feed 写入，GET /station/feed.json 读出（见 src/edge/stationFeed.ts）。
+# 推送令牌 FEED_TOKEN 是 Pages 机密（面板/`wrangler pages secret put`），不写在这里；
+# 本地调试放在 .dev.vars（已 gitignore）。
+[[kv_namespaces]]
+binding = "STATION"
+id = "78aeca8a1a5c4e9098e0f1d98d60b5f6"

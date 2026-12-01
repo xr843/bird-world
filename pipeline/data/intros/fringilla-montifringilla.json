@@ -1,0 +1,51 @@
+{
+  "sentences": [
+    {
+      "text": "体长约16厘米，个头和外形都跟苍头燕雀差不多。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "繁殖期雄鸟很好认：黑色的头、橙色的胸和白色的腹部，腰也是白色。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "它是候鸟，在北方森林繁殖，冬天迁到中国、日本等地过冬。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "冬季常聚成大群，在欧洲一群可达成千上万甚至上百万只。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "冬天以种子为主食，到了夏天则主要吃昆虫。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：燕雀",
+      "url": "https://zh.wikipedia.org/wiki/%E7%87%95%E9%9B%80",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Brambling",
+      "url": "https://en.wikipedia.org/wiki/Brambling",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "sentences": [
+    {
+      "text": "普通翠鸟只有麻雀大小，头大尾短嘴长，上身蓝绿，下身橙色。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "背上有一道亮蓝色条带；雄鸟嘴全黑，雌鸟下嘴为橙红色。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "它不会唱歌，飞行时常发出尖锐短促的“唧”声，连叫两三次。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "常停在水面上方一两米处等待，发现猎物就俯冲入水捉小鱼。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "在不结冰的温暖地区是留鸟，中国东北等水面封冻地区的则会迁徙。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：普通翠鸟",
+      "url": "https://zh.wikipedia.org/wiki/%E6%99%AE%E9%80%9A%E7%BF%A0%E9%B8%9F",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Common kingfisher",
+      "url": "https://en.wikipedia.org/wiki/Common_kingfisher",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "sentences": [
+    {
+      "text": "黑白花纹的中型啄木鸟，肩上有大块白斑，下腹和尾下是鲜红色。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "雄鸟后枕有一块红斑，雌鸟没有，这是区分雌雄的要点。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "叫声是尖利短促的“kik”，受惊时连成木质般的嘎嘎颤音。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "它用嘴快速敲击枯树“打鼓”，用来联络配偶、宣示领地，声音能传很远。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "中国大部分地区都能见到（西藏没有），常年栖息在各类林地和公园。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：大斑啄木鸟",
+      "url": "https://zh.wikipedia.org/zh-cn/%E5%A4%A7%E6%96%91%E5%95%84%E6%9C%A8%E9%B8%9F",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Great spotted woodpecker",
+      "url": "https://en.wikipedia.org/wiki/Great_spotted_woodpecker",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

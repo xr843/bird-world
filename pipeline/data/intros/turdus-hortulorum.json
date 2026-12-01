@@ -1,0 +1,48 @@
+{
+  "sentences": [
+    {
+      "text": "体长20–23厘米的鸫，雄鸟背部和胸部石板灰色，两胁橙红色。",
+      "sourceIds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "text": "雌鸟背部偏灰或偏褐，胸前有深色斑点。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "在中国东北繁殖，冬季主要到长江以南越冬，在城市公园也能见到。",
+      "sourceIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "常单独或成对在荫蔽的林下翻找食物，动静很大，往往不太怕人。",
+      "sourceIds": [
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：灰背鸫",
+      "url": "https://zh.wikipedia.org/zh-cn/%E7%81%B0%E8%83%8C%E9%B8%AB",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Grey-backed thrush",
+      "url": "https://en.wikipedia.org/wiki/Grey-backed_thrush",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Gray-backed Thrush",
+      "url": "https://ebird.org/species/gybthr1"
+    }
+  ]
+}

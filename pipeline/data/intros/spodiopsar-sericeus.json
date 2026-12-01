@@ -1,0 +1,48 @@
+{
+  "sentences": [
+    {
+      "text": "丝光椋鸟是中等大小的椋鸟，体长21到24厘米，头部白色，嘴是红色的。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "雄鸟上体石板灰，翅和尾黑色，尾带金属绿光泽；雌鸟整体偏褐。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "在中国主要见于南方，范围从江苏、安徽、河南、陕西一线向南到海南、广东，向西到云南、四川。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "常在开阔平原、农田和树林间活动，在墙洞或树洞里筑巢。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "学名后半的sericeus来自中世纪拉丁语，意为“丝质的”。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：丝光椋鸟",
+      "url": "https://zh.wikipedia.org/wiki/%E4%B8%9D%E5%85%89%E6%A4%8B%E9%B8%9F",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Red-billed starling",
+      "url": "https://en.wikipedia.org/wiki/Red-billed_starling",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

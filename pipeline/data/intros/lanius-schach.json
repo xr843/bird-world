@@ -1,0 +1,51 @@
+{
+  "sentences": [
+    {
+      "text": "尾巴细长呈黑色，宽宽的黑眼罩一直连到前额，腰和体侧是棕红色。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "雌雄羽色一样，喜欢醒目地停在灌丛顶上或电线上。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "平时的叫声粗哑刺耳，有人形容像被蛇咬住的青蛙在尖叫。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "它还会模仿别的动物，比如布谷鸟、小狗和松鼠的声音。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "指名亚种分布在中国长江流域以南，一直到海南和台湾。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：棕背伯劳",
+      "url": "https://zh.wikipedia.org/wiki/%E6%A3%95%E8%83%8C%E4%BC%AF%E5%8A%B3",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Long-tailed shrike",
+      "url": "https://en.wikipedia.org/wiki/Long-tailed_shrike",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

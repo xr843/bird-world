@@ -1,0 +1,51 @@
+{
+  "sentences": [
+    {
+      "text": "身形纤细的小鸟，长尾巴几乎一刻不停地上下摆动，英文名“摇尾巴”即由此而来。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "叫声是一声尖锐的“chissick”。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "在欧亚大陆广泛繁殖，东亚的亚种体形稍长；亚洲的鸟冬季迁往印度和东南亚等地。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "喜欢开阔地，常在水边和人居附近活动，在城市里也会到停车场找食物。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "以昆虫等小型无脊椎动物为主食，其中最重要的是苍蝇。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：白鹡鸰",
+      "url": "https://zh.wikipedia.org/wiki/%E7%99%BD%E9%B9%A1%E9%B8%B0",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: White wagtail",
+      "url": "https://en.wikipedia.org/wiki/White_wagtail",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

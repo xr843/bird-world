@@ -4,6 +4,7 @@ import { formatInt } from '../lib/format'
 import { Link } from '../router'
 import { PlateCredit, PlateImage } from '../components/Plate'
 import { MonthChart } from '../components/MonthChart'
+import { Intro } from '../components/Intro'
 import { AI_CHECK_NOTE, RecordingItem } from '../components/RecordingItem'
 
 export function SpeciesPage({ species, monthIndex }: { species: Species; monthIndex: number }) {
@@ -66,6 +67,8 @@ export function SpeciesPage({ species, monthIndex }: { species: Species; monthIn
           </p>
         </div>
       </div>
+
+      {s.intro && s.intro.sentences.length > 0 ? <Intro intro={s.intro} speciesId={s.id} /> : null}
 
       <section className="sp__sec" aria-labelledby="sec-sound">
         <h2 id="sec-sound">鸣声</h2>

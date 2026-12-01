@@ -155,6 +155,10 @@ def build(limit: int | None = None) -> list[dict]:
                 f.unlink(missing_ok=True)
 
     species.sort(key=lambda s: -s["chinaObs"])
+    for sp in species:  # 介绍文字：data/intros/<id>.json，没有文件就不写 intro
+        intro = load_intro(sp["id"])
+        if intro:
+            sp["intro"] = intro
     write_outputs(species, cross_rows, fam_rows)
     return species
 
@@ -166,6 +170,25 @@ def _public(obj):
     if isinstance(obj, list):
         return [_public(v) for v in obj]
     return obj
+
+
+INTROS = PIPELINE / "data" / "intros"
+
+
+def load_intro(species_id: str) -> dict | None:
+    """读 data/intros/<id>.json（形状同 types.ts 的 Species.intro），只保留契约字段。"""
+    f = INTROS / f"{species_id}.json"
+    if not f.exists():
+        return None
+    d = json.loads(f.read_text(encoding="utf-8"))
+    sources = []
+    for src in d["sources"]:
+        x = {"title": src["title"], "url": src["url"]}
+        if src.get("license"):
+            x["license"] = src["license"]
+        sources.append(x)
+    return {"sentences": [{"text": t["text"], "sourceIds": list(t["sourceIds"])} for t in d["sentences"]],
+            "sources": sources}
 
 
 def write_outputs(species: list[dict], cross_rows: list[dict], fam_rows: list) -> None:

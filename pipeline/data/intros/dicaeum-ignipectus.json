@@ -1,0 +1,56 @@
+{
+  "sentences": [
+    {
+      "text": "体长不到7厘米，在啄花鸟中属最小的一类；雄鸟上体蓝黑，胸前一块鲜红斑。",
+      "sourceIds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "text": "雄鸟红斑下有一道黑纹沿腹部中央延伸；雌鸟上体橄榄色，朴素得多。",
+      "sourceIds": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "text": "叫声尖细，常被比作剪刀剪东西的声音，还有短促的“tsit”。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "鸣唱是高而细、上下起伏的“tsee’ip, tsee’ip”。",
+      "sourceIds": [
+        2
+      ]
+    },
+    {
+      "text": "大多生活在海拔1000米以上的山林，在中国冬季可能下到较低处；常停在树梢的槲寄生上。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：红胸啄花鸟",
+      "url": "https://zh.wikipedia.org/zh-cn/%E7%BA%A2%E8%83%B8%E5%95%84%E8%8A%B1%E9%B8%9F",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Fire-breasted flowerpecker",
+      "url": "https://en.wikipedia.org/wiki/Fire-breasted_flowerpecker",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Fire-breasted Flowerpecker",
+      "url": "https://ebird.org/species/fibflo1"
+    }
+  ]
+}

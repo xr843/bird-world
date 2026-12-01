@@ -1,0 +1,54 @@
+{
+  "sentences": [
+    {
+      "text": "体长约48厘米，像乌鸦和雉鸡的混合体：身体黑色，翅膀栗褐色，尾巴又长又重。",
+      "sourceIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "眼睛深红色，下体黑色并带紫色光泽。",
+      "sourceIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "叫声是一串低沉而有共鸣的“oop-oop-oop”，在许多地方被当作某种征兆。",
+      "sourceIds": [
+        1,
+        2
+      ]
+    },
+    {
+      "text": "在中国见于浙江、福建、两广、云南和海南等地，喜欢近水的灌丛和芦苇丛。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "不善飞行，常在植丛间攀爬或在地上行走，捕食昆虫及别的鸟的蛋和雏鸟。",
+      "sourceIds": [
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：褐翅鸦鹃",
+      "url": "https://zh.wikipedia.org/zh-cn/%E8%A4%90%E7%BF%85%E9%B8%A6%E9%B9%83",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Greater coucal",
+      "url": "https://en.wikipedia.org/wiki/Greater_coucal",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Greater Coucal",
+      "url": "https://ebird.org/species/grecou1"
+    }
+  ]
+}

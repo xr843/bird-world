@@ -4,7 +4,7 @@
 # 公开名称。库里有模拟复核数据时，名称必须含「演示」才允许导出（防止演示数据冒充真实记录）。
 name = "bird-world 电台"
 # 公开位置只到城市一级。不要写区、街道或经纬度。
-city = "上海"
+city = "示例市"
 since = "2026-11-29"
 # 识别模型的公开描述；复核台拉取数据时会用 BirdNET-Go 的已装模型信息覆盖它。
 model = "BirdNET+ v3.0（BirdNET-Go）+ 地理过滤"
@@ -40,3 +40,8 @@ max_detections = 500
 "Pica pica" = "Pica serica"
 # BirdNET+ v3.0 标签里没有远东山雀，华东的大山雀类一律标成 Parus cinereus
 "Parus cinereus" = "Parus minor"
+
+[push]
+# 把 feed.json 推到网站（reviewdesk push）。口令只放在文件里，不要写进本文件或仓库。
+endpoint = "https://bird-world.pages.dev/api/station/feed"
+# token_file = "/etc/bird-world/feed-token"   # 默认值；开发机上可用环境变量 BW_FEED_TOKEN_FILE 指定

@@ -10,7 +10,7 @@ from reviewdesk import feed, schema
 from reviewdesk.feed import FeedError, build_feed, write_feed
 
 TYPES_TS = STATION.parent / "src" / "data" / "types.ts"
-STATION_CFG = {"name": "测试演示站", "city": "上海", "since": "2026-11-29", "model": "BirdNET+ v3.0.1"}
+STATION_CFG = {"name": "测试演示站", "city": "示例市", "since": "2026-11-29", "model": "BirdNET+ v3.0.1"}
 
 
 def ts_fields(interface: str) -> dict[str, bool]:
@@ -105,12 +105,12 @@ def test_validator_catches_violations(con, rule):
     for bad in ({**f, "extra": 1},
                 {**f, "detections": [{**f["detections"][0], "review": "unreviewed"}]},
                 {**f, "detections": [{**f["detections"][0], "confidence": 1.5}]},
-                {**f, "station": {**f["station"], "lat": 31.23}}):
+                {**f, "station": {**f["station"], "lat": 12.34}}):
         with pytest.raises(schema.SchemaError):
             schema.validate_feed(bad)
 
 
-@pytest.mark.parametrize("city", ["上海市黄浦区", "31.23, 121.47", "上海 200000", "人民公园", "静安区"])
+@pytest.mark.parametrize("city", ["示例市某某区", "12.34, 56.78", "示例市 100000", "人民公园", "某某区"])
 def test_city_level_only(con, rule, city):
     add(con, 1, "pycnonotus-sinensis", 0.95)
     with pytest.raises(FeedError):
@@ -120,7 +120,7 @@ def test_city_level_only(con, rule, city):
 def test_no_coordinates_anywhere_in_feed(con, rule):
     f = make_feed(con, rule)
     text = json.dumps(f, ensure_ascii=False)
-    assert f["station"]["city"] == "上海"
+    assert f["station"]["city"] == "示例市"
     for key in ("lat", "lon", "latitude", "longitude", "source", "udp://", "rtsp://"):
         assert key not in text
     assert not re.search(r"\b\d{1,3}\.\d{2,}\s*,\s*\d{1,3}\.\d{2,}\b", text)

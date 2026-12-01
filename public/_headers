@@ -1,10 +1,11 @@
 # Cloudflare Pages 响应头。Vite 把 public/ 原样复制到 dist 根目录。
 #
 # CSP 依据：
-# - script-src 'self'：只有同源打包产物，页面上没有内联 <script>
+# - script-src 'self' + static.cloudflareinsights.com：同源打包产物，外加 Cloudflare Web Analytics
+#   自动注入的统计脚本（beacon.min.js）；页面上没有内联 <script>
 # - style-src 'unsafe-inline'：React 的 style={{...}} 属性（月份柱高、播放头位置）需要它
 # - img-src / media-src 'self'：插图、频谱、录音全部构建时下载自托管，浏览器不直连 iNaturalist
-# - connect-src 'self'：只 fetch 同源的 /station/feed.json
+# - connect-src 'self' + cloudflareinsights.com：同源的 /station/feed.json，外加统计脚本的上报（/cdn-cgi/rum）
 # - 没有 font-src 白名单：全站用系统字体，不加载外部字体
 
 /*
@@ -12,7 +13,7 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: geolocation=(), microphone=(), camera=()
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
 
 # 产物带内容哈希，永久缓存
 /assets/*

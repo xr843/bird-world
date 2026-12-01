@@ -1,0 +1,52 @@
+{
+  "sentences": [
+    {
+      "text": "身形修长的灰色噪鹛，脸和喉部黑色，脸颊有白斑；海南亚种身体偏褐，没有白斑。",
+      "sourceIds": [
+        2
+      ]
+    },
+    {
+      "text": "歌声嘹亮婉转、音色丰富，还常把别种鸟的叫声巧妙地编进去。",
+      "sourceIds": [
+        2
+      ]
+    },
+    {
+      "text": "分布于中国南方（包括海南）和中南半岛大部，栖于低地到山地的森林。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "常成对或结小群在地面翻动落叶枯枝找虫吃，动静很大。",
+      "sourceIds": [
+        2
+      ]
+    },
+    {
+      "text": "作为笼鸟很受欢迎，部分地区因此减少甚至消失；香港的种群被认为源自放生笼鸟。",
+      "sourceIds": [
+        1,
+        2
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：黑喉噪鹛",
+      "url": "https://zh.wikipedia.org/zh-cn/%E9%BB%91%E5%96%89%E5%99%AA%E9%B9%9B",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Black-throated laughingthrush",
+      "url": "https://en.wikipedia.org/wiki/Black-throated_laughingthrush",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "eBird: Black-throated Laughingthrush",
+      "url": "https://ebird.org/species/bltlau1"
+    }
+  ]
+}

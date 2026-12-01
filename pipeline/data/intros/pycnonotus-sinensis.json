@@ -1,0 +1,47 @@
+{
+  "sentences": [
+    {
+      "text": "头顶黑色，从眼后到后脑有一片醒目的白色，老鸟尤其洁白，因此俗称“白头翁”。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "生性吵闹，鸣唱明亮而多变，常听作反复的“cha-ko-lee”。",
+      "sourceIds": [
+        1
+      ]
+    },
+    {
+      "text": "在中国大陆主要见于长江以南大部分地区，北方的个体冬季会往南迁。",
+      "sourceIds": [
+        0
+      ]
+    },
+    {
+      "text": "常成群出现在公园、校园和街边的电线与树上，是城市里很常见的鸟。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "繁殖季常能看到两只鸟在枝头一呼一应，多半是一对在对唱情歌。",
+      "sourceIds": [
+        0
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：白头鹎",
+      "url": "https://zh.wikipedia.org/wiki/%E7%99%BD%E9%A0%AD%E9%B5%AF",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Light-vented bulbul",
+      "url": "https://en.wikipedia.org/wiki/Light-vented_bulbul",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}

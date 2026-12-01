@@ -1,0 +1,51 @@
+{
+  "sentences": [
+    {
+      "text": "雄鸟头顶灰色、脸部黑色，胸腹橙色；雌鸟上身暖褐色，腰和尾两侧也是橙色。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "无论雌雄，翅膀上都有一块大白斑，是辨认它的关键。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "在中国东北、华北和华中都有分布，冬季会迁往东南沿海和台湾越冬。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "喜欢稀疏的林子和田地边，在公园、城市绿地里也经常能遇到。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    },
+    {
+      "text": "不太怕人，往往让人走得很近才飞走。",
+      "sourceIds": [
+        0,
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "维基百科：黄尾鸲",
+      "url": "https://zh.wikipedia.org/wiki/%E9%BB%83%E5%B0%BE%E9%B4%9D",
+      "license": "CC BY-SA 4.0"
+    },
+    {
+      "title": "Wikipedia: Daurian redstart",
+      "url": "https://en.wikipedia.org/wiki/Daurian_redstart",
+      "license": "CC BY-SA 4.0"
+    }
+  ]
+}
