@@ -86,6 +86,11 @@ a:hover {
   outline-offset: 3px;
   border-radius: 2px;
 }
+/* 换页时程序把焦点移到页面标题（让读屏软件读出新页面），这种焦点不画框 */
+[tabindex='-1']:focus,
+[tabindex='-1']:focus-visible {
+  outline: none;
+}
 
 .sr-only {
   position: absolute;
@@ -1333,4 +1338,8 @@ a.det__link:hover .det__zh {
     transition: none !important;
     animation: none !important;
   }
+}
+
+.nowrap {
+  white-space: nowrap;
 }
