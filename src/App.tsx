@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { BrandMark } from './components/BrandMark'
 import { SPECIES, SPECIES_SOURCE, getSpecies, type SpeciesSource } from './data/load'
 import type { Species } from './data/types'
 import type { Filters } from './lib/filter'
@@ -66,10 +67,10 @@ export function App({ species = SPECIES, source = SPECIES_SOURCE, now, loadFeed 
       <a className="skip" href="#main">跳到正文</a>
       <header className="masthead">
         <Link href="/" className="brand" aria-label={`${SITE} 首页`}>
-          <span className="brand__seal" aria-hidden="true">鸟</span>
+          <BrandMark />
           <span className="brand__text">
             <span className="brand__name">{SITE}</span>
-            <span className="brand__tag">中国常见鸟图鉴</span>
+            <span className="brand__tag" lang="en">Bird World</span>
           </span>
         </Link>
         <nav className="nav" aria-label="主导航">
