@@ -1,53 +1,92 @@
-# 鸟类世界 bird-world
+# bird-world
 
-**简体中文**
+**English** · [简体中文](README.zh-CN.md)
 
-中文鸟类图鉴 + 自建 24 小时鸟鸣电台。与 [昆虫世界 insect-world](https://github.com/xr843/insect-world) 是姊妹项目。
+A Chinese field guide to common birds, plus a 24/7 window bird-song station whose AI detections are **human-reviewed before they go public**.
 
-**线上：https://bird-world.pages.dev**
+**Live: https://bird-world.pages.dev**
 
-> 🚧 **第一版**。图鉴收录 60 种华东常见鸟（37 种有古典插图、170 段鸣声，每段都经 BirdNET 3.0 核对确为本种）。
-> 电台页目前是**演示数据**：用公开录音模拟的监测站，复核也是模拟的；真实窗外监测站待硬件到位后接入。
+![Home — the plate wall of 78 species](docs/screenshots/home-desktop.jpg)
 
-| 目录 | 内容 |
+## Why
+
+Running a microphone outside a window and letting AI identify birds around the clock is a solved problem in open source ([BirdNET-Go](https://github.com/tphakala/birdnet-go) + [Birdsong](https://github.com/dopeytree/birdsong)). bird-world builds on that stack and adds what Chinese-speaking users are missing:
+
+- **Verifiable.** AI detections go into a review queue first. Rare species always need a human to confirm them, and the public page shows each species' measured accuracy at this station — a single false positive never ends up as the headline bird.
+- **Chinese.** Simplified Chinese names, cross-checked against the China Bird Report checklist and BirdNET's own Chinese labels (which are Traditional Chinese and partly still English). See [the cross-check report](pipeline/reports/name_crosscheck.md).
+- **Useful without a station.** The field guide works for anyone: 18th–19th-century plates, real recordings, and when each bird is most often recorded in China.
+- **No AI-generated art.** Only public-domain or CC-licensed historical plates (e.g. John Gould's *The Birds of Asia*). If no plate is found, the card says so.
+
+## What's in it
+
+| | |
 |---|---|
-| `src/` | 网站（Vite + React + TypeScript），`npm run dev` / `npm test` / `npm run build` |
-| `pipeline/` | 数据管线：物种名表、插图、鸣声、月份统计，见 [pipeline/README.md](pipeline/README.md) |
-| `station/` | 电台：本地 BirdNET-Go 与人工复核台、树莓派部署与硬件清单，见 [station/README.md](station/README.md) |
-| `eval/` | 准确率实测 |
+| Species | 78 common birds of East and South China |
+| Plates | 65 species, every plate checked against the species name printed on it, with full attribution |
+| Recordings | 221 clips from iNaturalist; **every clip is verified by BirdNET 3.0 to contain the target species** |
+| Introductions | 3–5 sentences per species, **every sentence cites a source** a reader can open |
+| Seasonality | Monthly distribution of research-grade observations in China |
+| Station | Review desk, auto-release rules, and an upload channel that rejects coordinates and audio |
 
-## 它解决什么问题
+![Species page — plate, introduction with citations, recordings](docs/screenshots/species-desktop.jpg)
 
-在窗外装一个麦克风，用 AI 一天 24 小时认鸟，这件事已经有成熟的开源方案
-（[BirdNET-Go](https://github.com/tphakala/birdnet-go) + [Birdsong](https://github.com/dopeytree/birdsong)）。
-bird-world 在这套方案之上，补中文用户最缺的几样东西：
+## How accurate is the AI on Chinese birds?
 
-- **能核对**：AI 的识别先进入人工复核队列，公开页只展示复核过的记录，并标出本站每种鸟的实测正确率。不让一声误报占据首页。
-- **中文**：简体中文鸟名（目前取自 iNaturalist 简体中文名，并与中国观鸟年报名录、BirdNET 中文标签逐一比对，分歧见 [pipeline/reports/name_crosscheck.md](pipeline/reports/name_crosscheck.md)）。BirdNET 自带的中文名是繁体，且有一部分仍是英文。
-- **没有监测站也能用**：图鉴部分任何人打开都能看，包括中国常见鸟的古典插图、真实鸣声和一年中几月最容易见到。
-- **插图不用 AI 画**：只用 19 世纪公有领域图谱（如 John Gould《亚洲鸟类》），缺图就写「暂无插图」。
+Measured on 88 community-verified recordings of 19 common birds in China (first answer correct, with the location filter on):
 
-设计细节见 [docs/design.md](docs/design.md)。
-
-## 第 0 步实测：AI 认中国常见鸟准不准
-
-用 88 条中国境内、经社区鉴定的鸟鸣录音（19 种上海常见鸟），测 BirdNET 的第一答案正确率：
-
-| 模型 | 开地理过滤 |
+| Model | Accuracy |
 |---|---|
-| BirdNET 2.4（BirdNET-Go 的默认模型） | 64% |
-| **BirdNET 3.0** | **82%** |
+| BirdNET 2.4 (BirdNET-Go's default) | 64% |
+| BirdNET 3.0 | 82% |
+| **BirdNET+ 3.0.1 (used by the station)** | **83%** |
 
-结论：值得做，用 3.0；但约三分之一的录音里会同时冒出别的鸟，所以人工复核是必需的。
-真实窗外录音会更难，要等硬件到位再测。方法、各物种明细和局限见 [eval/README.md](eval/README.md)。
+About a third of the recordings also trigger a second species with ≥ 0.5 confidence, which is why human review is built in. Real window recordings will be harder than these close-up clips. Method, per-species results and limitations: [eval/README.md](eval/README.md).
 
-## 致谢
+## How the station works
 
-- [BirdNET](https://birdnet.cornell.edu/)（康奈尔鸟类学实验室与开姆尼茨工业大学）
-- [BirdNET-Go](https://github.com/tphakala/birdnet-go)、[Birdsong](https://github.com/dopeytree/birdsong)、[Fugleramme](https://github.com/arnegiacomo/fugleramme)
-- 「飞鸟电台 @ AI Hacker House」的实践给了本项目最初的启发
-- 鸣声录音来自 [iNaturalist](https://www.inaturalist.org/) 的贡献者，逐条署名
+```
+microphone outside the window → USB sound card → Raspberry Pi 5 (indoors)
+  → BirdNET-Go (BirdNET+ 3.0.1 + location filter + human-voice filter)
+  → review desk (confident & locally common → auto-release; everything else → human review)
+  → upload reviewed records to the website (no audio, location at city level only)
+```
 
-## 许可
+- Recognition runs entirely on the Raspberry Pi; it keeps working offline and catches up when the network returns.
+- Clips containing human speech are discarded. The public site never publishes audio from the station.
+- The station page currently shows **clearly labelled demo data** (a station simulated with public recordings); real records will replace it once the hardware is installed.
 
-代码采用 MIT 许可。插图、录音等第三方素材各自沿用原许可，逐条注明。
+![Station page (demo data)](docs/screenshots/station-desktop.jpg)
+
+## Repository layout
+
+| Path | What |
+|---|---|
+| `src/`, `functions/` | Website (Vite + React + TypeScript) and Cloudflare Pages Functions (station upload/readout) |
+| `pipeline/` | Data pipeline: names, plates, recordings, seasonality, introductions — see [pipeline/README.md](pipeline/README.md) |
+| `station/` | BirdNET-Go setup, review desk, Raspberry Pi one-command deploy, recommended hardware — see [station/README.md](station/README.md) |
+| `eval/` | Accuracy measurements |
+| `docs/` | Design notes and screenshots |
+
+## Run it locally
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm test
+npm run build
+```
+
+The data pipeline (`pipeline/`) and the review desk (`station/`) are Python projects managed with [uv](https://github.com/astral-sh/uv); see their READMEs.
+
+## Credits
+
+- [BirdNET](https://birdnet.cornell.edu/) — K. Lisa Yang Center for Conservation Bioacoustics at the Cornell Lab of Ornithology and Chemnitz University of Technology
+- [BirdNET-Go](https://github.com/tphakala/birdnet-go), [Birdsong](https://github.com/dopeytree/birdsong), [Fugleramme](https://github.com/arnegiacomo/fugleramme)
+- The "飞鸟电台 @ AI Hacker House" project, which inspired this one
+- Recordings by [iNaturalist](https://www.inaturalist.org/) contributors; introductions drawn from Wikipedia and eBird — every item is attributed in [NOTICE-media.md](NOTICE-media.md) or on its page
+
+Introductions are drafted by AI from the cited sources and have not been reviewed by an ornithologist. Corrections are welcome as issues.
+
+## License
+
+Code is MIT-licensed. Plates, recordings and other third-party material keep their original licenses, listed per item.
