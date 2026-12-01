@@ -1340,6 +1340,7 @@ a.det__link:hover .det__zh {
   }
 }
 
-.nowrap {
-  white-space: nowrap;
+/* 一句话作为整体：放得下就留在同一行，放不下就整句换行，不从词中间断开 */
+.keep {
+  display: inline-block;
 }

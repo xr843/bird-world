@@ -34,10 +34,7 @@ export function Home({
         <p className="eyebrow">图鉴墙 · 共 {species.length} 种</p>
         <h1 id="page-title" className="hero__title">中国常见鸟</h1>
         <p className="hero__lede">
-          看古典博物画，听真实鸣声，读带出处的简介。
-          <br />
-          插图全部取自 18–19 世纪的公有领域图谱；找不到的宁可留白，也不用
-          <span className="nowrap"> AI 补画</span>。
+          看古典博物画，听真实鸣声，读带出处的简介。<span className="keep">插图全部取自 18–19 世纪的公有领域图谱。</span>
         </p>
       </section>
 
