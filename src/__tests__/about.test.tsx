@@ -35,7 +35,24 @@ describe.each([
 
 it('链到中文名交叉核对报告', () => {
   render(<AboutPage source="pipeline" species={FIXTURE} />)
-  expect(screen.getByRole('link', { name: /name_crosscheck\.md/ }).getAttribute('href')).toMatch(
+  expect(screen.getByRole('link', { name: /比对报告/ }).getAttribute('href')).toMatch(
     /pipeline\/reports\/name_crosscheck\.md$/,
   )
+})
+
+describe('关于页的数字与来源', () => {
+  it('统计数字都从数据里算，且不把 GBIF 写成季节数据的来源', async () => {
+    const { aboutStats } = await import('../pages/AboutPage')
+    const { render } = await import('@testing-library/react')
+    const list = (await import('../data/species.json')).default as never
+    const st = aboutStats(list)
+    expect(st.total).toBeGreaterThan(0)
+    expect(st.plates).toBeLessThanOrEqual(st.total)
+    const { container } = render(<AboutPage source="pipeline" species={list} />)
+    const text = container.textContent ?? ''
+    expect(text).toContain(`${st.plates} 种配有`)
+    expect(text).toContain(`${st.recordings} 段录音`)
+    expect(text).not.toMatch(/GBIF/)
+    expect(text).toContain('83%')
+  })
 })

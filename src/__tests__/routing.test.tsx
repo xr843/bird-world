@@ -57,7 +57,7 @@ describe('App 路由', () => {
   it('浏览器后退（popstate）', () => {
     at('/')
     fireEvent.click(screen.getByRole('link', { name: '关于' }))
-    expect(screen.getByRole('heading', { level: 1, name: '关于这座图鉴' })).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 1, name: '关于鸟类世界' })).toBeTruthy()
     act(() => {
       window.history.pushState(null, '', '/')
       window.dispatchEvent(new PopStateEvent('popstate'))

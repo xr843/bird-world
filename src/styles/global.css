@@ -1587,3 +1587,39 @@ a.det__link:hover .det__zh {
 .keep {
   display: inline-block;
 }
+
+/* 关于页：数据来源用上下排列的条目，手机上不会被表格挤成一字一行 */
+.sources {
+  margin: 0;
+}
+.sources__item {
+  display: grid;
+  grid-template-columns: 9.5em 1fr;
+  gap: 4px 24px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+.sources__item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.sources dt {
+  font-weight: 600;
+}
+.sources dd {
+  margin: 0;
+}
+.sources__meta {
+  display: block;
+  margin-top: 4px;
+}
+.stats {
+  padding-left: 1.2em;
+}
+.stats li {
+  margin: 2px 0;
+}
+@media (max-width: 560px) {
+  .sources__item {
+    grid-template-columns: 1fr;
+  }
+}
