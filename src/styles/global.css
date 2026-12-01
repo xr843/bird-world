@@ -409,9 +409,8 @@ a:hover {
 }
 .card__img {
   position: relative;
-  /* 正片相乘：整页扫描图（白底矩形）的白底融进纸色，不再是一块白板；透明切图不受影响。
-     放在容器上而不是 img 上 —— img 上同时有 filter 时，Chromium 实测整张图不画 */
-  mix-blend-mode: multiply;
+  /* 不在容器上加 mix-blend-mode：实测 Chromium 会让懒加载进来的图整张不画（电台总览墙最后一排空白）。
+     整页扫描图的「融进纸色」由 .plate--scan 自己负责 */
   display: block;
   aspect-ratio: 4 / 5;
   margin: 6px 0 12px;
@@ -617,7 +616,9 @@ a:hover {
   max-height: 72vh;
   object-fit: contain;
   filter: drop-shadow(0 10px 18px var(--line));
-  mix-blend-mode: multiply;
+}
+.plate--large.plate--scan {
+  filter: none;
 }
 .sp__zh {
   margin: 0;
@@ -934,6 +935,12 @@ a:hover {
   background: var(--tint);
   font-size: 15px;
 }
+.demo-banner__next {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 14px;
+}
 .demo-banner strong {
   display: inline-block;
   margin-right: 10px;
@@ -945,17 +952,21 @@ a:hover {
 }
 .why {
   max-width: 760px;
-  margin: 0 0 8px;
-  padding: 14px 18px;
-  background: var(--raise);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  margin: 8px 0 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
   font-size: 15px;
 }
-.why strong {
-  display: block;
+.why summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  cursor: pointer;
   font-family: var(--serif);
-  margin-bottom: 2px;
+  font-weight: 600;
+}
+.why p {
+  margin: 0 0 12px;
 }
 .emptystate {
   max-width: 640px;
@@ -987,7 +998,7 @@ a:hover {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
   gap: 16px;
 }
 .det {
@@ -1026,8 +1037,10 @@ a.det__link:hover .det__zh {
   color: var(--muted);
 }
 .det__more summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
   cursor: pointer;
-  padding: 4px 0;
   color: var(--ink);
 }
 .det__more ul {
@@ -1083,7 +1096,6 @@ a.det__link:hover .det__zh {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  mix-blend-mode: multiply;
 }
 .det__img .noplate {
   padding: 4px;
@@ -1124,6 +1136,14 @@ a.det__link:hover .det__zh {
   font-style: italic;
   font-size: 13px;
   color: var(--muted);
+}
+.det__time {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.6em;
+}
+.det__conf::before {
+  content: '· ';
 }
 .det__time,
 .det__acc {
@@ -1173,6 +1193,137 @@ a.det__link:hover .det__zh {
   font-variant-numeric: tabular-nums;
 }
 
+/* 电台：总览墙「听见的鸟」 */
+.station-meta {
+  font-size: 15px;
+}
+.today-note {
+  margin: 0 0 4px;
+}
+.ov-sec,
+.hours-sec {
+  padding: 12px 0 8px;
+}
+.ov-sec h2,
+.hours-sec h2 {
+  margin: 0 0 12px;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+.ov {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 18px;
+}
+.ov__item a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  border-radius: var(--radius);
+}
+.ov__img {
+  position: relative;
+  display: block;
+  width: var(--ov);
+  height: calc(var(--ov) * 1.1);
+}
+.ov__img > * {
+  position: absolute;
+  inset: 0;
+}
+.ov__img .plate {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px var(--line));
+}
+.ov__img .noplate {
+  padding: 4px;
+  gap: 2px;
+}
+.ov__img .noplate__sci,
+.ov__img .noplate__rule,
+.ov__img .noplate__note {
+  display: none;
+}
+.ov__text {
+  display: grid;
+  place-items: center;
+  border: 1px dashed var(--line-strong);
+  font-family: var(--serif);
+  font-size: 13px;
+  text-align: center;
+  padding: 4px;
+}
+.ov__name {
+  margin-top: 4px;
+  font-family: var(--serif);
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: center;
+  max-width: var(--ov);
+}
+.ov__n {
+  font-size: 12px;
+  color: var(--muted);
+}
+.ov__item a:hover .ov__name {
+  color: var(--seal);
+}
+.ov--l {
+  --ov: 150px;
+}
+.ov--m {
+  --ov: 112px;
+}
+.ov--s {
+  --ov: 84px;
+}
+
+/* 电台：24 小时分布 */
+.hours {
+  margin: 0;
+  max-width: 760px;
+}
+.hours__bars {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 2px;
+  height: 72px;
+  align-items: end;
+  border-bottom: 1px solid var(--line-strong);
+}
+.hours__col {
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+}
+.hours__bar {
+  width: 100%;
+  background: var(--bar);
+  border-radius: 1px 1px 0 0;
+}
+.hours__col.is-peak .hours__bar {
+  background: var(--bar-now);
+}
+.hours__axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.hours figcaption {
+  margin-top: 6px;
+}
+
 /* ───────── 关于 ───────── */
 .prose {
   max-width: 760px;
@@ -1202,6 +1353,98 @@ a.det__link:hover .det__zh {
 }
 
 @media (max-width: 560px) {
+  /* 电台：手机上卡片改成紧凑的列表行 */
+  .dets {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  /* 上面的「听见的鸟」已经有图，列表行就不再重复缩略图和学名（图鉴外的种保留学名） */
+  .det {
+    position: relative;
+  }
+  .det__link {
+    gap: 10px;
+    padding: 8px 12px;
+  }
+  .det__img {
+    display: none;
+  }
+  .det:not(.det--notin) .det__sci {
+    display: none;
+  }
+  /* 「逐条记录」收在行的右上角，展开时列表接在行下面 */
+  .det__more {
+    border-top: 0;
+  }
+  .det__more summary {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 0 12px;
+    color: var(--muted);
+  }
+  .det__more[open] {
+    border-top: 1px solid var(--line);
+    padding-bottom: 8px;
+  }
+  .fine,
+  .eyebrow,
+  .det-sec__n,
+  .acc thead th {
+    font-size: 14px;
+  }
+  .det__zh {
+    font-size: 17px;
+  }
+  .det__sci,
+  .det__time,
+  .det__acc,
+  .badge {
+    font-size: 14px;
+  }
+  .badge {
+    margin: 2px 0 0;
+  }
+  .det__badges {
+    align-items: center;
+    gap: 4px 8px;
+  }
+  .det__more {
+    padding: 0 10px;
+    font-size: 14px;
+  }
+  .ov {
+    gap: 6px 10px;
+  }
+  .ov--l {
+    --ov: 104px;
+  }
+  .ov--m {
+    --ov: 80px;
+  }
+  .ov--s {
+    --ov: 64px;
+  }
+  .ov__n {
+    font-size: 13px;
+  }
+  .acc {
+    font-size: 14px;
+  }
+  .acc th,
+  .acc td {
+    padding: 8px 6px 8px 0;
+  }
+  .acc td,
+  .acc thead th {
+    white-space: nowrap;
+  }
+  .det-sec {
+    padding-top: 20px;
+  }
+  .demo-banner {
+    padding: 10px 12px;
+  }
   .masthead {
     padding-top: 14px;
     padding-bottom: 10px;

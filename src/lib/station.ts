@@ -104,3 +104,74 @@ export function groupDetections(detections: StationDetection[]): DetectionGroup[
 export function displayName(guideZh: string | undefined, feedZh: string | undefined, sci: string): string {
   return guideZh || feedZh || sci
 }
+
+/** 一天的分组 */
+export interface DayBlock {
+  day: string
+  groups: DetectionGroup[]
+  total: number
+}
+
+/**
+ * 按天切分（新的在前），选出「要显示的那一天」：今天有记录就是今天，否则是最近有记录的一天。
+ * 不产生空的「今天」块。
+ */
+export function daysOf(groups: DetectionGroup[]): DayBlock[] {
+  const m = new Map<string, DetectionGroup[]>()
+  for (const g of groups) {
+    const list = m.get(g.day) ?? []
+    list.push(g)
+    m.set(g.day, list)
+  }
+  return [...m.entries()]
+    .sort((a, b) => (a[0] < b[0] ? 1 : -1))
+    .map(([day, gs]) => ({ day, groups: gs, total: gs.reduce((a, g) => a + g.items.length, 0) }))
+}
+
+/** 「2026-11-29」→「11 月 29 日」 */
+export function dayLabel(day: string): string {
+  const [, m, d] = day.split('-').map(Number)
+  return `${m} 月 ${d} 日`
+}
+
+/** 显示那一天的标题：今天 / 演示日 · 11 月 29 日 / 11 月 29 日 */
+export function dayTitle(day: string, today: string, demo: boolean): string {
+  if (demo) return `演示日 · ${dayLabel(day)}`
+  return day === today ? '今天' : dayLabel(day)
+}
+
+/** 总览墙的三档尺寸：按听到次数相对最多那种的比例 */
+export function sizeTier(count: number, max: number): 'l' | 'm' | 's' {
+  if (max <= 0) return 's'
+  const r = count / max
+  return r >= 0.67 ? 'l' : r >= 0.34 ? 'm' : 's'
+}
+
+/** 24 小时分布（本地时间）与峰值小时；并列时取最早的那个小时；没有记录时 peak 为 -1 */
+export function hourHistogram(detections: { time: string }[]): { counts: number[]; peak: number } {
+  const counts = Array(24).fill(0) as number[]
+  for (const d of detections) {
+    const t = new Date(d.time)
+    if (!Number.isNaN(t.getTime())) counts[t.getHours()]++
+  }
+  const max = Math.max(...counts)
+  return { counts, peak: max > 0 ? counts.indexOf(max) : -1 }
+}
+
+/** 复核结果的白话：「人工核对 3 条，3 条正确」；无复核返回 null（页面上什么都不显示） */
+export function reviewText(confirmed: number, rejected: number, demo = false): string | null {
+  const n = confirmed + rejected
+  if (n <= 0) return null
+  return `${demo ? '（模拟）' : ''}人工核对 ${n} 条，${confirmed} 条正确`
+}
+
+/** 复核表排序：核对条数多的在前，同数按正确率高的在前 */
+export function sortAccuracy<T extends { confirmed: number; rejected: number }>(rows: T[]): T[] {
+  const rate = (r: T) => (r.confirmed + r.rejected > 0 ? r.confirmed / (r.confirmed + r.rejected) : -1)
+  return [...rows].sort((a, b) => b.confirmed + b.rejected - (a.confirmed + a.rejected) || rate(b) - rate(a))
+}
+
+/** 「BirdNET+ v3.0.1 + Geomodel v3.0.2 地理过滤（BirdNET-Go）」→「BirdNET+ v3.0.1」 */
+export function shortModel(model: string): string {
+  return model.split(/\s\+\s|（|\(/)[0].trim() || model
+}

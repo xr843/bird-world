@@ -4,7 +4,7 @@
 import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
 import { App } from '../App'
-import type { FeedState } from '../lib/station'
+import { dayKey, dayLabel, type FeedState } from '../lib/station'
 import { FIXTURE, sampleFeed } from './fixtures'
 
 const NOW = new Date(2026, 10, 29, 12)
@@ -39,37 +39,84 @@ describe('电台页', () => {
     }
   })
 
-  it('有数据：按物种合并，计数、时间范围、徽章计数与实测正确率', async () => {
+  it('有数据：按物种合并，计数、时间范围、徽章计数与白话复核结果', async () => {
     renderStation(async () => ({ status: 'ready', feed: sampleFeed(NOW) }))
-    const today = await screen.findByRole('region', { name: /今天/ })
+    const today = await screen.findByRole('region', { name: /^今天/ })
     const card = within(today).getByRole('link', { name: /白头鹎，听到 2 次/ })
     expect(card.getAttribute('href')).toBe('/species/pycnonotus-sinensis')
-    expect(card.textContent).toContain('听到 2 次 · 07:12–07:40 · 最高置信 93%')
+    expect(card.textContent).toContain('听到 2 次 · 07:12–07:40')
+    expect(card.textContent).toContain('AI 把握最高 93%')
     expect(within(card).getByText('人工确认 1')).toBeTruthy()
     expect(within(card).getByText('自动放行 1')).toBeTruthy()
-    expect(within(card).getByText('实测正确率 92%（n=25）')).toBeTruthy()
+    expect(within(card).getByText('人工核对 25 条，23 条正确')).toBeTruthy()
     // 逐条记录可展开
     const more = within(today).getByText('逐条记录')
     expect(more.closest('details')!.querySelectorAll('li')).toHaveLength(2)
+    // 今天有记录：不出现「今天还没有新记录」
+    expect(screen.queryByText('今天还没有新记录')).toBeNull()
 
-    const recent = screen.getByRole('region', { name: /近期/ })
-    // 图鉴外物种：feed 中文名 + 学名 + 图鉴未收，不生成死链
-    expect(within(recent).getByText('红头穗鹛')).toBeTruthy()
-    expect(within(recent).getByText(/Cyanoderma ruficeps · 图鉴未收/)).toBeTruthy()
-    expect(within(recent).queryByRole('link', { name: /红头穗鹛/ })).toBeNull()
-    expect(screen.getByText(/测试站 · 示例市/)).toBeTruthy()
+    // 更早的一天用日期作标题
+    const earlier = screen.getByRole('region', { name: new RegExp(`^${dayLabel(dayKey(new Date(NOW.getTime() - 2 * 864e5)))}`) })
+    expect(within(earlier).getByText('红头穗鹛')).toBeTruthy()
+    expect(within(earlier).getByText(/Cyanoderma ruficeps · 图鉴未收/)).toBeTruthy()
+    expect(within(earlier).queryByRole('link', { name: /红头穗鹛/ })).toBeNull()
+    // 乌鸫没有复核数据：什么都不显示（不再重复「尚无复核数据」）
+    expect(screen.queryByText('尚无复核数据')).toBeNull()
 
-    // 正确率表：图鉴外的行显示中文名 + 学名 + 图鉴未收
-    const table = screen.getByRole('table')
-    expect(within(table).getByText('红头穗鹛')).toBeTruthy()
+    // 总览墙链接到下面的卡片
+    const ov = screen.getByRole('region', { name: /^听见的鸟/ })
+    expect(within(ov).getByRole('link', { name: /白头鹎/ }).getAttribute('href')).toBe('#det-pycnonotus-sinensis')
+    expect(document.getElementById('det-pycnonotus-sinensis')).not.toBeNull()
+
+    // 复核表：核对条数多的在前；图鉴外的行写中文名 + 学名 + 图鉴未收
+    expect(screen.getByRole('heading', { name: '各物种复核结果' })).toBeTruthy()
+    const rows = within(screen.getByRole('table')).getAllByRole('row').slice(1)
+    expect(rows.map((r) => r.querySelector('th')!.textContent)).toEqual(['白头鹎', '红头穗鹛 Cyanoderma ruficeps · 图鉴未收', '乌鸫'])
     expect(screen.queryByText(/不代表模型的真实准确率/)).toBeNull()
+    expect(document.querySelector('.station-meta')!.textContent).toContain('测试站 · 示例市 · 识别模型 BirdNET 3.0')
   })
 
-  it('演示模式：正确率表注明是模拟复核', async () => {
+  it('今天没有记录（真实数据）：不出现空的「今天」块，最近一天排在最前并提示', async () => {
+    const feed = sampleFeed(NOW)
+    const old = { ...feed, detections: feed.detections.filter((d) => dayKey(new Date(d.time)) !== dayKey(NOW)) }
+    renderStation(async () => ({ status: 'ready', feed: old }))
+    await screen.findByRole('region', { name: /^听见的鸟/ })
+    expect(screen.queryByRole('region', { name: /^今天/ })).toBeNull()
+    expect(screen.getByText('今天还没有新记录')).toBeTruthy()
+    const label = dayLabel(dayKey(new Date(NOW.getTime() - 2 * 864e5)))
+    expect(screen.getByRole('region', { name: new RegExp(`^${label}`) })).toBeTruthy()
+  })
+
+  it('演示数据：日期标题写「演示日」，不提示「今天还没有新记录」', async () => {
+    const feed = sampleFeed(NOW)
+    const old = { ...feed, station: { ...feed.station, demo: true }, detections: feed.detections.filter((d) => dayKey(new Date(d.time)) !== dayKey(NOW)) }
+    renderStation(async () => ({ status: 'ready', feed: old }))
+    const label = dayLabel(dayKey(new Date(NOW.getTime() - 2 * 864e5)))
+    expect(await screen.findByRole('region', { name: new RegExp(`^演示日 · ${label}`) })).toBeTruthy()
+    expect(screen.queryByText('今天还没有新记录')).toBeNull()
+    expect(screen.getByText(/真实监测站正在搭建/)).toBeTruthy()
+    expect(screen.getByText(/（模拟）人工核对 2 条，1 条正确/)).toBeTruthy()
+  })
+
+  it('演示模式：复核表标「模拟」并注明不代表真实准确率', async () => {
     const feed = sampleFeed(NOW)
     renderStation(async () => ({ status: 'ready', feed: { ...feed, station: { ...feed.station, demo: true } } }))
     expect(await screen.findByText(/不代表模型的真实准确率/)).toBeTruthy()
-    expect(screen.getByRole('columnheader', { name: '模拟正确率' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: '各物种复核结果（模拟）' })).toBeTruthy()
+  })
+
+  it('「一天中什么时候最热闹」的文字说明与峰值一致', async () => {
+    renderStation(async () => ({ status: 'ready', feed: sampleFeed(NOW) }))
+    const chart = await screen.findByRole('img', { name: /最热闹/ })
+    expect(chart.getAttribute('aria-label')).toBe('7 点到 8 点最热闹，听到 2 次（全天 2 次）。')
+    expect(chart.querySelectorAll('.is-peak')).toHaveLength(1)
+  })
+
+  it('「为什么只展示复核过的记录」默认收起', async () => {
+    renderStation(async () => ({ status: 'ready', feed: sampleFeed(NOW) }))
+    const sum = await screen.findByText('为什么只展示复核过的记录？')
+    expect(sum.closest('details')!.open).toBe(false)
+    expect(sum.closest('details')!.textContent).toContain('83%')
   })
 
   it('演示数据：demo 字段或站名含「演示」都显示醒目提示', async () => {
@@ -83,7 +130,7 @@ describe('电台页', () => {
 
   it('真实数据不显示演示提示', async () => {
     renderStation(async () => ({ status: 'ready', feed: sampleFeed(NOW) }))
-    await screen.findByRole('region', { name: /今天/ })
+    await screen.findByRole('region', { name: /^今天/ })
     expect(screen.queryByText('演示数据')).toBeNull()
   })
 
