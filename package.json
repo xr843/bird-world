@@ -13,6 +13,7 @@
   "homepage": "https://bird-world.pages.dev",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node scripts/fetch-repo-stats.mjs",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",

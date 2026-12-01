@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { BrandMark } from './components/BrandMark'
+import { StarButton } from './components/StarButton'
 import { SPECIES, SPECIES_SOURCE, getSpecies, type SpeciesSource } from './data/load'
 import type { Species } from './data/types'
 import type { Filters } from './lib/filter'
@@ -73,11 +74,14 @@ export function App({ species = SPECIES, source = SPECIES_SOURCE, now, loadFeed 
             <span className="brand__tag" lang="en">Bird World</span>
           </span>
         </Link>
+        <div className="masthead__right">
         <nav className="nav" aria-label="主导航">
           <NavLink href="/" current={route.name === 'home' || route.name === 'species'}>图鉴</NavLink>
           <NavLink href="/station" current={route.name === 'station'}>电台</NavLink>
           <NavLink href="/about" current={route.name === 'about'}>关于</NavLink>
         </nav>
+        <StarButton />
+        </div>
       </header>
 
       {source === 'fixture' ? (
