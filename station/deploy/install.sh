@@ -13,6 +13,7 @@
 #   --bind ADDR      复核台监听地址，默认 127.0.0.1；手机经 Tailscale 访问时填 Tailscale IP
 #   --version VER    BirdNET-Go 版本，默认 20261122
 #   --no-models      不装 BirdNET+ v3.0（之后可再跑 install-models）
+#   --bundle-dir DIR 事先下载好的 BirdNET-Go 安装包与 checksums.txt 所在目录（连不上 GitHub 时用）
 #   --feed-token-file PATH  网站推送口令文件；给了就把它装到 /etc/bird-world/feed-token（root:用户组 0640），
 #                    并启用每 10 分钟「导出 + 推送」的定时任务（取代只导出的定时任务）。口令内容不会显示
 #   --feed-endpoint URL  推送地址，默认 https://bird-world.pages.dev/api/station/feed
@@ -28,7 +29,7 @@ STATION="$(cd "$HERE/.." && pwd)"
 APP="$(cd "$STATION/.." && pwd)"          # bird-world 仓库根目录（复核台读其中的图鉴与标签表）
 
 LAT="${BW_LAT:-}"; LON="${BW_LON:-}"; CITY="${BW_CITY:-}"; NAME="${BW_NAME:-bird-world 电台}"
-DATA="${BW_DATA:-/var/lib/bird-world}"; SVC_USER="${BW_USER:-birder}"; MIC="${BW_MIC:-}"
+DATA="${BW_DATA:-/var/lib/bird-world}"; SVC_USER="${BW_USER:-birder}"; MIC="${BW_MIC:-}"; BUNDLE="${BW_BUNDLE:-}"
 BIND="${BW_BIND:-127.0.0.1}"; VER="${BW_VERSION:-20261122}"; BNG_PORT=8765
 DRY=0; RENDER=""; MODELS=1
 FEED_TOKEN_SRC="${BW_FEED_TOKEN_FILE:-}"; FEED_ENDPOINT="${BW_FEED_ENDPOINT:-https://bird-world.pages.dev/api/station/feed}"
@@ -41,6 +42,7 @@ while [ $# -gt 0 ]; do
     --city) CITY="$2"; shift 2 ;;
     --name) NAME="$2"; shift 2 ;;
     --data) DATA="$2"; shift 2 ;;
+    --bundle-dir) BUNDLE="$2"; shift 2 ;;
     --user) SVC_USER="$2"; shift 2 ;;
     --mic) MIC="$2"; shift 2 ;;
     --bind) BIND="$2"; shift 2 ;;
@@ -123,8 +125,18 @@ TGZ="birdnet-go-linux-arm64-$VER.tar.gz"
 BASE="https://github.com/tphakala/birdnet-go/releases/download/$VER"
 DL="$DATA/birdnet-go/dl"
 run install -d -o "$SVC_USER" -g "$SVC_USER" "$DL"
-run curl -fL -o "$DL/$TGZ" "$BASE/$TGZ"
-run curl -fsSL -o "$DL/checksums.txt" "$BASE/checksums.txt"
+# 国内网络常连不上 GitHub：可以先在别的机器下好安装包和 checksums.txt，放进 $DL（或用 --bundle-dir 指定），
+# 这里校验通过就直接用，不再下载
+if [ -n "$BUNDLE" ] && [ "$DRY" = 0 ]; then
+  cp "$BUNDLE/$TGZ" "$BUNDLE/checksums.txt" "$DL/" 2>/dev/null || die "--bundle-dir 里缺 $TGZ 或 checksums.txt"
+fi
+if [ "$DRY" = 0 ] && [ -f "$DL/$TGZ" ] && [ -f "$DL/checksums.txt" ] \
+   && (cd "$DL" && grep " $TGZ\$" checksums.txt | sha256sum -c - >/dev/null 2>&1); then
+  echo "已有校验通过的 $TGZ，跳过下载"
+else
+  run curl -fL -o "$DL/$TGZ" "$BASE/$TGZ"
+  run curl -fsSL -o "$DL/checksums.txt" "$BASE/checksums.txt"
+fi
 if [ "$DRY" = 0 ]; then
   (cd "$DL" && grep " $TGZ\$" checksums.txt | sha256sum -c -) || die "sha256 校验失败，已停止"
 fi
@@ -148,7 +160,8 @@ CFG="$DATA/birdnet-go/config/config.yaml"
 SVC_HOME="$(getent passwd "$SVC_USER" | cut -d: -f6 || echo "/home/$SVC_USER")"
 if [ "$DRY" = 1 ] || [ ! -f "$CFG" ]; then
   # 空跑一次让它写出默认配置（它写到服务用户的 ~/.config/birdnet-go/），再挪到数据目录
-  run sudo -u "$SVC_USER" env LD_LIBRARY_PATH="$DATA/birdnet-go/bin" "$DATA/birdnet-go/bin/birdnet-go" --help
+  # 必须在服务用户可写的目录里运行：BirdNET-Go 启动时会在当前目录建 logs/（在 sudo 调用者的目录里会因无权限而退出）
+  ( { [ "$DRY" = 1 ] || cd "$DATA/birdnet-go"; } && run sudo -u "$SVC_USER" env LD_LIBRARY_PATH="$DATA/birdnet-go/bin" "$DATA/birdnet-go/bin/birdnet-go" --help )
   run mv "$SVC_HOME/.config/birdnet-go/config.yaml" "$CFG"
 fi
 run sudo -u "$SVC_USER" python3 "$STATION/scripts/configure_birdnet_go.py" "$CFG" \
@@ -173,6 +186,16 @@ if [ -n "$FEED_TOKEN_SRC" ]; then
   run install -o root -g "$SVC_USER" -m 0640 "$FEED_TOKEN_SRC" "$FEED_TOKEN_DST"
   [ "$DRY" = 1 ] || echo "已装到 $FEED_TOKEN_DST（root:$SVC_USER 0640）。原文件 $FEED_TOKEN_SRC 用完可删除。"
 fi
+
+say "后备对时（单位网络需网页认证时 NTP 常被拦，树莓派又没有时钟电池）"
+run install -m 0755 "$HERE/bw-http-timesync" /usr/local/sbin/bw-http-timesync
+run install -m 0644 "$HERE/systemd/bw-http-timesync.service" "$HERE/systemd/bw-http-timesync.timer" /etc/systemd/system/
+run mkdir -p /etc/systemd/timesyncd.conf.d
+if [ "$DRY" = 0 ]; then
+  printf "[Time]\nNTP=ntp.aliyun.com ntp.tencent.com cn.pool.ntp.org\nFallbackNTP=ntp1.aliyun.com time.edu.cn\n" > /etc/systemd/timesyncd.conf.d/cn.conf
+fi
+run systemctl daemon-reload
+run systemctl enable --now bw-http-timesync.timer
 
 say "安装 systemd 单元、日志轮转"
 for u in $UNITS; do

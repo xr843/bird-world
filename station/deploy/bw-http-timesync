@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# 网络对时（NTP）被办公室网络拦住时的后备：从能连上的 HTTPS 站点读 Date 头校准系统时钟。
+# NTP 已同步就什么都不做；偏差小于 2 秒也不动。
+set -u
+[ "$(timedatectl show -p NTPSynchronized --value 2>/dev/null)" = yes ] && exit 0
+for url in https://mirrors.tuna.tsinghua.edu.cn https://mirrors.ustc.edu.cn https://github.com; do
+  d=$(curl -sI -m 10 "$url" | tr -d "\r" | awk -F": " "tolower(\$1)==\"date\"{print \$2}")
+  # 时钟偏得太多时证书校验会失败，此时只为读时间而放宽校验
+  [ -z "$d" ] && d=$(curl -skI -m 10 "$url" | tr -d "\r" | awk -F": " "tolower(\$1)==\"date\"{print \$2}")
+  [ -z "$d" ] && continue
+  remote=$(date -d "$d" +%s 2>/dev/null) || continue
+  drift=$(( remote - $(date +%s) )); [ ${drift#-} -lt 2 ] && exit 0
+  date -s "@$remote" >/dev/null && logger -t bw-http-timesync "按 $url 校准时钟，偏差 ${drift}s" && exit 0
+done
+logger -t bw-http-timesync "所有对时来源都失败"; exit 1

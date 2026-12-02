@@ -1,0 +1,7 @@
+[Unit]
+Description=bird-world 后备对时：开机 30 秒后一次，之后每小时一次
+[Timer]
+OnBootSec=30s
+OnUnitActiveSec=1h
+[Install]
+WantedBy=timers.target

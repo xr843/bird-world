@@ -42,8 +42,10 @@ def now() -> str:
 def connect(path: Path | str) -> sqlite3.Connection:
     if str(path) != ":memory:":
         Path(path).parent.mkdir(parents=True, exist_ok=True)
-    con = sqlite3.connect(str(path), check_same_thread=False)
+    # timeout：复核台与定时导出/推送会同时打开这个库（开机时尤其容易撞上），遇到占用先等最多 30 秒，不要直接崩溃
+    con = sqlite3.connect(str(path), check_same_thread=False, timeout=30)
     con.row_factory = sqlite3.Row
+    con.execute("PRAGMA busy_timeout=30000")
     con.execute("PRAGMA journal_mode=WAL")
     con.executescript(SCHEMA)
     return con

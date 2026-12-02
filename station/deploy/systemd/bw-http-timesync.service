@@ -1,0 +1,7 @@
+[Unit]
+Description=bird-world 后备对时（HTTPS Date 头）
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/bw-http-timesync
