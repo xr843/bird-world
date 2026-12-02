@@ -202,3 +202,32 @@ def test_cli_push_refuses_demo(tmp_path, capsys):
         assert json.loads((tmp_path / "push-state.json").read_text())["lastOk"] is False
     finally:
         m.close()
+
+
+def test_cli_push_file_relay(tmp_path, feed, capsys):
+    """中转：推一个从监测站取来的 feed.json。dry-run 不发送；带坐标的文件一个字节都不发出去。"""
+    tok = tmp_path / "feed-token"
+    tok.write_text(TOKEN)
+    os.chmod(tok, 0o600)
+    f = tmp_path / "feed.json"
+    f.write_text(json.dumps(feed, ensure_ascii=False), encoding="utf-8")
+    m = Mock([204])
+    try:
+        args = ["push-file", str(f), "--endpoint", m.url, "--token-file", str(tok), "--state", str(tmp_path / "st.json")]
+        assert cli.main(args + ["--dry-run"]) == 0
+        assert m.requests == []
+        assert cli.main(args) == 0
+        assert len(m.requests) == 1
+        sent = json.loads(m.requests[0]["body"])
+        assert len(sent["detections"]) == len(feed["detections"])
+        assert json.loads((tmp_path / "st.json").read_text(encoding="utf-8"))["lastOk"] is True
+
+        bad = json.loads(f.read_text(encoding="utf-8"))
+        bad["station"]["lat"] = 26.1
+        f.write_text(json.dumps(bad, ensure_ascii=False), encoding="utf-8")
+        assert cli.main(args) == 1
+        assert len(m.requests) == 1                    # 没有发出第二次
+        out = capsys.readouterr()
+        assert "经纬度" in out.err and TOKEN not in out.out + out.err
+    finally:
+        m.close()

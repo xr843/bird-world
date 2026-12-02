@@ -130,3 +130,29 @@ def write_state(path: Path, ok: bool, message: str, detections: int | None = Non
     tmp = path.with_suffix(".tmp")
     tmp.write_text(json.dumps(state, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     os.replace(tmp, path)
+
+
+def push_file(feed_path: Path, endpoint: str, token_file: Path, state: Path | None = None, *,
+              dry_run: bool = False, timeout: float = 20, log=print) -> str:
+    """推一个已经导出好的 feed.json（中转机用：监测站连不上网站时，由同一局域网里能上网的电脑代推）。
+
+    与站上直推走同一套检查（prepare）；dry_run 只做检查、不读口令、不发送。返回一行结果说明。
+    """
+    try:
+        try:
+            f = json.loads(Path(feed_path).read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as e:
+            raise PushError(f"读不了 {feed_path}：{type(e).__name__}") from None
+        data = prepare(f)
+        n = len(f["detections"])
+        if dry_run:
+            return f"检查通过（未发送）：{n} 条，{len(data)} 字节"
+        code = post(data, endpoint, read_token(token_file), timeout=timeout, log=log)
+    except (PushError, ValueError) as e:
+        if state is not None and not dry_run:
+            write_state(state, False, str(e))
+        raise PushError(str(e) if str(e).startswith("推送失败") else f"推送失败：{e}") from None
+    msg = f"已推送 {n} 条到 {endpoint}（HTTP {code}）"
+    if state is not None:
+        write_state(state, True, msg, n)
+    return msg

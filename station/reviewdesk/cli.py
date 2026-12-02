@@ -1,4 +1,4 @@
-"""命令行入口：reviewdesk serve | poll | export | push。"""
+"""命令行入口：reviewdesk serve | poll | export | push | push-file。"""
 from __future__ import annotations
 
 import argparse
@@ -38,7 +38,28 @@ def main(argv=None) -> int:
     pu.add_argument("--token-file", help="推送口令文件（也可用 BW_FEED_TOKEN_FILE 或 [push].token_file；默认 /etc/bird-world/feed-token）")
     pu.add_argument("--allow-demo", action="store_true", help="允许推送演示数据（station.demo = true）")
     pu.add_argument("--timeout", type=float, default=20, help="单次请求超时秒数")
+    pf = sub.add_parser("push-file", help="推一个已导出的 feed.json（中转用，不需要复核台数据库）")
+    pf.add_argument("feed", help="feed.json 路径")
+    pf.add_argument("--endpoint", help="推送地址（也可用环境变量 BW_FEED_ENDPOINT）")
+    pf.add_argument("--token-file", help="推送口令文件（也可用 BW_FEED_TOKEN_FILE）")
+    pf.add_argument("--state", help="把结果写进这个状态文件")
+    pf.add_argument("--dry-run", action="store_true", help="只检查，不读口令、不发送")
+    pf.add_argument("--timeout", type=float, default=20, help="单次请求超时秒数")
     a = ap.parse_args(argv)
+
+    if a.cmd == "push-file":
+        from . import push
+        try:
+            print(push.push_file(
+                Path(a.feed),
+                a.endpoint or os.environ.get("BW_FEED_ENDPOINT") or push.DEFAULT_ENDPOINT,
+                Path(a.token_file or os.environ.get("BW_FEED_TOKEN_FILE") or push.DEFAULT_TOKEN_FILE),
+                Path(a.state) if a.state else None, dry_run=a.dry_run, timeout=a.timeout,
+                log=lambda m: print(m, file=sys.stderr, flush=True)))
+        except push.PushError as e:
+            print(str(e), file=sys.stderr)
+            return 1
+        return 0
 
     cfg, con, rule, species, client = build(a.config)
     if a.cmd == "poll":
