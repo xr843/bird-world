@@ -17,8 +17,11 @@ STATE="${BW_RELAY_STATE:-$HOME/.local/state/bird-world/relay-push-state.json}"
 mkdir -p "$(dirname "$STATE")"
 TMP="$(mktemp -d)"; trap 'rm -rf "$TMP"' EXIT
 
-ssh -i "$BW_STATION_KEY" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=15 "$BW_STATION_SSH" \
-  "sudo -n cat '$FEED_REMOTE'" > "$TMP/feed.json"
+if ! err="$(ssh -i "$BW_STATION_KEY" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=15 "$BW_STATION_SSH" \
+     "sudo -n cat '$FEED_REMOTE'" 2>&1 > "$TMP/feed.json")"; then
+  echo "$(date '+%F %T') 连不上监测站：$err"
+  exit 1
+fi
 
 n="$(python3 -c 'import json,sys;print(len(json.load(open(sys.argv[1]))["detections"]))' "$TMP/feed.json")"
 if [ "$n" = 0 ]; then
