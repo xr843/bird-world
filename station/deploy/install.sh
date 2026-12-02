@@ -197,6 +197,21 @@ fi
 run systemctl daemon-reload
 run systemctl enable --now bw-http-timesync.timer
 
+say "Wi-Fi 掉线自愈 + 持久日志（企业无线网断开后会暂时拒绝重连；不留日志就查不到掉线原因）"
+run install -m 0755 "$HERE/bw-wifi-watchdog" /usr/local/sbin/bw-wifi-watchdog
+run install -m 0644 "$HERE/systemd/bw-wifi-watchdog.service" "$HERE/systemd/bw-wifi-watchdog.timer" /etc/systemd/system/
+run mkdir -p /var/log/journal /etc/systemd/journald.conf.d
+if [ "$DRY" = 0 ]; then
+  printf "[Journal]\nStorage=persistent\nSystemMaxUse=100M\n" > /etc/systemd/journald.conf.d/bird-world.conf
+  systemctl restart systemd-journald
+  # 默认失败 4 次就不再自动重连；改成一直重连
+  for c in $(nmcli -t -f UUID,TYPE con show | awk -F: '$2=="802-11-wireless"{print $1}'); do
+    nmcli con modify "$c" connection.autoconnect-retries 0
+  done
+fi
+run systemctl daemon-reload
+run systemctl enable --now bw-wifi-watchdog.timer
+
 say "安装 systemd 单元、日志轮转"
 for u in $UNITS; do
   if [ "$DRY" = 1 ]; then echo "[dry-run] /etc/systemd/system/$u"; else render "$HERE/systemd/$u.in" > "/etc/systemd/system/$u"; fi

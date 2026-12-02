@@ -1,0 +1,7 @@
+[Unit]
+Description=bird-world Wi-Fi 看门狗（连不上网关时自动重连）
+After=NetworkManager.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/bw-wifi-watchdog
