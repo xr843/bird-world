@@ -43,6 +43,9 @@ r["privacyfilter"]["enabled"] = True          # 识别到人声的片段不保�
 r["privacyfilter"]["confidence"] = PRIVACY_CONFIDENCE
 r["weather"]["provider"] = "none"             # 天气服务会把站点坐标发出去，关掉
 r["dynamicthreshold"]["enabled"] = False      # 固定阈值，复核数据才前后可比
+# 保存给人听的录音片段时按响度放大（EBU R128，-16 LUFS、峰值不超过 -2 dBTP）。
+# 只作用于导出的片段，不影响送进模型的音频；窗外远处的鸟叫原样保存太小，复核时要把音量开到最大才听得清
+r["audio"]["export"]["normalization"].update({"enabled": True, "targetlufs": -16, "truepeak": -2})
 r["rtsp"]["streams"] = [] if not a.udp else [{
     "name": "sim-window", "url": a.udp, "enabled": True, "type": "udp", "transport": "",
     "gain": 0, "models": models, "quietHours": {"enabled": False}}]
