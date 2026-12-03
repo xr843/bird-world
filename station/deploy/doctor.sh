@@ -57,6 +57,10 @@ done
 # BirdNET-Go 接口、模型、最近识别
 if curl -fs --max-time 5 "$BNG/api/v2/ping" >/dev/null; then
   ok "BirdNET-Go 接口可达"
+  # 系统认得声卡 ≠ BirdNET-Go 在录：设备名写错时它照常运行，只是一路音源都没有（12-03 实机踩过）
+  LV="$(timeout 6 curl -s -N "$BNG/api/v2/streams/audio-level" 2>/dev/null | grep -m1 '^data:' || true)"
+  if printf '%s' "$LV" | grep -q '"levels":{"'; then ok "BirdNET-Go 正在接收声卡音频"
+  else bad "BirdNET-Go 没有在录任何音源：检查 config.yaml 里 realtime.audio.sources 的 device（填 arecord -l 方括号里的声卡名）"; fi
   if curl -fs --max-time 5 "$BNG/api/v2/models/installed" | grep -q birdnet-plus-v3.0; then ok "已装 BirdNET+ v3.0"
   else warn "没装 BirdNET+ v3.0（还在用 2.4）：python3 station/scripts/install_models.py"; fi
   LAST="$(curl -fs --max-time 5 "$BNG/api/v2/detections?numResults=2&sortBy=date_desc" | python3 -c \

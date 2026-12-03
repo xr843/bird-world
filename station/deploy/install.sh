@@ -145,11 +145,13 @@ run chown -R "$SVC_USER:$SVC_USER" "$DATA/birdnet-go"
 
 say "选择麦克风"
 if [ -z "$MIC" ]; then
-  if [ "$DRY" = 1 ]; then MIC="sysdefault:CARD=Device"
+  # BirdNET-Go 按声卡的显示名（arecord -l 方括号里那段，如「USB Audio Device」）匹配设备，
+  # 不认 ALSA 的 sysdefault:CARD=… 写法；用显示名还不受 USB 口和声卡编号变化影响
+  if [ "$DRY" = 1 ]; then MIC="USB Audio Device"
   else
-    MIC="$(arecord -L 2>/dev/null | grep -m1 '^sysdefault:CARD=' || true)"
     CARD_LINE="$(arecord -l 2>/dev/null | grep -m1 -i usb || true)"
-    [ -n "$CARD_LINE" ] || echo "提醒：没找到 USB 声卡（arecord -l），先用 $MIC；插好麦克风后用 --mic 重跑"
+    MIC="$(printf '%s' "$CARD_LINE" | sed -n 's/^card [0-9]*: [^[]*\[\([^]]*\)\].*/\1/p')"
+    [ -n "$CARD_LINE" ] || echo "提醒：没找到 USB 声卡（arecord -l）；插好麦克风后用 --mic 重跑"
   fi
 fi
 [ -n "$MIC" ] || die "找不到任何录音设备；插好 USB 麦克风后再试，或用 --mic 指定"
