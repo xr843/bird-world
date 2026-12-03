@@ -341,8 +341,9 @@ function Tally({ feed, day, title }: { feed: StationFeed; day: string; title: st
   if (!t) return null
   return (
     <p className="tally fine">
-      AI {title}一共识别 {t.heard} 条：上墙 {t.published} 条，待人工复核 {t.pending} 条
-      {t.other > 0 ? `，${t.other} 条被判为误报或拿不准、不公开` : ''}。
+      AI {title}一共识别 {t.heard} 条：上墙 {t.published} 条
+      {t.pending > 0 ? `；其余 ${t.pending} 条把握不够、没经人工确认，不公开` : ''}
+      {t.other > 0 ? `；${t.other} 条被判为误报或拿不准` : ''}。
     </p>
   )
 }
