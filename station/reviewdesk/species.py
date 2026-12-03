@@ -26,12 +26,16 @@ class SpeciesIndex:
                  labels_tsv: Path | None = None):
         self.synonyms = {k.lower(): v for k, v in (synonyms or {}).items()}
         self.label_zh: dict[str, str] = {}   # 学名小写 -> BirdNET 3.0 简体中文名
+        self.label_group: dict[str, str] = {}  # 学名小写 -> 类群（Aves / Insecta / Amphibia / Mammalia / Anthropogenic …）
         if labels_tsv and Path(labels_tsv).exists():
             lines = Path(labels_tsv).read_text(encoding="utf-8").splitlines()
             head = lines[0].split("\t")
             i_sci, i_zh = head.index("sci"), head.index("zh_cn")
+            i_grp = head.index("taxon_group") if "taxon_group" in head else None
             for ln in lines[1:]:
                 cols = ln.split("\t")
+                if i_grp is not None and len(cols) > i_grp and cols[i_grp].strip():
+                    self.label_group[cols[i_sci].strip().lower()] = cols[i_grp].strip()
                 if len(cols) > i_zh and cols[i_zh].strip():
                     self.label_zh[cols[i_sci].strip().lower()] = cols[i_zh].strip()
         self.by_label: dict[str, Resolved] = {}
@@ -55,3 +59,8 @@ class SpeciesIndex:
             return self.by_label[sci.lower()]
         zh = self.label_zh.get(sci.lower()) or self.label_zh.get(key)
         return Resolved(slug(sci), sci, zh)
+
+
+    def group(self, birdnet_sci: str) -> str:
+        """类群；查不到的（含图鉴收录的鸟、旧标签）按鸟算。"""
+        return self.label_group.get(birdnet_sci.strip().lower(), "Aves")
