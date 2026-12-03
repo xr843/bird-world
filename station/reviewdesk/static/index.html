@@ -52,6 +52,7 @@ kbd { border:1px solid var(--line); border-radius:3px; padding:0 4px; font-size:
 <header>
   <h1>电台复核台</h1>
   <nav id="tabs">
+    <button data-view="sample">今日抽检</button>
     <button data-view="pending">待人工复核</button>
     <button data-view="auto">自动放行</button>
     <button data-view="done">已复核</button>
@@ -66,6 +67,10 @@ kbd { border:1px solid var(--line); border-radius:3px; padding:0 4px; font-size:
       <div class="meta"><kbd>J</kbd>/<kbd>↓</kbd> 下一条　<kbd>K</kbd>/<kbd>↑</kbd> 上一条　<kbd>空格</kbd> 播放/暂停<br>
       <kbd>1</kbd>/<kbd>Y</kbd> 对　<kbd>2</kbd>/<kbd>N</kbd> 错　<kbd>3</kbd>/<kbd>U</kbd> 不确定<br>
       标完自动跳到下一条并开始播放。</div>
+    </section>
+    <section>
+      <h2>每天先做「今日抽检」</h2>
+      <div class="meta">系统每天给每种鸟<b>随机</b>抽几条（最多 5 条），只听这些就够。某种鸟抽检够多又一直准，它的自动放行门槛会自动降低，更多记录不用人听就能上墙；抽检出错，门槛自动收回。「待人工复核」里的可以有空再看，那里标的不参与校准（人挑着听会有偏）。</div>
     </section>
     <section>
       <h2>本站实测正确率</h2>
@@ -86,7 +91,7 @@ async function api(url, opts) {   // 会话过期或未登录：回登录页
   return r;
 }
 const LABEL = { correct: "对", wrong: "错", unsure: "不确定" };
-let view = "pending", items = [], cur = 0, curId = null;  // 按记录 id 记住选中项：新识别会插到列表最上面，按位置记会选错
+let view = "sample", items = [], cur = 0, curId = null;  // 按记录 id 记住选中项：新识别会插到列表最上面，按位置记会选错
 
 function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c])); }
 function fmtTime(t) { const d = new Date(t); return isNaN(d) ? t : d.toLocaleString("zh-CN", { hour12:false }); }
@@ -102,7 +107,12 @@ async function load() {
 
 function render() {
   const ul = $("#list");
-  if (!items.length) { ul.innerHTML = '<li class="empty">这里没有记录。</li>'; return; }
+  if (!items.length) {
+    ul.innerHTML = view === "sample"
+      ? '<li class="empty">今天的抽检做完了。系统每天给每种鸟随机抽几条，用来校准自动放行门槛；明天会有新的一批。</li>'
+      : '<li class="empty">这里没有记录。</li>';
+    return;
+  }
   ul.innerHTML = items.map((it, i) => `
     <li class="item ${i === cur ? "sel" : ""}" data-i="${i}">
       <div><span class="name">${esc(it.zh || it.sci)}</span><span class="sci">${esc(it.sci)}</span>
@@ -117,9 +127,11 @@ function render() {
 
 async function stats() {
   const s = await (await api("/api/stats")).json();
-  const rows = s.speciesAccuracy.map(a => `<tr><td>${esc(a.zh || a.speciesId)}</td><td>${a.confirmed}</td><td>${a.rejected}</td><td>${a.accuracy == null ? "—" : Math.round(a.accuracy * 100) + "%"}</td></tr>`).join("");
-  $("#stats").innerHTML = `共 ${s.total} 条：待复核 ${s.counts.pending}，将自动放行 ${s.counts.auto}，已复核 ${s.counts.done}。自动放行门槛 ${Math.round(s.minConfidence * 100)}%。` +
-    (rows ? `<table><tr><th>物种</th><th>对</th><th>错</th><th>正确率</th></tr>${rows}</table>` : "<p>还没有复核记录。</p>") +
+  const rows = s.speciesAccuracy.map(a => `<tr><td>${esc(a.zh || a.speciesId)}</td><td>${a.confirmed}</td><td>${a.rejected}</td><td>${a.accuracy == null ? "—" : Math.round(a.accuracy * 100) + "%"}</td><td>${a.sampled || 0}</td></tr>`).join("");
+  const cal = Object.entries(s.calibrated || {}).map(([sp, t]) => `${esc((s.speciesAccuracy.find(a => a.speciesId === sp) || {}).zh || sp)} ${Math.round(t * 100)}%`).join("、");
+  $("#stats").innerHTML = `共 ${s.total} 条：今日抽检剩 ${s.counts.sample}，待复核 ${s.counts.pending}，将自动放行 ${s.counts.auto}，已复核 ${s.counts.done}。基础门槛 ${Math.round(s.minConfidence * 100)}%` +
+    (cal ? `；按抽检校准：${cal}` : "；抽检攒够后，准的鸟会自动降低门槛") + "。" +
+    (rows ? `<table><tr><th>物种</th><th>对</th><th>错</th><th>正确率</th><th>抽检</th></tr>${rows}</table>` : "<p>还没有复核记录。</p>") +
     `<div>上次拉取：${s.lastPoll ? fmtTime(s.lastPoll) : "—"}</div>`;
 }
 
@@ -127,7 +139,7 @@ async function decide(d) {
   const it = items[cur]; if (!it) return;
   // 标完后要选中的「下一条」：待复核视图里这条会消失，所以先记下它后面那条的 id
   const next = items[cur + 1] ?? items[cur - 1];
-  const r = await api("/api/reviews", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ detectionId: it.id, decision: d }) });
+  const r = await api("/api/reviews", { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ detectionId: it.id, decision: d, sampled: view === "sample" }) });
   if (!r.ok) { $("#msg").textContent = (await r.json()).error; return; }
   $("#msg").textContent = `#${it.id} 已标「${LABEL[d]}」`;
   curId = view === "pending" ? (next?.id ?? null) : it.id;

@@ -47,7 +47,7 @@ export function App({ species = SPECIES, source = SPECIES_SOURCE, now, loadFeed 
   const find = (id: string) => (species === SPECIES ? getSpecies(id) : species.find((s) => s.id === id))
   const sp = route.name === 'species' ? find(route.id) : undefined
   // 电台数据只取一次，首页入口、物种页「本站听到过」、电台页共用
-  const feed = useFeed(loadFeed)
+  const feed = useFeed(loadFeed, 60_000)  // 每分钟重取一次（网站端缓存也是 60 秒）
 
   // 路由切换：更新标题、回到顶部、把焦点移到新页面标题（屏幕阅读器能感知换页）
   const first = useRef(true)

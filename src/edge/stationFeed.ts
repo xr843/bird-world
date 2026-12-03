@@ -129,12 +129,14 @@ export function validateFeed(raw: unknown): Verdict {
     if (!str(a.speciesId, 100) || !/^[a-z0-9-]+$/.test(a.speciesId)) return bad(`speciesAccuracy[${i}].speciesId`)
     if (!optStr(a.sci, 100) || !optStr(a.zh, 50)) return bad(`speciesAccuracy[${i}].name`)
     if (!count(a.confirmed) || !count(a.rejected)) return bad(`speciesAccuracy[${i}].counts`)
+    if (a.autoAt !== undefined && !(typeof a.autoAt === 'number' && a.autoAt >= 0 && a.autoAt <= 1)) return bad(`speciesAccuracy[${i}].autoAt`)
     speciesAccuracy.push({
       speciesId: a.speciesId,
       ...(a.sci ? { sci: a.sci as string } : {}),
       ...(a.zh ? { zh: a.zh as string } : {}),
       confirmed: a.confirmed as number,
       rejected: a.rejected as number,
+      ...(a.autoAt !== undefined ? { autoAt: a.autoAt as number } : {}),
     })
   }
 
@@ -152,6 +154,40 @@ export function validateFeed(raw: unknown): Verdict {
     }
   }
 
+  const DAY = /^\d{4}-\d{2}-\d{2}$/
+  const SID = /^[a-z0-9-]+$/
+  let dailySpecies: StationFeed['dailySpecies']
+  if (r.dailySpecies !== undefined) {
+    if (!Array.isArray(r.dailySpecies) || r.dailySpecies.length > 20000) return bad('dailySpecies')
+    dailySpecies = []
+    for (const [i, x0] of r.dailySpecies.entries()) {
+      const x = x0 as Record<string, unknown>
+      if (!x || typeof x !== 'object' || typeof x.day !== 'string' || !DAY.test(x.day)) return bad(`dailySpecies[${i}]`)
+      if (!str(x.speciesId, 100) || !SID.test(x.speciesId) || !count(x.count)) return bad(`dailySpecies[${i}]`)
+      dailySpecies.push({ day: x.day, speciesId: x.speciesId, count: x.count as number })
+    }
+  }
+  let speciesStats: StationFeed['speciesStats']
+  if (r.speciesStats !== undefined) {
+    if (!Array.isArray(r.speciesStats) || r.speciesStats.length > 2000) return bad('speciesStats')
+    speciesStats = []
+    for (const [i, x0] of r.speciesStats.entries()) {
+      const x = x0 as Record<string, unknown>
+      if (!x || typeof x !== 'object' || !str(x.speciesId, 100) || !SID.test(x.speciesId as string)) return bad(`speciesStats[${i}]`)
+      if (!optStr(x.sci, 100) || !optStr(x.zh, 50) || !isTime(x.first) || !isTime(x.last) || !count(x.total)) return bad(`speciesStats[${i}]`)
+      if (!Array.isArray(x.hours) || x.hours.length !== 24 || !x.hours.every(count)) return bad(`speciesStats[${i}].hours`)
+      speciesStats.push({
+        speciesId: x.speciesId as string,
+        ...(x.sci ? { sci: x.sci as string } : {}),
+        ...(x.zh ? { zh: x.zh as string } : {}),
+        first: x.first as string,
+        last: x.last as string,
+        total: x.total as number,
+        hours: x.hours as number[],
+      })
+    }
+  }
+
   return {
     ok: true,
     value: {
@@ -166,6 +202,8 @@ export function validateFeed(raw: unknown): Verdict {
       detections,
       speciesAccuracy,
       ...(dailyTally ? { dailyTally } : {}),
+      ...(dailySpecies ? { dailySpecies } : {}),
+      ...(speciesStats ? { speciesStats } : {}),
     },
   }
 }

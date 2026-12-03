@@ -3,8 +3,8 @@
 GET  /login, POST /login   登录（口令换会话 cookie）；POST /logout 退出
 除登录页外都要先登录：网页请求跳转到 /login，接口请求返回 401。
 GET  /                    复核页面
-GET  /api/queue?view=     待复核队列（view=pending 需人工 / auto 将自动放行 / done 已复核 / all）
-POST /api/reviews         {"detectionId": 1, "decision": "correct|wrong|unsure", "reviewer": "...", "simulated": false}
+GET  /api/queue?view=     队列（view=sample 今天的抽检 / pending 需人工 / auto 将自动放行 / done 已复核 / all）
+POST /api/reviews         {"detectionId": 1, "decision": "correct|wrong|unsure", "reviewer": "...", "simulated": false, "sampled": false}
 GET  /api/stats           各物种实测正确率与计数
 POST /api/poll            立即从 BirdNET-Go 拉一次
 POST /api/export          立即导出 feed.json
@@ -23,6 +23,7 @@ from urllib.parse import parse_qs, urlparse
 
 from . import birdnetgo, db, feed
 from .auth import Auth
+from . import calibrate
 from .rule import ReleaseRule
 
 STATIC = Path(__file__).parent / "static"
@@ -35,31 +36,43 @@ class App:
         self.lock = threading.Lock()
 
     def queue(self, view: str) -> list[dict]:
+        rows = db.all_rows(self.con)
+        thr = calibrate.thresholds(rows, self.rule)
+        if view == "sample":
+            rows = calibrate.sample(rows)
         out = []
-        for r in db.all_rows(self.con):
-            auto = self.rule.auto_release(r["species_id"], r["confidence"])
+        for r in rows:
+            t = thr.get(r["species_id"])
+            auto = t is not None and r["confidence"] >= t
             status = "done" if r["decision"] else ("auto" if auto else "pending")
-            if view != "all" and status != view:
+            if view not in ("all", "sample") and status != view:
                 continue
             out.append({
                 "id": r["id"], "speciesId": r["species_id"], "sci": r["sci"], "zh": r["zh"],
                 "birdnetSci": r["birdnet_sci"], "time": r["time"], "confidence": r["confidence"],
-                "status": status, "rule": self.rule.reason(r["species_id"], r["confidence"]),
+                "status": status, "rule": calibrate.reason(r["species_id"], r["confidence"], thr, self.rule),
                 "decision": r["decision"], "simulated": bool(r["simulated"]) if r["decision"] else False,
+                "sample": view == "sample",
             })
         return out
 
     def stats(self) -> dict:
         rows = db.all_rows(self.con)
-        acc = feed.species_accuracy(rows)
+        thr = calibrate.thresholds(rows, self.rule)
+        acc = feed.species_accuracy(rows, thr)
         zh = {r["species_id"]: r["zh"] for r in rows}
         for a in acc:
             n = a["confirmed"] + a["rejected"]
             a["zh"] = zh.get(a["speciesId"])
             a["accuracy"] = round(a["confirmed"] / n, 3) if n else None
-        views = {v: len(self.queue(v)) for v in ("pending", "auto", "done")}
+        for a in acc:
+            smp = calibrate._sampled(rows).get(a["speciesId"], [])
+            a["sampled"] = len(smp)
+        views = {v: len(self.queue(v)) for v in ("sample", "pending", "auto", "done")}
+        lowered = {s: t for s, t in thr.items() if s not in self.rule.common or t < self.rule.min_confidence}
         return {"counts": views, "total": len(rows), "speciesAccuracy": acc,
-                "lastPoll": db.get_meta(self.con, "last_poll"), "minConfidence": self.rule.min_confidence}
+                "lastPoll": db.get_meta(self.con, "last_poll"), "minConfidence": self.rule.min_confidence,
+                "calibrated": lowered}
 
 
 def make_handler(app: App):
@@ -170,7 +183,8 @@ def make_handler(app: App):
                     with app.lock:
                         db.set_review(app.con, int(body["detectionId"]), body["decision"],
                                       reviewer=body.get("reviewer") or "站长",
-                                      simulated=bool(body.get("simulated")), note=body.get("note"))
+                                      simulated=bool(body.get("simulated")), note=body.get("note"),
+                                      sampled=bool(body.get("sampled")))
                     return self._json({"ok": True})
                 if u.path == "/api/poll":
                     with app.lock:

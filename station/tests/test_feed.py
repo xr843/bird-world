@@ -135,7 +135,8 @@ def test_species_accuracy(con, rule):
     add(con, 6, "pica-serica", 0.9)                      # 没复核，不出现
     acc = build_feed(con, rule, STATION_CFG)["speciesAccuracy"]
     assert acc == [{"speciesId": "lanius-schach", "sci": "Lanius schach", "confirmed": 0, "rejected": 1},
-                   {"speciesId": "pycnonotus-sinensis", "sci": "Pycnonotus sinensis", "confirmed": 2, "rejected": 1}]
+                   {"speciesId": "pycnonotus-sinensis", "sci": "Pycnonotus sinensis", "confirmed": 2, "rejected": 1,
+                    "autoAt": rule.min_confidence}]   # 本地常见种带上当前门槛；伯劳不在名单、没有门槛
 
 
 def test_demo_flag_set_only_when_simulated(con, rule):

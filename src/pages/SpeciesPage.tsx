@@ -1,4 +1,4 @@
-import { speciesHeard, type FeedState } from '../lib/station'
+import { speciesArchive, type FeedState } from '../lib/station'
 import type { Species } from '../data/types'
 import { formatPlateNo, plateNumber } from '../data/load'
 import { formatInt } from '../lib/format'
@@ -54,7 +54,7 @@ export function SpeciesPage({ species, monthIndex, feed }: { species: Species; m
             </div>
           </dl>
 
-          <HeardHere feed={feed} speciesId={s.id} />
+          <StationArchive feed={feed} speciesId={s.id} />
 
           {s.nameNote ? (
             <aside className="note" aria-label="名称说明">
@@ -119,19 +119,46 @@ export function SpeciesPage({ species, monthIndex, feed }: { species: Species; m
   )
 }
 
-/** 「本站窗外电台听到过」：只在电台真的听到过这种鸟时出现 */
-function HeardHere({ feed, speciesId }: { feed?: FeedState; speciesId: string }) {
+/** 本站档案：电台真的听到过这种鸟时才出现——累计、首次、最近、几点常听到、近 30 天 */
+function StationArchive({ feed, speciesId }: { feed?: FeedState; speciesId: string }) {
   if (feed?.status !== 'ready') return null
-  const h = speciesHeard(feed.feed, speciesId)
-  if (!h) return null
-  const t = new Date(h.last)
-  const last = `${t.getMonth() + 1}月${t.getDate()}日 ${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}`
+  const a = speciesArchive(feed.feed, speciesId, new Date())
+  if (!a) return null
+  const fmt = (iso: string) => {
+    const t = new Date(iso)
+    return `${t.getMonth() + 1}月${t.getDate()}日 ${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}`
+  }
+  const hMax = Math.max(1, ...a.hours)
+  const dMax = Math.max(1, ...a.days.map((d) => d.count))
   return (
-    <p className="heard">
-      <Link href={`/station#det-${speciesId}`} className="heard__link">
+    <section className="archive" aria-labelledby="archive-title">
+      <h2 id="archive-title" className="archive__title">
         <span className="teaser__dot" aria-hidden="true" />
-        本站窗外电台听到过 {h.count} 次 · 最近一次 {last}<span aria-hidden="true"> →</span>
-      </Link>
-    </p>
+        本站窗外电台听到过
+      </h2>
+      <p className="heard">
+        <Link href={`/station#det-${speciesId}`} className="heard__link">
+          累计 {a.total} 次 · 首次 {fmt(a.first)} · 最近 {fmt(a.last)}<span aria-hidden="true"> →</span>
+        </Link>
+      </p>
+      <div className="archive__charts">
+        <figure className="mini">
+          <div className="mini__bars" role="img" aria-label="按小时分布">
+            {a.hours.map((c, h) => (
+              <span key={h} className="mini__bar" title={`${h} 点：${c} 次`} style={{ height: c ? `${Math.max(8, (c / hMax) * 100)}%` : '0' }} />
+            ))}
+          </div>
+          <figcaption className="fine">一天中几点听到（0–24 点，本站时间）</figcaption>
+        </figure>
+        <figure className="mini">
+          <div className="mini__bars" role="img" aria-label="近 30 天每天次数">
+            {a.days.map((d) => (
+              <span key={d.day} className="mini__bar" title={`${d.day}：${d.count} 次`} style={{ height: d.count ? `${Math.max(8, (d.count / dMax) * 100)}%` : '0' }} />
+            ))}
+          </div>
+          <figcaption className="fine">近 30 天每天听到几次</figcaption>
+        </figure>
+      </div>
+    </section>
   )
 }

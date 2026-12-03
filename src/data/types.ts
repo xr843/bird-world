@@ -100,10 +100,14 @@ export interface StationFeed {
   }
   generatedAt: string
   detections: StationDetection[]
-  /** 本站每个物种的人工复核结果，用来算实测正确率。sci/zh 供图鉴未收的物种显示名称 */
-  speciesAccuracy: { speciesId: string; sci?: string; zh?: string; confirmed: number; rejected: number }[]
+  /** 本站每个物种的人工复核结果，用来算实测正确率。sci/zh 供图鉴未收的物种显示名称；autoAt = 这种鸟当前的自动放行门槛（没有 = 只能人工确认） */
+  speciesAccuracy: { speciesId: string; sci?: string; zh?: string; confirmed: number; rejected: number; autoAt?: number }[]
   /** 最近 14 天每天 AI 一共识别了多少条（本站时区日期，新的在前），含没公开的：让读者知道上墙的只是其中把过关的一部分。旧数据可无 */
   dailyTally?: { day: string; heard: number; published: number; pending: number }[]
+  /** 最近 60 天每天每种鸟上墙的次数（只汇总次数；明细 detections 有上限会被截断，这里不会）。旧数据可无 */
+  dailySpecies?: { day: string; speciesId: string; count: number }[]
+  /** 每种上墙过的鸟：首次 / 最近一次、累计次数、按小时（本站时间，24 格）分布。旧数据可无 */
+  speciesStats?: { speciesId: string; sci?: string; zh?: string; first: string; last: string; total: number; hours: number[] }[]
 }
 
 export interface StationDetection {

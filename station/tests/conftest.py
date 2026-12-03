@@ -25,11 +25,12 @@ def con():
     c.close()
 
 
-def add(con, id, species_id, conf, decision=None, sci=None, time="2026-11-29T20:09:00+08:00", simulated=False):
+def add(con, id, species_id, conf, decision=None, sci=None, time="2026-11-29T20:09:00+08:00", simulated=False,
+        sampled=False):
     db.upsert_detection(con, {
         "id": id, "birdnet_sci": sci or species_id.replace("-", " ").capitalize(), "species_id": species_id,
         "sci": sci or species_id.replace("-", " ").capitalize(), "zh": None, "time": time,
         "begin_time": None, "end_time": None, "confidence": conf, "clip_name": None, "model": "test"})
     con.commit()
     if decision:
-        db.set_review(con, id, decision, simulated=simulated)
+        db.set_review(con, id, decision, simulated=simulated, sampled=sampled)

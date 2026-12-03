@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { Species, StationFeed } from '../data/types'
 import {
   dayKey,
+  dayLabel,
   daysOf,
   dayTitle,
   displayName,
@@ -14,6 +15,10 @@ import {
   sizeTier,
   sortAccuracy,
   tallyFor,
+  rangeSummary,
+  latestDetection,
+  ago,
+  type Range,
   type DayBlock,
   type DetectionGroup,
   type FeedState,
@@ -25,16 +30,31 @@ import { PlateImage } from '../components/Plate'
 const REPO = 'https://github.com/xr843/bird-world'
 const EVAL = `${REPO}/blob/main/eval/README.md`
 
-export function useFeed(loader: () => Promise<FeedState> = () => loadFeed()): FeedState {
+/** refreshMs > 0 时定时重取（电台页「实时」）；重取失败不覆盖已有数据，免得页面闪成空白 */
+export function useFeed(loader: () => Promise<FeedState> = () => loadFeed(), refreshMs = 0): FeedState {
   const [state, setState] = useState<FeedState>({ status: 'loading' })
   useEffect(() => {
     let alive = true
     loader().then((s) => alive && setState(s))
+    const id = refreshMs > 0
+      ? setInterval(() => loader().then((s) => alive && s.status === 'ready' && setState(s)), refreshMs)
+      : undefined
     return () => {
       alive = false
+      if (id) clearInterval(id)
     }
   }, [])
   return state
+}
+
+/** 每 30 秒重绘一次，让「3 分钟前」跟着走 */
+function useTick(ms = 30000): Date {
+  const [t, setT] = useState(() => new Date())
+  useEffect(() => {
+    const id = setInterval(() => setT(new Date()), ms)
+    return () => clearInterval(id)
+  }, [])
+  return t
 }
 
 /** 「为什么只展示复核过的记录？」—— 默认收起，放在鸟的后面 */
@@ -102,7 +122,182 @@ function StationMeta({ feed }: { feed: StationFeed }) {
   )
 }
 
+const RANGES: { key: Range; label: string }[] = [
+  { key: 'today', label: '今天' },
+  { key: '7', label: '7 天' },
+  { key: '30', label: '30 天' },
+  { key: 'all', label: '全部' },
+]
+
 function StationBody({ feed, species, now }: { feed: StationFeed; species: Species[]; now: Date }) {
+  const [range, setRange] = useState<Range>('today')
+  const demo = isDemoFeed(feed)
+  const byId = new Map(species.map((s) => [s.id, s]))
+  return (
+    <>
+      {demo ? null : <Latest feed={feed} byId={byId} />}
+      <div className="ranges" role="tablist" aria-label="时间范围">
+        {RANGES.map((r) => (
+          <button key={r.key} type="button" role="tab" aria-selected={range === r.key} className="ranges__btn" onClick={() => setRange(r.key)}>
+            {r.label}
+          </button>
+        ))}
+      </div>
+      {range === 'today' ? (
+        <TodayBody feed={feed} species={species} now={now} />
+      ) : (
+        <RangeBody feed={feed} byId={byId} range={range} now={now} />
+      )}
+      {feed.speciesAccuracy.length > 0 ? <AccuracyTable feed={feed} byId={byId} demo={demo} /> : null}
+    </>
+  )
+}
+
+/** 「最近上墙：北红尾鸲 · 3 分钟前」 */
+function Latest({ feed, byId }: { feed: StationFeed; byId: Map<string, Species> }) {
+  const tick = useTick()
+  const d = latestDetection(feed)
+  if (!d) return null
+  const name = displayName(byId.get(d.speciesId)?.zh, d.zh, d.sci)
+  return (
+    <p className="latest" aria-live="polite">
+      <span className="teaser__dot" aria-hidden="true" />
+      最近上墙：{name} · {ago(d.time, tick)}
+      <span className="fine">　页面每分钟自动更新</span>
+    </p>
+  )
+}
+
+/** 7 天 / 30 天 / 全部：按汇总次数排的图墙、每天的柱状图、每种鸟一行 */
+function RangeBody({ feed, byId, range, now }: { feed: StationFeed; byId: Map<string, Species>; range: Exclude<Range, 'today'>; now: Date }) {
+  const { rows, total, daily } = rangeSummary(feed, range, now)
+  const label = range === 'all' ? '全部记录' : `近 ${range} 天`
+  if (rows.length === 0) return <p className="muted">{label}还没有上墙的记录。</p>
+  const max = Math.max(...rows.map((r) => r.count))
+  const hours = range === 'all' && feed.speciesStats ? feed.speciesStats.reduce((acc, s) => acc.map((v, i) => v + s.hours[i]), new Array(24).fill(0) as number[]) : null
+  return (
+    <>
+      <section className="ov-sec" aria-labelledby="rov-title">
+        <h2 id="rov-title">
+          听见的鸟
+          <span className="det-sec__n">{label} · {rows.length} 种 · {total} 次</span>
+        </h2>
+        <ul className="ov">
+          {rows.map((r) => {
+            const sp = byId.get(r.speciesId)
+            const name = displayName(sp?.zh, r.zh, r.sci ?? idToSci(r.speciesId))
+            const tier = sizeTier(r.count, max)
+            return (
+              <li key={r.speciesId} className={`ov__item ov--${tier}`} data-tier={tier}>
+                {sp ? (
+                  <Link href={`/species/${sp.id}`} aria-label={`${name}，${label}听到 ${r.count} 次`}>
+                    <span className="ov__img"><PlateImage species={sp} /></span>
+                    <span className="ov__name">{name}</span>
+                    <span className="ov__n">{r.count} 次</span>
+                  </Link>
+                ) : (
+                  <span>
+                    <span className="ov__img"><span className="ov__text">{name}</span></span>
+                    <span className="ov__name">{name}</span>
+                    <span className="ov__n">{r.count} 次</span>
+                  </span>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+      </section>
+      {daily ? <DailyChart daily={daily} /> : null}
+      {hours ? <BarsChart counts={hours} title="一天中什么时候最热闹" caption="全部上墙记录按小时汇总，按本站时间。" /> : null}
+      <section className="det-sec" aria-labelledby="rlist-title">
+        <h2 id="rlist-title">各种鸟<span className="det-sec__n">{label}</span></h2>
+        <table className="acc">
+          <thead>
+            <tr>
+              <th scope="col">物种</th>
+              <th scope="col">听到</th>
+              <th scope="col">首次听到</th>
+              <th scope="col">最近一次</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => {
+              const sp = byId.get(r.speciesId)
+              return (
+                <tr key={r.speciesId}>
+                  <th scope="row">{sp ? <Link href={`/species/${sp.id}`}>{sp.zh}</Link> : <NotInGuide zh={r.zh} sci={r.sci ?? idToSci(r.speciesId)} />}</th>
+                  <td>{r.count} 次</td>
+                  <td>{r.first ? shortDate(r.first) : '—'}</td>
+                  <td>{r.last ? shortDate(r.last) : '—'}</td>
+                </tr>
+              )
+            })}
+          </tbody>
+        </table>
+      </section>
+    </>
+  )
+}
+
+function shortDate(iso: string): string {
+  const d = new Date(iso)
+  return `${d.getMonth() + 1}月${d.getDate()}日 ${hm(iso)}`
+}
+
+function DailyChart({ daily }: { daily: { day: string; count: number }[] }) {
+  const max = Math.max(1, ...daily.map((d) => d.count))
+  const best = daily.reduce((a, b) => (b.count > a.count ? b : a))
+  const caption = best.count ? `${dayLabel(best.day)}最多，上墙 ${best.count} 次。` : '这段时间没有记录。'
+  return (
+    <section className="hours-sec" aria-labelledby="daily-title">
+      <h2 id="daily-title">每天听到多少</h2>
+      <figure className="hours">
+        {/* .hours__bars 默认按 24 小时分 24 格；按天时格数 = 天数，否则 7 根柱子只占前 7 格 */}
+        <div className="hours__bars" role="img" aria-label={caption} style={{ gridTemplateColumns: `repeat(${daily.length}, 1fr)` }}>
+          {daily.map((d) => (
+            <span key={d.day} className={`hours__col${d === best && d.count ? ' is-peak' : ''}`} title={`${dayLabel(d.day)}：${d.count} 次`}>
+              <span className="hours__bar" style={{ height: d.count ? `${Math.max(6, (d.count / max) * 100)}%` : '0' }} />
+            </span>
+          ))}
+        </div>
+        <div className="hours__axis" aria-hidden="true">
+          <span>{dayLabel(daily[0].day)}</span>
+          <span>今天</span>
+        </div>
+        <figcaption className="fine">{caption}</figcaption>
+      </figure>
+    </section>
+  )
+}
+
+function BarsChart({ counts, title, caption }: { counts: number[]; title: string; caption: string }) {
+  const max = Math.max(1, ...counts)
+  const peak = counts.indexOf(Math.max(...counts))
+  return (
+    <section className="hours-sec" aria-labelledby="bars-title">
+      <h2 id="bars-title">{title}</h2>
+      <figure className="hours">
+        <div className="hours__bars" role="img" aria-label={`${peak} 点到 ${peak + 1} 点最热闹`}>
+          {counts.map((c, h) => (
+            <span key={h} className={`hours__col${h === peak && c ? ' is-peak' : ''}`} title={`${h} 点：${c} 次`}>
+              <span className="hours__bar" style={{ height: c ? `${Math.max(6, (c / max) * 100)}%` : '0' }} />
+            </span>
+          ))}
+        </div>
+        <div className="hours__axis" aria-hidden="true">
+          <span>0 点</span>
+          <span>6 点</span>
+          <span>12 点</span>
+          <span>18 点</span>
+          <span>24 点</span>
+        </div>
+        <figcaption className="fine">{peak} 点到 {peak + 1} 点最热闹。{caption}</figcaption>
+      </figure>
+    </section>
+  )
+}
+
+function TodayBody({ feed, species, now }: { feed: StationFeed; species: Species[]; now: Date }) {
   const byId = new Map(species.map((s) => [s.id, s]))
   const acc = new Map(feed.speciesAccuracy.map((a) => [a.speciesId, a]))
   const demo = isDemoFeed(feed)
@@ -136,8 +331,6 @@ function StationBody({ feed, species, now }: { feed: StationFeed; species: Speci
           ))}
         </>
       )}
-
-      {feed.speciesAccuracy.length > 0 ? <AccuracyTable feed={feed} byId={byId} demo={demo} /> : null}
     </>
   )
 }
@@ -266,7 +459,10 @@ function AccuracyTable({ feed, byId, demo }: { feed: StationFeed; byId: Map<stri
           {'复核是脚本模拟的——拿识别结果去比对录音自带的物种标签，录音里同时出现的其他鸟也会被判「错」，所以会出现 0% 这样的数字。'}
         </p>
       ) : (
-        <p className="fine">只统计人工核对过的识别。核对条数少时，正确率不稳。</p>
+        <p className="fine">
+          只统计人工核对过的识别。核对条数少时，正确率不稳。「自动放行」是这种鸟不经人工就上墙的把握门槛：
+          每天随机抽检几条，抽检够多又一直准，门槛才会降低；抽检出错就收回。没有门槛的鸟必须人工听过才上墙。
+        </p>
       )}
       <table className="acc">
         <thead>
@@ -275,6 +471,7 @@ function AccuracyTable({ feed, byId, demo }: { feed: StationFeed; byId: Map<stri
             <th scope="col">核对</th>
             <th scope="col">正确</th>
             <th scope="col">正确率</th>
+            <th scope="col">自动放行</th>
           </tr>
         </thead>
         <tbody>
@@ -293,6 +490,7 @@ function AccuracyTable({ feed, byId, demo }: { feed: StationFeed; byId: Map<stri
                 <td>{n} 条</td>
                 <td>{a.confirmed} 条</td>
                 <td>{n > 0 ? `${Math.round((a.confirmed / n) * 100)}%` : '—'}</td>
+                <td>{a.autoAt != null ? `把握 ≥ ${Math.round(a.autoAt * 100)}%` : '只人工确认'}</td>
               </tr>
             )
           })}

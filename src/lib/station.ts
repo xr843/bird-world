@@ -201,3 +201,106 @@ export function tallyFor(feed: StationFeed, day: string): { heard: number; publi
   if (!t || t.heard === 0) return null
   return { heard: t.heard, published: t.published, pending: t.pending, other: t.heard - t.published - t.pending }
 }
+
+
+export type Range = 'today' | '7' | '30' | 'all'
+
+export interface RangeRow {
+  speciesId: string
+  sci?: string
+  zh?: string
+  count: number
+  first?: string
+  last?: string
+}
+
+/** 往前数 n-1 天的日期键（含今天共 n 天） */
+function sinceKey(now: Date, n: number): string {
+  const d = new Date(now)
+  d.setDate(d.getDate() - (n - 1))
+  return dayKey(d)
+}
+
+/**
+ * 「7 天 / 30 天 / 全部」：每种鸟上墙几次。优先用汇总（dailySpecies / speciesStats，不受明细上限影响），
+ * 旧数据没有汇总时退回用明细数。daily = 每天的总次数（给柱状图），全部时为 null。
+ */
+export function rangeSummary(feed: StationFeed, range: Exclude<Range, 'today'>, now: Date): { rows: RangeRow[]; total: number; daily: { day: string; count: number }[] | null } {
+  const stats = new Map((feed.speciesStats ?? []).map((s) => [s.speciesId, s]))
+  const names = new Map<string, { sci?: string; zh?: string }>()
+  for (const d of feed.detections) if (!names.has(d.speciesId)) names.set(d.speciesId, { sci: d.sci, zh: d.zh })
+  for (const s of feed.speciesStats ?? []) names.set(s.speciesId, { sci: s.sci, zh: s.zh })
+  const counts = new Map<string, number>()
+  let daily: { day: string; count: number }[] | null = null
+  if (range === 'all') {
+    if (feed.speciesStats) for (const s of feed.speciesStats) counts.set(s.speciesId, s.total)
+    else for (const d of feed.detections) counts.set(d.speciesId, (counts.get(d.speciesId) ?? 0) + 1)
+  } else {
+    const n = Number(range)
+    const from = sinceKey(now, n)
+    const perDay = new Map<string, number>()
+    const src = feed.dailySpecies ?? feed.detections.map((d) => ({ day: dayKey(new Date(d.time)), speciesId: d.speciesId, count: 1 }))
+    for (const x of src) {
+      if (x.day < from) continue
+      counts.set(x.speciesId, (counts.get(x.speciesId) ?? 0) + x.count)
+      perDay.set(x.day, (perDay.get(x.day) ?? 0) + x.count)
+    }
+    daily = []
+    for (let i = n - 1; i >= 0; i--) {
+      const d = new Date(now)
+      d.setDate(d.getDate() - i)
+      const k = dayKey(d)
+      daily.push({ day: k, count: perDay.get(k) ?? 0 })
+    }
+  }
+  const rows = [...counts.entries()]
+    .filter(([, c]) => c > 0)
+    .map(([id, c]) => ({ speciesId: id, ...names.get(id), count: c, first: stats.get(id)?.first, last: stats.get(id)?.last }))
+    .sort((a, b) => b.count - a.count)
+  return { rows, total: rows.reduce((t, r) => t + r.count, 0), daily }
+}
+
+/** 物种页的本站档案：累计、首次、最近、按小时（本站时间）、近 30 天每天次数 */
+export function speciesArchive(feed: StationFeed, speciesId: string, now: Date): { total: number; first: string; last: string; hours: number[]; days: { day: string; count: number }[] } | null {
+  if (isDemoFeed(feed)) return null
+  const st = feed.speciesStats?.find((s) => s.speciesId === speciesId)
+  const mine = feed.detections.filter((d) => d.speciesId === speciesId)
+  if (!st && mine.length === 0) return null
+  let total: number, first: string, last: string, hours: number[]
+  if (st) ({ total, first, last, hours } = st)
+  else {
+    const ts = mine.map((d) => d.time).sort()
+    total = mine.length
+    first = ts[0]
+    last = ts[ts.length - 1]
+    hours = hourHistogram(mine).counts
+  }
+  const per = new Map<string, number>()
+  const src = feed.dailySpecies ?? mine.map((d) => ({ day: dayKey(new Date(d.time)), speciesId, count: 1 }))
+  for (const x of src) if (x.speciesId === speciesId) per.set(x.day, (per.get(x.day) ?? 0) + x.count)
+  const days = []
+  for (let i = 29; i >= 0; i--) {
+    const d = new Date(now)
+    d.setDate(d.getDate() - i)
+    const k = dayKey(d)
+    days.push({ day: k, count: per.get(k) ?? 0 })
+  }
+  return { total, first, last, hours, days }
+}
+
+/** 最近一次上墙的记录（给电台页「最近听到」） */
+export function latestDetection(feed: StationFeed): StationDetection | null {
+  let best: StationDetection | null = null
+  for (const d of feed.detections) if (!best || Date.parse(d.time) > Date.parse(best.time)) best = d
+  return best
+}
+
+/** 「3 分钟前」「2 小时前」「12月3日 13:05」 */
+export function ago(iso: string, now: Date): string {
+  const t = new Date(iso)
+  const m = Math.floor((now.getTime() - t.getTime()) / 60000)
+  if (m < 1) return '刚刚'
+  if (m < 60) return `${m} 分钟前`
+  if (m < 24 * 60) return `${Math.floor(m / 60)} 小时前`
+  return `${t.getMonth() + 1}月${t.getDate()}日 ${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}`
+}

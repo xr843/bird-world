@@ -3,7 +3,7 @@ Description=每 10 分钟把 bird-world 电台公开数据推到网站
 
 [Timer]
 OnBootSec=5min
-OnUnitActiveSec=10min
+OnUnitActiveSec=3min
 RandomizedDelaySec=30
 Persistent=true
 

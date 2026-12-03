@@ -28,6 +28,7 @@ CREATE TABLE IF NOT EXISTS reviews (
   decision      TEXT NOT NULL CHECK (decision IN ('correct','wrong','unsure')),
   reviewer      TEXT NOT NULL DEFAULT '站长',
   simulated     INTEGER NOT NULL DEFAULT 0,  -- 1 = 演示用的模拟复核，不是真人听过
+  sampled       INTEGER NOT NULL DEFAULT 0,  -- 1 = 来自「抽检」（系统随机抽的），只有这种复核用来校准自动放行门槛
   note          TEXT,
   decided_at    TEXT NOT NULL
 );
@@ -48,6 +49,11 @@ def connect(path: Path | str) -> sqlite3.Connection:
     con.execute("PRAGMA busy_timeout=30000")
     con.execute("PRAGMA journal_mode=WAL")
     con.executescript(SCHEMA)
+    # 老库补列（CREATE TABLE IF NOT EXISTS 不会给已有的表加列）
+    cols = {r[1] for r in con.execute("PRAGMA table_info(reviews)")}
+    if "sampled" not in cols:
+        con.execute("ALTER TABLE reviews ADD COLUMN sampled INTEGER NOT NULL DEFAULT 0")
+        con.commit()
     return con
 
 
@@ -63,17 +69,18 @@ def upsert_detection(con: sqlite3.Connection, d: dict) -> bool:
 
 
 def set_review(con: sqlite3.Connection, detection_id: int, decision: str, reviewer: str = "站长",
-               simulated: bool = False, note: str | None = None) -> None:
+               simulated: bool = False, note: str | None = None, sampled: bool = False) -> None:
     if decision not in DECISIONS:
         raise ValueError(f"decision 只能是 {DECISIONS}")
     if not con.execute("SELECT 1 FROM detections WHERE id=?", (detection_id,)).fetchone():
         raise KeyError(detection_id)
     con.execute(
-        """INSERT INTO reviews (detection_id, decision, reviewer, simulated, note, decided_at)
-           VALUES (?,?,?,?,?,?)
+        """INSERT INTO reviews (detection_id, decision, reviewer, simulated, note, decided_at, sampled)
+           VALUES (?,?,?,?,?,?,?)
            ON CONFLICT(detection_id) DO UPDATE SET decision=excluded.decision, reviewer=excluded.reviewer,
-             simulated=excluded.simulated, note=excluded.note, decided_at=excluded.decided_at""",
-        (detection_id, decision, reviewer, int(simulated), note, now()))
+             simulated=excluded.simulated, note=excluded.note, decided_at=excluded.decided_at,
+             sampled=MAX(reviews.sampled, excluded.sampled)""",
+        (detection_id, decision, reviewer, int(simulated), note, now(), int(sampled)))
     con.commit()
 
 
@@ -90,6 +97,6 @@ def set_meta(con: sqlite3.Connection, key: str, value: str) -> None:
 
 def all_rows(con: sqlite3.Connection) -> list[sqlite3.Row]:
     return con.execute(
-        """SELECT d.*, r.decision, r.reviewer, r.simulated, r.decided_at
+        """SELECT d.*, r.decision, r.reviewer, r.simulated, r.decided_at, r.sampled
            FROM detections d LEFT JOIN reviews r ON r.detection_id = d.id
            ORDER BY d.time DESC, d.id DESC""").fetchall()

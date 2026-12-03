@@ -3,7 +3,7 @@ Description=每 10 分钟导出一次 bird-world 电台公开数据
 
 [Timer]
 OnBootSec=5min
-OnUnitActiveSec=10min
+OnUnitActiveSec=2min
 Persistent=true
 
 [Install]

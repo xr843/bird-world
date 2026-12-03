@@ -1658,3 +1658,74 @@ a.det__link:hover .det__zh {
 .tally {
   margin: 4px 0 12px;
 }
+
+/* 电台：最近上墙、时间范围 */
+.latest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  font-size: 14px;
+}
+.ranges {
+  display: flex;
+  gap: 6px;
+  margin: 4px 0 20px;
+  flex-wrap: wrap;
+}
+.ranges__btn {
+  font: inherit;
+  font-size: 14px;
+  padding: 4px 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.ranges__btn[aria-selected='true'] {
+  background: var(--seal);
+  border-color: var(--seal);
+  color: var(--on-seal);
+}
+/* 物种页本站档案 */
+.archive {
+  margin: 20px 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.archive__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  margin: 0;
+}
+.archive__charts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 12px;
+}
+.mini {
+  margin: 0;
+}
+.mini__bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 48px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.mini__bar {
+  flex: 1;
+  background: var(--seal);
+  opacity: 0.75;
+  min-width: 2px;
+}
+@media (max-width: 520px) {
+  .archive__charts {
+    grid-template-columns: 1fr;
+  }
+}
