@@ -3,7 +3,10 @@ name = "bird-world-station"
 version = "0.1.0"
 description = "bird-world 电台层：BirdNET-Go 识别结果的人工复核台与公开数据导出"
 requires-python = ">=3.11"
-dependencies = []   # 运行时只用标准库：树莓派上不必装任何包
+dependencies = [
+    "numpy>=2.4.6",
+    "pillow>=13.0.0",
+]   # 运行时只用标准库：树莓派上不必装任何包
 
 [dependency-groups]
 dev = ["pytest>=8"]

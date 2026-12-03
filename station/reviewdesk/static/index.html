@@ -46,7 +46,7 @@ kbd { border:1px solid var(--line); border-radius:3px; padding:0 4px; font-size:
   .keys { display:none; }   /* 手机上没有键盘，快捷键说明收起 */
 }
 .empty { color:var(--muted); padding:24px 0; }
-.spec { display:block; width:100%; height:auto; margin-top:8px; border-radius:4px; background:#000; min-height:40px; }
+.spec { display:block; width:100%; height:auto; margin-top:8px; border-radius:4px; background:#f3ead7; border:1px solid var(--line); min-height:40px; }
 .bout { font-size:12px; padding:0 6px; border-radius:4px; background:var(--sel); margin-left:6px; }
 </style>
 </head>
@@ -128,7 +128,7 @@ function render() {
         ${it.count > 1 ? `<span class="bout">这一阵 ${it.count} 条 · ${hhmm(it.first)}–${hhmm(it.last)}</span>` : ""}
         ${it.decision ? `<span class="tag d-${it.decision}">${LABEL[it.decision]}${it.simulated ? "（模拟）" : ""}</span>` : ""}</div>
       <div class="meta">${fmtTime(it.time)} · #${it.id} · ${esc(it.rule)}${it.birdnetSci !== it.sci ? " · BirdNET 标签 " + esc(it.birdnetSci) : ""}</div>
-      ${i === cur ? `<img class="spec" src="/spectro/${it.id}" alt="声谱图：横轴时间 0–15 秒，纵轴音高 0–12 千赫，亮的地方是声音">
+      ${i === cur ? `<img class="spec" src="/spectro/${it.id}?v=2" alt="声谱图：横轴时间 0–15 秒，纵轴音高 0–10 千赫，颜色越深声音越响（已减去背景噪声）">
         <audio id="player" controls preload="auto" src="/audio/${it.id}"></audio>
         <div class="act">${it.count > 1
           ? '<button class="ok" data-d="correct">这一阵都对</button><button class="bad" data-d="wrong">都错</button><button class="uns" data-d="unsure">都不确定</button>'
@@ -139,7 +139,7 @@ function render() {
   const p = $("#player");
   if (p) p.addEventListener("loadedmetadata", () => { if (p.duration > 6 && p.currentTime < 3) p.currentTime = 3; }, { once: true });
   // 预取下一条的声谱图，切过去时不用等
-  const nx = items[cur + 1]; if (nx) { const im = new Image(); im.src = "/spectro/" + nx.id; }
+  const nx = items[cur + 1]; if (nx) { const im = new Image(); im.src = "/spectro/" + nx.id + "?v=2"; }
 }
 
 async function stats() {

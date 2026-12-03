@@ -184,25 +184,22 @@ def make_handler(app: App):
                 self._json({"error": "not found"}, 404)
 
         def _spectro(self, ident: str):
-            """录音片段的声谱图（PNG），第一次生成后缓存。不用听、扫一眼就能排除空白和噪声。"""
+            """录音片段的声谱图（PNG，与网站物种页同一画法），第一次生成后缓存。扫一眼就能排除空白和噪声。"""
             if not ident.isdigit():
                 return self._json({"error": "bad id"}, 400)
             cache = app.cfg.path("db").parent / "spectro"
             cache.mkdir(exist_ok=True)
-            png = cache / f"{int(ident)}.png"
+            png = cache / f"{int(ident)}.v2.png"   # v2 = 网站同款纸底墨色；换画法就换文件名
             if not png.exists():
                 try:
                     with urllib.request.urlopen(app.client.audio_url(int(ident)), timeout=30) as r:
                         audio = r.read()
-                    out = subprocess.run(
-                        ["ffmpeg", "-hide_banner", "-loglevel", "error", "-i", "pipe:0", "-lavfi",
-                         "showspectrumpic=s=900x160:legend=0:fscale=lin:stop=12000:color=intensity",
-                         "-f", "image2pipe", "-vcodec", "png", "pipe:1"],
-                        input=audio, capture_output=True, timeout=30, check=True).stdout
+                    from . import spectro   # 要 numpy / Pillow；缺了只影响声谱图，不影响复核
+                    out = spectro.render(audio)
                     tmp = png.with_suffix(".tmp")
                     tmp.write_bytes(out)
                     tmp.replace(png)
-                except (OSError, urllib.error.URLError, subprocess.SubprocessError) as e:
+                except (OSError, ImportError, ValueError, urllib.error.URLError, subprocess.SubprocessError) as e:
                     return self._json({"error": f"生成声谱图失败：{type(e).__name__}"}, 502)
             body = png.read_bytes()
             self.send_response(200)

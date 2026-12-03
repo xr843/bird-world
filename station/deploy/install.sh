@@ -112,7 +112,7 @@ esac
 
 say "安装依赖"
 run apt-get update
-run apt-get install -y ffmpeg python3 python3-yaml curl alsa-utils logrotate
+run apt-get install -y ffmpeg python3 python3-yaml python3-numpy python3-pil curl alsa-utils logrotate
 
 say "创建用户与目录（$SVC_USER, $DATA）"
 if ! id "$SVC_USER" >/dev/null 2>&1; then run useradd --system --create-home --groups audio "$SVC_USER"; fi
