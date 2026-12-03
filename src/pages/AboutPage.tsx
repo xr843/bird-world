@@ -147,12 +147,12 @@ export function AboutPage({ source, species }: { source: SpeciesSource; species:
       </ul>
       <p>
         约三分之一的录音里还会同时冒出另一种鸟，所以电台的识别结果必须经人工复核才公开。窗外的真实录音比这些近距离录音更难认。方法与局限见{' '}
-        <Ext href={EVAL}>实测报告</Ext>。
+        <Ext href={EVAL}>实测报告</Ext>。电台上线后，每种鸟在本站窗外的实测正确率见<Link href="/station">电台页</Link>底部，随人工复核持续更新。
       </p>
 
       <h2>隐私</h2>
       <p>
-        访问统计使用 Cloudflare Web Analytics，不使用 cookie、不收集个人信息。电台公开的位置只到城市一级，不公开任何录音片段；录到人声的片段会直接丢弃。
+        访问统计使用 Cloudflare Web Analytics，不使用 cookie、不收集个人信息。电台公开的位置只到省份一级，不公开任何录音片段；录到人声的片段会直接丢弃。
       </p>
 
       <h2>致谢</h2>

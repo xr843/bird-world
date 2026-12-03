@@ -53,9 +53,9 @@ microphone outside the window → USB sound card → Raspberry Pi 5 (indoors)
 
 - Recognition runs entirely on the Raspberry Pi; it keeps working offline and catches up when the network returns.
 - Clips containing human speech are discarded. The public site never publishes audio from the station.
-- The station page currently shows **clearly labelled demo data** (a station simulated with public recordings); real records will replace it once the hardware is installed.
+- The station has been live since 3 December 2026: the station page shows real detections from the window microphone, each either confirmed by a human or auto-released under the rule above, plus each species' measured accuracy at this station.
 
-![Station page (demo data)](docs/screenshots/station-desktop.jpg)
+![Station page](docs/screenshots/station-desktop.jpg)
 
 ## Repository layout
 
