@@ -97,7 +97,23 @@ def build_feed(con, rule: ReleaseRule, station: dict, max_detections: int = 500,
         "generatedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "detections": dets,
         "speciesAccuracy": species_accuracy(rows),
+        "dailyTally": daily_tally(rows, rule),
     }
+
+
+def daily_tally(rows, rule: ReleaseRule, days: int = 14) -> list[dict]:
+    """每天 AI 一共识别多少条、上墙多少、还在等复核多少（其余是被判错或拿不准的）。
+    日期取记录时间里的本地日期（BirdNET-Go 存的是带本站时区的时间）。"""
+    t: dict[str, dict] = {}
+    for r in rows:
+        day = str(r["time"])[:10]
+        d = t.setdefault(day, {"day": day, "heard": 0, "published": 0, "pending": 0})
+        d["heard"] += 1
+        if classify(r, rule) is not None:
+            d["published"] += 1
+        elif r["decision"] is None:
+            d["pending"] += 1
+    return [t[k] for k in sorted(t, reverse=True)[:days]]
 
 
 def write_feed(feed: dict, path: Path) -> Path:

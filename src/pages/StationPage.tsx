@@ -13,6 +13,7 @@ import {
   shortModel,
   sizeTier,
   sortAccuracy,
+  tallyFor,
   type DayBlock,
   type DetectionGroup,
   type FeedState,
@@ -126,6 +127,7 @@ function StationBody({ feed, species, now }: { feed: StationFeed; species: Speci
         <>
           {!demo && shown.day !== today ? <p className="fine today-note">今天还没有新记录</p> : null}
           <Overview block={shown} title={dayTitle(shown.day, today, demo)} byId={byId} />
+          {demo ? null : <Tally feed={feed} day={shown.day} title={dayTitle(shown.day, today, demo)} />}
           <Why model={feed.station.model} />
           <HourChart block={shown} />
           <DaySection block={shown} title={dayTitle(shown.day, today, demo)} byId={byId} acc={acc} demo={demo} anchors />
@@ -137,6 +139,18 @@ function StationBody({ feed, species, now }: { feed: StationFeed; species: Speci
 
       {feed.speciesAccuracy.length > 0 ? <AccuracyTable feed={feed} byId={byId} demo={demo} /> : null}
     </>
+  )
+}
+
+/** 这一天 AI 一共识别了多少：上墙的只是把过关的那部分，其余的也说清楚去哪了 */
+function Tally({ feed, day, title }: { feed: StationFeed; day: string; title: string }) {
+  const t = tallyFor(feed, day)
+  if (!t) return null
+  return (
+    <p className="tally fine">
+      AI {title}一共识别 {t.heard} 条：上墙 {t.published} 条，待人工复核 {t.pending} 条
+      {t.other > 0 ? `，${t.other} 条被判为误报或拿不准、不公开` : ''}。
+    </p>
   )
 }
 

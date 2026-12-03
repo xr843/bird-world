@@ -138,6 +138,20 @@ export function validateFeed(raw: unknown): Verdict {
     })
   }
 
+  let dailyTally: StationFeed['dailyTally']
+  if (r.dailyTally !== undefined) {
+    if (!Array.isArray(r.dailyTally) || r.dailyTally.length > 60) return bad('dailyTally')
+    dailyTally = []
+    for (const [i, t0] of r.dailyTally.entries()) {
+      const t = t0 as Record<string, unknown>
+      if (!t || typeof t !== 'object') return bad(`dailyTally[${i}]`)
+      if (typeof t.day !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(t.day)) return bad(`dailyTally[${i}].day`)
+      if (!count(t.heard) || !count(t.published) || !count(t.pending)) return bad(`dailyTally[${i}].counts`)
+      if ((t.published as number) + (t.pending as number) > (t.heard as number)) return bad(`dailyTally[${i}].counts`)
+      dailyTally.push({ day: t.day, heard: t.heard as number, published: t.published as number, pending: t.pending as number })
+    }
+  }
+
   return {
     ok: true,
     value: {
@@ -151,6 +165,7 @@ export function validateFeed(raw: unknown): Verdict {
       generatedAt: r.generatedAt as string,
       detections,
       speciesAccuracy,
+      ...(dailyTally ? { dailyTally } : {}),
     },
   }
 }

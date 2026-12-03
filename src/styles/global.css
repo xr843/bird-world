@@ -1147,6 +1147,7 @@ a.det__link:hover .det__zh {
 }
 .det__time,
 .det__acc {
+  flex-basis: 100%; /* 复核说明总是另起一行：只有一个标签时也不和标签挤在同一行 */
   font-size: 13px;
   color: var(--muted);
 }
@@ -1622,4 +1623,38 @@ a.det__link:hover .det__zh {
   .sources__item {
     grid-template-columns: 1fr;
   }
+}
+
+/* 首页电台入口、物种页「本站听到过」 */
+.teaser,
+.heard {
+  margin: 12px 0 0;
+}
+.teaser__link,
+.heard__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 14px;
+  background: var(--card, transparent);
+}
+.teaser__link:hover,
+.heard__link:hover {
+  border-color: var(--seal);
+  color: var(--seal);
+}
+.teaser__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--seal);
+  flex: none;
+}
+.tally {
+  margin: 4px 0 12px;
 }

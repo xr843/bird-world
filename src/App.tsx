@@ -46,6 +46,8 @@ export function App({ species = SPECIES, source = SPECIES_SOURCE, now, loadFeed 
   const [filters, setFilters] = useState<Filters>({ query: '', family: '', thisMonth: false })
   const find = (id: string) => (species === SPECIES ? getSpecies(id) : species.find((s) => s.id === id))
   const sp = route.name === 'species' ? find(route.id) : undefined
+  // 电台数据只取一次，首页入口、物种页「本站听到过」、电台页共用
+  const feed = useFeed(loadFeed)
 
   // 路由切换：更新标题、回到顶部、把焦点移到新页面标题（屏幕阅读器能感知换页）
   const first = useRef(true)
@@ -92,15 +94,15 @@ export function App({ species = SPECIES, source = SPECIES_SOURCE, now, loadFeed 
 
       <main id="main" className="main">
         {route.name === 'home' ? (
-          <Home species={species} filters={filters} setFilters={setFilters} monthIndex={monthIndex} />
+          <Home species={species} filters={filters} setFilters={setFilters} monthIndex={monthIndex} feed={feed} now={today} />
         ) : route.name === 'species' ? (
           sp ? (
-            <SpeciesPage key={sp.id} species={sp} monthIndex={monthIndex} />
+            <SpeciesPage key={sp.id} species={sp} monthIndex={monthIndex} feed={feed} />
           ) : (
             <NotFound what="这种鸟" />
           )
         ) : route.name === 'station' ? (
-          <StationRoute species={species} now={today} loadFeed={loadFeed} />
+          <StationPage species={species} state={feed} now={today} />
         ) : route.name === 'about' ? (
           <AboutPage source={source} species={species} />
         ) : (
@@ -126,11 +128,6 @@ function NavLink({ href, current, children }: { href: string; current: boolean; 
       {children}
     </Link>
   )
-}
-
-function StationRoute({ species, now, loadFeed }: { species: Species[]; now: Date; loadFeed?: () => Promise<FeedState> }) {
-  const state = useFeed(loadFeed)
-  return <StationPage species={species} state={state} now={now} />
 }
 
 function NotFound({ what }: { what: string }) {

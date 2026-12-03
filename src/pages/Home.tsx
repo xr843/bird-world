@@ -6,17 +6,22 @@ import { monthName } from '../lib/format'
 import { Link } from '../router'
 import { NoPlate, PlateCreditShort, PlateImage } from '../components/Plate'
 import { MonthStrip } from '../components/MonthStrip'
+import { stationSummary, type FeedState } from '../lib/station'
 
 export function Home({
   species,
   filters,
   setFilters,
   monthIndex,
+  feed,
+  now,
 }: {
   species: Species[]
   filters: Filters
   setFilters: (f: Filters) => void
   monthIndex: number
+  feed?: FeedState
+  now?: Date
 }) {
   const shown = useMemo(() => filterSpecies(species, filters, monthIndex), [species, filters, monthIndex])
   const families = useMemo(() => familiesOf(species), [species])
@@ -36,6 +41,7 @@ export function Home({
         <p className="hero__lede">
           看古典博物画，听真实鸣声，读带出处的简介。<span className="keep">插图全部取自 18–19 世纪的公有领域图谱。</span>
         </p>
+        <StationTeaser feed={feed} now={now ?? new Date()} />
       </section>
 
       <form className="filters" role="search" onSubmit={(e) => e.preventDefault()}>
@@ -127,5 +133,22 @@ export function Home({
         </>
       )}
     </>
+  )
+}
+
+/** 首页上的电台入口：窗外电台在实时运行，图鉴墙上原本看不出来 */
+function StationTeaser({ feed, now }: { feed?: FeedState; now: Date }) {
+  if (feed?.status !== 'ready') return null
+  const s = stationSummary(feed.feed, now)
+  if (!s) return null
+  const [, m, d] = s.day.split('-').map(Number)
+  const when = s.isToday ? '今天' : `${m}月${d}日`
+  return (
+    <p className="teaser">
+      <Link href="/station" className="teaser__link">
+        <span className="teaser__dot" aria-hidden="true" />
+        窗外电台{when}听到 {s.species} 种鸟 · {s.total} 次<span aria-hidden="true"> →</span>
+      </Link>
+    </p>
   )
 }

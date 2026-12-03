@@ -10,11 +10,12 @@ from datetime import datetime
 STATION = {"name": (str, True), "city": (str, True), "since": (str, True), "model": (str, True),
            "demo": (bool, False)}
 FEED = {"station": (dict, True), "generatedAt": (str, True), "detections": (list, True),
-        "speciesAccuracy": (list, True)}
+        "speciesAccuracy": (list, True), "dailyTally": (list, False)}
 DETECTION = {"speciesId": (str, True), "sci": (str, True), "zh": (str, False), "time": (str, True),
              "confidence": ((int, float), True), "review": (str, True), "clip": (str, False)}
 ACCURACY = {"speciesId": (str, True), "sci": (str, False), "zh": (str, False), "confirmed": (int, True),
             "rejected": (int, True)}
+TALLY = {"day": (str, True), "heard": (int, True), "published": (int, True), "pending": (int, True)}
 REVIEW_VALUES = {"confirmed", "auto"}
 
 
@@ -50,3 +51,8 @@ def validate_feed(f: dict) -> None:
         datetime.fromisoformat(d["time"])
     for i, a in enumerate(f["speciesAccuracy"]):
         _obj(a, ACCURACY, f"speciesAccuracy[{i}]")
+    for i, t in enumerate(f.get("dailyTally", [])):
+        _obj(t, TALLY, f"dailyTally[{i}]")
+        datetime.strptime(t["day"], "%Y-%m-%d")
+        if min(t["heard"], t["published"], t["pending"]) < 0 or t["published"] + t["pending"] > t["heard"]:
+            raise SchemaError(f"dailyTally[{i}] 计数不对")

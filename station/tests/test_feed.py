@@ -161,3 +161,23 @@ def test_feed_newest_first_and_capped(con, rule):
         add(con, i + 1, "pycnonotus-sinensis", 0.95, time=f"2026-11-29T08:{i:02d}:00+08:00")
     f = build_feed(con, rule, STATION_CFG, max_detections=3)
     assert [d["time"][11:16] for d in f["detections"]] == ["08:09", "08:08", "08:07"]
+
+
+def test_daily_tally_counts_everything_heard(con, rule):
+    """每天的总数含没公开的：上墙 = 人工确认 + 自动放行；待复核 = 没标且不够自动放行；其余是标错/不确定。"""
+    d1, d2 = "2026-12-03T08:00:00+08:00", "2026-12-02T08:00:00+08:00"
+    add(con, 1, "pycnonotus-sinensis", 0.95, time=d1)                 # 自动放行
+    add(con, 2, "pycnonotus-sinensis", 0.50, "correct", time=d1)      # 人工确认
+    add(con, 3, "pycnonotus-sinensis", 0.50, time=d1)                 # 待复核
+    add(con, 4, "anser-caerulescens", 0.99, time=d1)                  # 罕见种高把握：待复核
+    add(con, 5, "pycnonotus-sinensis", 0.60, "wrong", time=d1)        # 判错
+    add(con, 6, "pycnonotus-sinensis", 0.60, "unsure", time=d2)       # 拿不准
+    f = build_feed(con, rule, STATION_CFG)
+    assert f["dailyTally"] == [
+        {"day": "2026-12-03", "heard": 5, "published": 2, "pending": 2},
+        {"day": "2026-12-02", "heard": 1, "published": 0, "pending": 0},
+    ]
+    schema.validate_feed(f)
+    bad = {**f, "dailyTally": [{"day": "2026-12-03", "heard": 1, "published": 1, "pending": 1}]}
+    with pytest.raises(schema.SchemaError):
+        schema.validate_feed(bad)

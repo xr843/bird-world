@@ -1,3 +1,4 @@
+import { speciesHeard, type FeedState } from '../lib/station'
 import type { Species } from '../data/types'
 import { formatPlateNo, plateNumber } from '../data/load'
 import { formatInt } from '../lib/format'
@@ -7,7 +8,7 @@ import { MonthChart } from '../components/MonthChart'
 import { Intro } from '../components/Intro'
 import { AI_CHECK_NOTE, RecordingItem } from '../components/RecordingItem'
 
-export function SpeciesPage({ species, monthIndex }: { species: Species; monthIndex: number }) {
+export function SpeciesPage({ species, monthIndex, feed }: { species: Species; monthIndex: number; feed?: FeedState }) {
   const s = species
   const maxProv = Math.max(1, ...s.provinces.map((p) => p.count))
   return (
@@ -52,6 +53,8 @@ export function SpeciesPage({ species, monthIndex }: { species: Species; monthIn
               <dd>{formatInt(s.chinaObs)} 条研究级观察</dd>
             </div>
           </dl>
+
+          <HeardHere feed={feed} speciesId={s.id} />
 
           {s.nameNote ? (
             <aside className="note" aria-label="名称说明">
@@ -113,5 +116,22 @@ export function SpeciesPage({ species, monthIndex }: { species: Species; monthIn
         </section>
       </div>
     </article>
+  )
+}
+
+/** 「本站窗外电台听到过」：只在电台真的听到过这种鸟时出现 */
+function HeardHere({ feed, speciesId }: { feed?: FeedState; speciesId: string }) {
+  if (feed?.status !== 'ready') return null
+  const h = speciesHeard(feed.feed, speciesId)
+  if (!h) return null
+  const t = new Date(h.last)
+  const last = `${t.getMonth() + 1}月${t.getDate()}日 ${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}`
+  return (
+    <p className="heard">
+      <Link href={`/station#det-${speciesId}`} className="heard__link">
+        <span className="teaser__dot" aria-hidden="true" />
+        本站窗外电台听到过 {h.count} 次 · 最近一次 {last}<span aria-hidden="true"> →</span>
+      </Link>
+    </p>
   )
 }

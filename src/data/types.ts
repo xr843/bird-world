@@ -102,6 +102,8 @@ export interface StationFeed {
   detections: StationDetection[]
   /** 本站每个物种的人工复核结果，用来算实测正确率。sci/zh 供图鉴未收的物种显示名称 */
   speciesAccuracy: { speciesId: string; sci?: string; zh?: string; confirmed: number; rejected: number }[]
+  /** 最近 14 天每天 AI 一共识别了多少条（本站时区日期，新的在前），含没公开的：让读者知道上墙的只是其中把过关的一部分。旧数据可无 */
+  dailyTally?: { day: string; heard: number; published: number; pending: number }[]
 }
 
 export interface StationDetection {

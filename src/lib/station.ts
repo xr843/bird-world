@@ -175,3 +175,29 @@ export function sortAccuracy<T extends { confirmed: number; rejected: number }>(
 export function shortModel(model: string): string {
   return model.split(/\s\+\s|（|\(/)[0].trim() || model
 }
+
+
+/** 首页入口用：今天听到几种几次；今天还没有就退到最近有记录的那天。演示数据不算 */
+export function stationSummary(feed: StationFeed, now: Date): { day: string; isToday: boolean; species: number; total: number } | null {
+  if (isDemoFeed(feed) || feed.detections.length === 0) return null
+  const days = daysOf(groupDetections(feed.detections))
+  const today = dayKey(now)
+  const d = days.find((x) => x.day === today) ?? days[0]
+  return d ? { day: d.day, isToday: d.day === today, species: d.groups.length, total: d.total } : null
+}
+
+/** 物种页用：本站电台听到这个物种几次、最近一次是什么时候。演示数据不算 */
+export function speciesHeard(feed: StationFeed, speciesId: string): { count: number; last: string } | null {
+  if (isDemoFeed(feed)) return null
+  const items = feed.detections.filter((d) => d.speciesId === speciesId)
+  if (items.length === 0) return null
+  const last = items.reduce((a, b) => (Date.parse(b.time) > Date.parse(a.time) ? b : a)).time
+  return { count: items.length, last }
+}
+
+/** 电台页用：某一天 AI 一共识别了多少，上墙多少、待复核多少、其余（判错或拿不准）多少 */
+export function tallyFor(feed: StationFeed, day: string): { heard: number; published: number; pending: number; other: number } | null {
+  const t = feed.dailyTally?.find((x) => x.day === day)
+  if (!t || t.heard === 0) return null
+  return { heard: t.heard, published: t.published, pending: t.pending, other: t.heard - t.published - t.pending }
+}
