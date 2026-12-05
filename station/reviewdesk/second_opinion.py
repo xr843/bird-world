@@ -2,11 +2,12 @@
 
 为什么：BirdNET 一天认出上千条，不可能每条人工听。Perch v2（Google Research，Apache-2.0）和 BirdNET
 （康奈尔）是两个团队、两套训练数据，两个独立模型都说是同一种鸟，比单个模型可信得多。
-2026-12-05 用 200 条本站录音实测（eval/cross_check_perch.py）：BirdNET 把握 0.5–0.6 的只有 42% 得到 Perch 支持，
-0.6–0.7 为 64%，0.7–0.85 为 86%，≥ 0.85 为 94%。
+2026-12-05 用 200 条本站录音实测（eval/cross_check_perch.py；树莓派用的华南区域模型）：按下面的 support 标准，
+BirdNET 把握 0.5–0.6 的只有 36% 得到 Perch 支持，0.6–0.7 为 44%，0.7–0.85 为 78%，≥ 0.85 为 94%。
 
 判定（每段录音约 15 秒，按 5 秒窗、2.5 秒步长切片，每个物种取各窗最高分）：
-- support：BirdNET 的物种在 Perch 里的分数 ≥ SUPPORT_P，或排进 Perch 前 TOP_K 名
+- support：BirdNET 的物种在 Perch 里的分数 ≥ SUPPORT_P。
+  不用「排进前 K 名」：区域模型去掉了区域外的物种，分数只有 1% 的鸟也会排进前 5，太宽。
 - top1：Perch 全段最高分的物种就是 BirdNET 的物种（更严，给名单外的鸟用）
 
 只给鸟做（哺乳动物、人造声音、虫蛙不做，所以它们永远拿不到「双模型一致」）。
@@ -23,8 +24,8 @@ from pathlib import Path
 import numpy as np
 
 SR, WIN, HOP = 32000, 160000, 80000
-SUPPORT_P = 0.10
-TOP_K = 5
+SUPPORT_P = 0.05
+TOP_K = 5   # 只用于记录，不参与判定
 MODEL_NAME = "perch-v2"
 
 # BirdNET 学名 -> Perch（iNaturalist 分类）里可能的写法。两边分类体系不同的种才需要写。
@@ -68,7 +69,7 @@ def judge(p: np.ndarray, labels: list[str], index: dict[str, int], birdnet_sci: 
     top = [labels[i] for i in order[:TOP_K]]
     own = max((float(p[index[n]]) for n in names), default=0.0)
     return {"own_p": round(own, 4), "top1": labels[order[0]], "top1_p": round(float(p[order[0]]), 4),
-            "support": bool(names) and (own >= SUPPORT_P or any(n in top for n in names)),
+            "support": bool(names) and own >= SUPPORT_P,
             "top1_agree": labels[order[0]] in names,
             "known": bool(names)}
 
@@ -76,6 +77,8 @@ def judge(p: np.ndarray, labels: list[str], index: dict[str, int], birdnet_sci: 
 class Perch:
     def __init__(self, model: Path, labels: Path, rest_logit: float | None = None, threads: int = 1):
         import onnxruntime as ort   # 只在监测站的 perch 虚拟环境里有；复核台其余功能不依赖它
+        if hasattr(ort, "disable_telemetry_events"):
+            ort.disable_telemetry_events()   # 新版 onnxruntime 默认开遥测；监测站不往外发任何东西
         o = ort.SessionOptions()
         o.intra_op_num_threads = threads
         o.inter_op_num_threads = 1

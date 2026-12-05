@@ -30,21 +30,14 @@ def test_probs_takes_max_over_windows():
     assert p[0] == pytest.approx(p[1]) and p[0] > 0.9
 
 
-def test_judge_support_by_score_or_rank():
-    p = np.array([0.70, 0.12, 0.05, 0.08, 0.05])
+def test_judge_support_by_score_only():
+    p = np.array([0.70, 0.12, 0.05, 0.08, 0.04])
     assert so.judge(p, LABELS, INDEX, "Pycnonotus sinensis") == {
         "own_p": 0.7, "top1": "Pycnonotus sinensis", "top1_p": 0.7, "support": True, "top1_agree": True, "known": True}
     r = so.judge(p, LABELS, INDEX, "Spilopelia chinensis")
     assert r["support"] and not r["top1_agree"]        # 0.12 ≥ SUPPORT_P
-    r = so.judge(np.array([0.9, 0.01, 0.01, 0.01, 0.01, 0.0] + [0.0] * 0), LABELS, INDEX, "Tarsiger cyanurus")
-    assert r["support"]                                 # 分数低但仍排进前 5
-
-
-def test_judge_low_and_out_of_top_k_is_no_support():
-    labels = [f"Sp {i}" for i in range(10)]
-    idx = {s: i for i, s in enumerate(labels)}
-    p = np.linspace(0.5, 0.01, 10)
-    assert not so.judge(p, labels, idx, "Sp 9")["support"]
+    assert so.judge(p, LABELS, INDEX, "Parus cinereus")["support"]          # 正好 0.05
+    assert not so.judge(p, LABELS, INDEX, "Tarsiger cyanurus")["support"]   # 排第 5 但只有 0.04：不算
 
 
 def test_judge_synonyms_and_unknown_species():
