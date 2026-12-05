@@ -1,4 +1,4 @@
-"""命令行入口：reviewdesk serve | poll | export | push | push-file | second-opinion。"""
+"""命令行入口：reviewdesk serve | poll | export | push | push-file | second-opinion | health。"""
 from __future__ import annotations
 
 import argparse
@@ -40,6 +40,7 @@ def main(argv=None) -> int:
     pu.add_argument("--timeout", type=float, default=20, help="单次请求超时秒数")
     so = sub.add_parser("second-opinion", help="用第二个模型（Perch）把还没复听过的鸟类记录再听一遍")
     so.add_argument("--limit", type=int, help="本次最多处理多少条（默认 config [second_opinion].limit 或 200）")
+    sub.add_parser("health", help="输出体检统计 JSON（识别、复听积压、近 7 天双模型一致率）")
     pf = sub.add_parser("push-file", help="推一个已导出的 feed.json（中转用，不需要复核台数据库）")
     pf.add_argument("feed", help="feed.json 路径")
     pf.add_argument("--endpoint", help="推送地址（也可用环境变量 BW_FEED_ENDPOINT）")
@@ -73,6 +74,9 @@ def main(argv=None) -> int:
         print(f"已写 {p}：上墙 {len(f['detections'])} 条（人工确认 {n['confirmed']}，自动放行 {n['auto']}，双模型一致 {n['agree']}）")
     elif a.cmd == "push":
         return do_push(a, cfg, con, rule, species)
+    elif a.cmd == "health":
+        from . import health
+        print(json.dumps(health.stats(con, species), ensure_ascii=False))
     elif a.cmd == "second-opinion":
         from . import second_opinion
         sc = cfg.raw.get("second_opinion", {})

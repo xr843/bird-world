@@ -109,6 +109,26 @@ sudo -u birder python3 -m reviewdesk.cli -c <数据目录>/reviewdesk/station.to
 - 网络错误、超时、429/5xx 重试 3 次（间隔 2、4、8 秒）；口令错（401）或数据被拒（400）不重试。失败时退出码非 0。
 - 每次结果记在 `<数据目录>/reviewdesk/push-state.json`。`doctor.sh` 会检查最近 30 分钟内是否推成功过，以及口令文件的权限。
 
+## 不用每天人工复核：第二意见 + 自动体检
+
+**第二意见**：Google Perch v2（Google Research，Apache-2.0）把 BirdNET 认出的每段鸟类录音独立再听一遍。
+两个模型是不同团队、不同训练数据做的，都听出同一种鸟的记录自动上墙，网站标「双模型一致」（`review=agree`）：
+本地常见鸟要 BirdNET 把握 ≥ 60% 且 Perch 给这种鸟的分数 ≥ 5%；名单外的鸟要 BirdNET ≥ 70% 且 Perch 的第一答案就是它。
+人工标「错 / 不确定」的仍然一律不上墙。用 200 条本站录音实测的一致率见 `reviewdesk/second_opinion.py` 开头（`eval/cross_check_perch.py` 可复现）。
+两个模型一致不等于一定对：它们可能在同一类声音上一起认错。
+
+```bash
+# 树莓派上：模型目录放 Perch v2 区域模型（huggingface.co/tphakala/Perch-v2-Models 的 regional/<区域>/）和 rest_logit 文件
+sudo /opt/bird-world/station/deploy/install-second-opinion.sh --model-dir <目录> [--wheels <onnxruntime 安装包目录>]
+```
+
+之后每 5 分钟复听一批新记录（区域模型在树莓派 5 上单核约 2 秒一条，优先级低于实时识别）。
+
+**自动体检**（`python -m reviewdesk.watch`，在中转电脑上用 cron 每 30 分钟跑）：经 SSH 取 `reviewdesk health` 的统计和系统状态，
+检查白天是否长时间没有识别（麦克风掉了）、复听是否停了、是否有某种鸟被系统性认错（识别很多但 Perch 几乎不支持）、
+服务 / 温度 / 降频 / 磁盘，以及网站是否停更。同一问题连续两次都在才提醒，恢复了再说一声；没问题就安静。
+每周一另存一份周报。设置见 `reviewdesk/watch.py` 开头。
+
 ## 推荐硬件
 
 | 物品 | 为什么 |
