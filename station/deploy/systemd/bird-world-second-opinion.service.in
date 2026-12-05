@@ -1,0 +1,18 @@
+[Unit]
+Description=bird-world 第二意见：Perch v2 把新的鸟类识别再听一遍
+After=birdnet-go.service bird-world-reviewdesk.service
+
+[Service]
+Type=oneshot
+User=@USER@
+Group=@USER@
+WorkingDirectory=@APP@/station
+ExecStart=@DATA@/perch/venv/bin/python -m reviewdesk.cli -c @DATA@/reviewdesk/station.toml second-opinion
+# 让出 CPU：识别（BirdNET-Go）优先，复听慢一点没关系
+Nice=15
+CPUQuota=100%
+TimeoutStartSec=30min
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=@DATA@/reviewdesk

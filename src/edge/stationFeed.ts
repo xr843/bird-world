@@ -110,7 +110,7 @@ export function validateFeed(raw: unknown): Verdict {
     if (!optStr(d.zh, 50)) return bad(`detections[${i}].zh`)
     if (!isTime(d.time)) return bad(`detections[${i}].time`)
     if (typeof d.confidence !== 'number' || !(d.confidence >= 0 && d.confidence <= 1)) return bad(`detections[${i}].confidence`)
-    if (d.review !== 'confirmed' && d.review !== 'auto') return bad(`detections[${i}].review`)
+    if (d.review !== 'confirmed' && d.review !== 'auto' && d.review !== 'agree') return bad(`detections[${i}].review`)
     detections.push({
       speciesId: d.speciesId,
       sci: d.sci,

@@ -1,4 +1,4 @@
-"""命令行入口：reviewdesk serve | poll | export | push | push-file。"""
+"""命令行入口：reviewdesk serve | poll | export | push | push-file | second-opinion。"""
 from __future__ import annotations
 
 import argparse
@@ -38,6 +38,8 @@ def main(argv=None) -> int:
     pu.add_argument("--token-file", help="推送口令文件（也可用 BW_FEED_TOKEN_FILE 或 [push].token_file；默认 /etc/bird-world/feed-token）")
     pu.add_argument("--allow-demo", action="store_true", help="允许推送演示数据（station.demo = true）")
     pu.add_argument("--timeout", type=float, default=20, help="单次请求超时秒数")
+    so = sub.add_parser("second-opinion", help="用第二个模型（Perch）把还没复听过的鸟类记录再听一遍")
+    so.add_argument("--limit", type=int, help="本次最多处理多少条（默认 config [second_opinion].limit 或 200）")
     pf = sub.add_parser("push-file", help="推一个已导出的 feed.json（中转用，不需要复核台数据库）")
     pf.add_argument("feed", help="feed.json 路径")
     pf.add_argument("--endpoint", help="推送地址（也可用环境变量 BW_FEED_ENDPOINT）")
@@ -68,9 +70,20 @@ def main(argv=None) -> int:
         f = feed.build_feed(con, rule, cfg.station, cfg.raw.get("export", {}).get("max_detections", 500), species)
         p = feed.write_feed(f, Path(a.out) if a.out else cfg.path("feed"))
         n = count_reviews(f)
-        print(f"已写 {p}：上墙 {len(f['detections'])} 条（人工确认 {n['confirmed']}，自动放行 {n['auto']}）")
+        print(f"已写 {p}：上墙 {len(f['detections'])} 条（人工确认 {n['confirmed']}，自动放行 {n['auto']}，双模型一致 {n['agree']}）")
     elif a.cmd == "push":
         return do_push(a, cfg, con, rule, species)
+    elif a.cmd == "second-opinion":
+        from . import second_opinion
+        sc = cfg.raw.get("second_opinion", {})
+        if not sc.get("model"):
+            print("config 里没有 [second_opinion].model，跳过", file=sys.stderr)
+            return 0
+        perch = second_opinion.Perch(cfg.base / sc["model"], cfg.base / sc["labels"],
+                                     sc.get("rest_logit"), int(sc.get("threads", 1)))
+        res = second_opinion.run(con, perch, client.audio_url, species, a.limit or int(sc.get("limit", 200)),
+                                 log=lambda m: print(m, file=sys.stderr, flush=True))
+        print(json.dumps(res, ensure_ascii=False))
     elif a.cmd == "serve":
         from .auth import Auth, load_or_create_token
         from .server import App, serve

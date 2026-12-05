@@ -125,6 +125,11 @@ describe('POST 校验', () => {
     expect((await handlePost({ request: post(badReview), env: e })).status).toBe(400)
   })
 
+  it('双模型一致（review=agree）是合法值', () => {
+    const f = feed({ detections: [{ speciesId: 'a', sci: 'A', time: '2026-12-01T00:00:00Z', confidence: 0.65, review: 'agree' }] })
+    expect(validateFeed(f).ok).toBe(true)
+  })
+
   it('仓库里的演示数据本身能通过校验', () => {
     const demo = JSON.parse(readFileSync(fileURLToPath(new URL('../../public/station/demo-feed.json', import.meta.url)), 'utf8'))
     expect(findLocationKey(demo)).toBeNull()

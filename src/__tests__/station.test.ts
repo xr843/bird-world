@@ -51,17 +51,19 @@ describe('dayKey', () => {
 })
 
 describe('groupDetections', () => {
-  const d = (id: string, time: string, review: 'confirmed' | 'auto', c = 0.8) => ({ speciesId: id, sci: id, time, confidence: c, review })
+  const d = (id: string, time: string, review: 'confirmed' | 'auto' | 'agree', c = 0.8) => ({ speciesId: id, sci: id, time, confidence: c, review })
   it('同种同日合并，组间按最后听到倒序，计数与最高置信正确', () => {
     const g = groupDetections([
       d('a', '2026-11-29T08:00:00+08:00', 'auto', 0.6),
       d('b', '2026-11-29T09:00:00+08:00', 'confirmed'),
       d('a', '2026-11-29T10:00:00+08:00', 'confirmed', 0.9),
       d('a', '2026-11-28T10:00:00+08:00', 'auto'),
+      d('b', '2026-11-29T07:00:00+08:00', 'agree', 0.65),
     ])
     expect(g.map((x) => x.speciesId)).toEqual(['a', 'b', 'a'])
     expect(g[0].items).toHaveLength(2)
-    expect(g[0]).toMatchObject({ confirmed: 1, auto: 1, maxConfidence: 0.9, first: '2026-11-29T08:00:00+08:00', last: '2026-11-29T10:00:00+08:00' })
+    expect(g[0]).toMatchObject({ confirmed: 1, auto: 1, agree: 0, maxConfidence: 0.9, first: '2026-11-29T08:00:00+08:00', last: '2026-11-29T10:00:00+08:00' })
+    expect(g[1]).toMatchObject({ confirmed: 1, auto: 0, agree: 1 })
   })
   it('显示名：图鉴名 > feed 中文名 > 学名', () => {
     expect(displayName('白头鹎', '白头翁', 'P s')).toBe('白头鹎')

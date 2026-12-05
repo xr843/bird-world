@@ -33,7 +33,7 @@ def test_validator_matches_types_ts():
     assert ts_fields("StationFeed") == {k: r for k, (_, r) in schema.FEED.items()}
     assert ts_fields("StationDetection") == {k: r for k, (_, r) in schema.DETECTION.items()}
     src = TYPES_TS.read_text(encoding="utf-8")
-    assert "review: 'confirmed' | 'auto'" in src
+    assert "review: 'confirmed' | 'auto' | 'agree'" in src
     station_block = re.search(r"station: \{(.*?)\n  \}", src, re.S).group(1)
     got = {m[0]: m[1] == "" for m in re.findall(r"^\s*(\w+)(\??):", station_block, re.M)}
     assert got == {k: r for k, (_, r) in schema.STATION.items()}

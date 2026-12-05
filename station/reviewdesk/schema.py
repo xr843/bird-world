@@ -20,7 +20,7 @@ DAILY_SPECIES = {"day": (str, True), "speciesId": (str, True), "count": (int, Tr
 SPECIES_STATS = {"speciesId": (str, True), "sci": (str, False), "zh": (str, False), "first": (str, True),
                  "last": (str, True), "total": (int, True), "hours": (list, True)}
 TALLY = {"day": (str, True), "heard": (int, True), "published": (int, True), "pending": (int, True)}
-REVIEW_VALUES = {"confirmed", "auto"}
+REVIEW_VALUES = {"confirmed", "auto", "agree"}
 
 
 class SchemaError(ValueError):
@@ -49,7 +49,7 @@ def validate_feed(f: dict) -> None:
     for i, d in enumerate(f["detections"]):
         _obj(d, DETECTION, f"detections[{i}]")
         if d["review"] not in REVIEW_VALUES:
-            raise SchemaError(f"detections[{i}].review 只能是 confirmed/auto")
+            raise SchemaError(f"detections[{i}].review 只能是 confirmed/auto/agree")
         if not 0 <= d["confidence"] <= 1:
             raise SchemaError(f"detections[{i}].confidence 越界")
         datetime.fromisoformat(d["time"])

@@ -206,6 +206,7 @@ run mkdir -p /var/log/journal /etc/systemd/journald.conf.d
 if [ "$DRY" = 0 ]; then
   printf "[Journal]\nStorage=persistent\nSystemMaxUse=100M\n" > /etc/systemd/journald.conf.d/bird-world.conf
   systemctl restart systemd-journald
+  journalctl --flush   # 把内存里的日志转存到磁盘；不做这步，要等下次开机才真正开始持久保存（12-04 实机踩过）
   # 默认失败 4 次就不再自动重连；改成一直重连
   for c in $(nmcli -t -f UUID,TYPE con show | awk -F: '$2=="802-11-wireless"{print $1}'); do
     nmcli con modify "$c" connection.autoconnect-retries 0

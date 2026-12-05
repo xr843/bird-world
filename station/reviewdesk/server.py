@@ -48,15 +48,16 @@ class App:
         cat = {r["id"]: triage.category(r, self.species) for r in rows}
         known = triage.confirmed_species(rows)
 
-        def status(r):
-            t = thr.get(r["species_id"])
-            return "done" if r["decision"] else ("auto" if t is not None and r["confidence"] >= t else "pending")
+        def status(r):   # auto = 不经人工就会上墙（门槛放行或双模型一致）
+            return "done" if r["decision"] else ("auto" if feed.classify(r, thr) else "pending")
 
         def entry(r):
             return {
                 "id": r["id"], "speciesId": r["species_id"], "sci": r["sci"], "zh": r["zh"],
                 "birdnetSci": r["birdnet_sci"], "time": r["time"], "confidence": r["confidence"],
-                "status": status(r), "rule": calibrate.reason(r["species_id"], r["confidence"], thr, self.rule),
+                "status": status(r), "rule": ("两个模型（BirdNET + Perch）都听出这种鸟，自动放行"
+                                          if feed.classify(r, thr) == "agree" else
+                                          calibrate.reason(r["species_id"], r["confidence"], thr, self.rule)),
                 "decision": r["decision"], "simulated": bool(r["simulated"]) if r["decision"] else False,
                 "sample": view == "sample",
             }

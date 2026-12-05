@@ -1168,6 +1168,11 @@ a.det__link:hover .det__zh {
   color: var(--moss);
   border-color: var(--moss);
 }
+.badge--agree {
+  color: var(--ink);
+  border-color: currentColor;
+  border-style: dashed;
+}
 .acc,
 .prose table {
   width: 100%;

@@ -33,6 +33,17 @@ CREATE TABLE IF NOT EXISTS reviews (
   decided_at    TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE IF NOT EXISTS second_opinions (   -- 第二个模型（Perch）把同一段录音再听一遍的结论，见 second_opinion.py
+  detection_id  INTEGER PRIMARY KEY REFERENCES detections(id),
+  model         TEXT NOT NULL,
+  status        TEXT NOT NULL,           -- ok / skipped（非鸟类）/ missing（录音已被清理）/ error
+  support       INTEGER,                 -- 1 = 第二个模型也听出了这种鸟
+  top1_agree    INTEGER,                 -- 1 = 第二个模型的第一答案就是这种鸟
+  own_p         REAL,
+  top1          TEXT,
+  top1_p        REAL,
+  checked_at    TEXT NOT NULL
+);
 """
 
 
@@ -84,6 +95,22 @@ def set_review(con: sqlite3.Connection, detection_id: int, decision: str, review
     con.commit()
 
 
+def set_second_opinion(con: sqlite3.Connection, detection_id: int, model: str, res: dict | None,
+                       status: str = "ok") -> None:
+    res = res or {}
+    con.execute(
+        """INSERT INTO second_opinions (detection_id, model, status, support, top1_agree, own_p, top1, top1_p, checked_at)
+           VALUES (?,?,?,?,?,?,?,?,?)
+           ON CONFLICT(detection_id) DO UPDATE SET model=excluded.model, status=excluded.status,
+             support=excluded.support, top1_agree=excluded.top1_agree, own_p=excluded.own_p,
+             top1=excluded.top1, top1_p=excluded.top1_p, checked_at=excluded.checked_at""",
+        (detection_id, model, status,
+         None if "support" not in res else int(res["support"]),
+         None if "top1_agree" not in res else int(res["top1_agree"]),
+         res.get("own_p"), res.get("top1"), res.get("top1_p"), now()))
+    con.commit()
+
+
 def get_meta(con: sqlite3.Connection, key: str) -> str | None:
     r = con.execute("SELECT value FROM meta WHERE key=?", (key,)).fetchone()
     return r[0] if r else None
@@ -97,6 +124,8 @@ def set_meta(con: sqlite3.Connection, key: str, value: str) -> None:
 
 def all_rows(con: sqlite3.Connection) -> list[sqlite3.Row]:
     return con.execute(
-        """SELECT d.*, r.decision, r.reviewer, r.simulated, r.decided_at, r.sampled
+        """SELECT d.*, r.decision, r.reviewer, r.simulated, r.decided_at, r.sampled,
+                  s.support AS p2_support, s.top1_agree AS p2_top1
            FROM detections d LEFT JOIN reviews r ON r.detection_id = d.id
+           LEFT JOIN second_opinions s ON s.detection_id = d.id
            ORDER BY d.time DESC, d.id DESC""").fetchall()

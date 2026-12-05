@@ -76,6 +76,8 @@ export interface DetectionGroup {
   maxConfidence: number
   confirmed: number
   auto: number
+  /** 两个独立模型都听出这种鸟、自动放行的条数 */
+  agree: number
 }
 
 /** 按「物种 × 本地日期」分组，组内按时间倒序，组间按最后一次听到倒序 */
@@ -87,7 +89,7 @@ export function groupDetections(detections: StationDetection[]): DetectionGroup[
     const key = `${d.speciesId}|${day}`
     let g = m.get(key)
     if (!g) {
-      g = { key, speciesId: d.speciesId, sci: d.sci, feedZh: d.zh, day, items: [], first: d.time, last: d.time, maxConfidence: 0, confirmed: 0, auto: 0 }
+      g = { key, speciesId: d.speciesId, sci: d.sci, feedZh: d.zh, day, items: [], first: d.time, last: d.time, maxConfidence: 0, confirmed: 0, auto: 0, agree: 0 }
       m.set(key, g)
     }
     g.items.push(d)
@@ -95,6 +97,7 @@ export function groupDetections(detections: StationDetection[]): DetectionGroup[
     g.feedZh ??= d.zh
     g.maxConfidence = Math.max(g.maxConfidence, d.confidence)
     if (d.review === 'confirmed') g.confirmed++
+    else if (d.review === 'agree') g.agree++
     else g.auto++
   }
   return [...m.values()].sort((a, b) => Date.parse(b.last) - Date.parse(a.last))

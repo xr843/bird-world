@@ -1,0 +1,10 @@
+[Unit]
+Description=每 5 分钟用 Perch 复听一批新识别
+
+[Timer]
+OnBootSec=8min
+OnUnitInactiveSec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

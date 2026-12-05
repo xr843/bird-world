@@ -91,7 +91,7 @@ describe('页面', () => {
   })
   it('电台页说明 AI 一共识别多少、上墙多少', async () => {
     at('/station', withTally(sampleFeed(NOW)))
-    expect(await screen.findByText(/AI 今天一共识别 10 条：上墙 2 条；其余 5 条把握不够、没经人工确认，不公开；3 条被判为误报或拿不准。/)).toBeTruthy()
+    expect(await screen.findByText(/AI 今天一共识别 10 条：上墙 2 条；其余 5 条没过关（把握不够，或第二个模型没听出来），不公开；3 条被判为误报或拿不准。/)).toBeTruthy()
   })
 })
 

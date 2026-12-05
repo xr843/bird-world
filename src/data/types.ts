@@ -118,8 +118,8 @@ export interface StationDetection {
   /** ISO 时间 */
   time: string
   confidence: number
-  /** confirmed = 人工确认；auto = 高置信且当地常见，自动放行 */
-  review: 'confirmed' | 'auto'
+  /** confirmed = 人工确认；auto = 高置信且当地常见，自动放行；agree = 两个独立模型（BirdNET + Perch）都听出这种鸟 */
+  review: 'confirmed' | 'auto' | 'agree'
   /** 录音片段，站内路径（可无） */
   clip?: string
 }

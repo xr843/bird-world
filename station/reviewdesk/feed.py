@@ -1,6 +1,7 @@
 """导出公开数据 feed.json（真实电台用 push 推到网站；演示数据写 public/station/demo-feed.json。结构见 src/data/types.ts 的 StationFeed）。
 
-上墙的只有两类：人工标「对」的（review=confirmed），以及没人复核过、但满足自动放行规则的（review=auto）。
+上墙的只有三类：人工标「对」的（review=confirmed）；没人复核过、但满足自动放行规则的（review=auto）；
+没人复核过、但第二个独立模型（Perch）也听出这种鸟的（review=agree，见 classify）。
 人工标「错」或「不确定」的，一律不上墙。位置只写城市；不输出经纬度、录音设备地址等任何细节。
 """
 from __future__ import annotations
@@ -61,14 +62,33 @@ def species_accuracy(rows, thr: dict[str, float] | None = None) -> list[dict]:
     return out
 
 
+AGREE_MIN_COMMON = 0.60   # 名单内 / 已校准的鸟：BirdNET 把握 ≥ 此值且 Perch 也听出这种鸟
+AGREE_MIN_OTHER = 0.70    # 名单外的鸟：BirdNET 把握 ≥ 此值且 Perch 的第一答案就是这种鸟
+
+
+def _get(row, key):
+    try:
+        return row[key]
+    except (KeyError, IndexError):
+        return None
+
+
 def classify(row, thr: dict[str, float]) -> str | None:
-    """返回 'confirmed' / 'auto' / None（不上墙）。thr = calibrate.thresholds()：每种可自动放行的鸟当前的门槛。"""
+    """返回 'confirmed' / 'auto' / 'agree' / None（不上墙）。thr = calibrate.thresholds()：每种可自动放行的鸟当前的门槛。
+    agree = 两个独立模型（BirdNET + Perch）都认为是这种鸟（second_opinion.py）；人工标「错 / 不确定」的一律不上墙。"""
     d = row["decision"]
     if d == "correct":
         return "confirmed"
+    if d is not None:
+        return None
     t = thr.get(row["species_id"])
-    if d is None and t is not None and row["confidence"] >= t:
+    if t is not None and row["confidence"] >= t:
         return "auto"
+    if _get(row, "p2_support"):
+        if t is not None and row["confidence"] >= AGREE_MIN_COMMON:
+            return "agree"
+        if t is None and row["confidence"] >= AGREE_MIN_OTHER and _get(row, "p2_top1"):
+            return "agree"
     return None
 
 

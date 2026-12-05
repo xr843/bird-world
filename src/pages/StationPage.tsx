@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { Species, StationFeed } from '../data/types'
+import type { Species, StationDetection, StationFeed } from '../data/types'
 import {
   dayKey,
   dayLabel,
@@ -26,6 +26,13 @@ import {
 import { formatTime } from '../lib/format'
 import { Link } from '../router'
 import { PlateImage } from '../components/Plate'
+
+
+const REVIEW_LABEL: Record<StationDetection['review'], string> = {
+  confirmed: '人工确认',
+  auto: '自动放行',
+  agree: '双模型一致',
+}
 
 const REPO = 'https://github.com/xr843/bird-world'
 const EVAL = `${REPO}/blob/main/eval/README.md`
@@ -67,8 +74,16 @@ function Why({ model }: { model?: string }) {
         <a href={EVAL} target="_blank" rel="noopener noreferrer">
           实测记录<span className="sr-only">（新窗口）</span>
         </a>
-        {'）。它也会时不时多报几种没叫的鸟。所以识别结果先经人工核对，罕见的鸟必须有人听过确认才会出现在这里。'}
+        {'）。它也会时不时多报几种没叫的鸟。所以每条识别都要过关才会出现在这里，过关的办法有三种：'}
       </p>
+      <ul>
+        <li>「人工确认」：有人听过录音，确认是这种鸟。</li>
+        <li>「自动放行」：本地常见鸟，而且 AI 把握足够高。</li>
+        <li>
+          「双模型一致」：再用 Google 的 Perch v2 把录音独立听一遍，两个模型都听出同一种鸟。罕见的鸟还要求 Perch
+          的第一答案就是它。
+        </li>
+      </ul>
       {model ? <p className="fine">完整模型配置：{model}</p> : null}
     </details>
   )
@@ -342,7 +357,7 @@ function Tally({ feed, day, title }: { feed: StationFeed; day: string; title: st
   return (
     <p className="tally fine">
       AI {title}一共识别 {t.heard} 条：上墙 {t.published} 条
-      {t.pending > 0 ? `；其余 ${t.pending} 条把握不够、没经人工确认，不公开` : ''}
+      {t.pending > 0 ? `；其余 ${t.pending} 条没过关（把握不够，或第二个模型没听出来），不公开` : ''}
       {t.other > 0 ? `；${t.other} 条被判为误报或拿不准` : ''}。
     </p>
   )
@@ -462,7 +477,8 @@ function AccuracyTable({ feed, byId, demo }: { feed: StationFeed; byId: Map<stri
       ) : (
         <p className="fine">
           只统计人工核对过的识别。核对条数少时，正确率不稳。「自动放行」是这种鸟不经人工就上墙的把握门槛：
-          每天随机抽检几条，抽检够多又一直准，门槛才会降低；抽检出错就收回。没有门槛的鸟必须人工听过才上墙。
+          每天随机抽检几条，抽检够多又一直准，门槛才会降低；抽检出错就收回。没有门槛的鸟要么人工听过，
+          要么第二个识别模型（Google Perch v2）也独立听出它，才上墙。
         </p>
       )}
       <table className="acc">
@@ -555,6 +571,7 @@ function GroupCard({
         <span className="det__badges">
           {g.confirmed > 0 ? <span className="badge badge--confirmed">人工确认 {g.confirmed}</span> : null}
           {g.auto > 0 ? <span className="badge badge--auto">自动放行 {g.auto}</span> : null}
+          {g.agree > 0 ? <span className="badge badge--agree">双模型一致 {g.agree}</span> : null}
           {review ? <span className={`det__acc${demo ? ' is-demo' : ''}`}>{review}</span> : null}
         </span>
       </span>
@@ -577,7 +594,7 @@ function GroupCard({
               <li key={`${d.time}-${i}`}>
                 <time dateTime={d.time}>{hm(d.time)}</time>
                 <span>AI 把握 {Math.round(d.confidence * 100)}%</span>
-                <span>{d.review === 'confirmed' ? '人工确认' : '自动放行'}</span>
+                <span>{REVIEW_LABEL[d.review]}</span>
               </li>
             ))}
           </ul>
