@@ -53,7 +53,7 @@ export function AboutPage({ source, species }: { source: SpeciesSource; species:
       <p className="eyebrow">关于</p>
       <h1 id="page-title" className="hero__title">关于鸟类世界</h1>
       <p>
-        鸟类世界由两部分组成：一份中国常见鸟的中文图鉴，收录 {st.total} 种；一座窗外鸟鸣电台，AI 一天 24 小时认鸟，识别结果先经人工复核，再公开展示。
+        鸟类世界由两部分组成：一份中国常见鸟的中文图鉴，收录 {st.total} 种；一座窗外鸟鸣电台，用 AI 认鸟，识别结果过关后才公开展示。电台运行过一轮，是否正在监测以<Link href="/station">电台页</Link>为准。
       </p>
 
       <aside className="note" aria-label="免责声明">
@@ -127,7 +127,7 @@ export function AboutPage({ source, species }: { source: SpeciesSource; species:
       <p>
         窗外的麦克风把声音传给室内的树莓派，树莓派上的{' '}
         <Ext href="https://github.com/tphakala/birdnet-go">BirdNET-Go</Ext> 用{' '}
-        <Ext href="https://birdnet.cornell.edu/">BirdNET</Ext>+ 3.0.1 模型认鸟，只在当地可能出现的鸟里找答案。把握高、又是本地常见的鸟自动放行；其余的，包括所有罕见鸟，都要人工听过确认才会出现在<Link href="/station">电台页</Link>上。
+        <Ext href="https://birdnet.cornell.edu/">BirdNET</Ext>+ 3.0.1 模型认鸟，只在当地可能出现的鸟里找答案。把握高、又是本地常见的鸟自动放行；其余的要么人工听过确认，要么由第二个模型（Google Perch v2）独立听出同一种鸟，才会出现在<Link href="/station">电台页</Link>上。
       </p>
 
       <h2>AI 认鸟准不准</h2>
@@ -146,7 +146,7 @@ export function AboutPage({ source, species }: { source: SpeciesSource; species:
         </li>
       </ul>
       <p>
-        约三分之一的录音里还会同时冒出另一种鸟，所以电台的识别结果必须经人工复核才公开。窗外的真实录音比这些近距离录音更难认。方法与局限见{' '}
+        约三分之一的录音里还会同时冒出另一种鸟，所以电台的识别结果要过关才公开。窗外的真实录音比这些近距离录音更难认。方法与局限见{' '}
         <Ext href={EVAL}>实测报告</Ext>。电台上线后，每种鸟在本站窗外的实测正确率见<Link href="/station">电台页</Link>底部，随人工复核持续更新。
       </p>
 

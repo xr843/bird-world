@@ -1,4 +1,4 @@
-import { speciesArchive, type FeedState } from '../lib/station'
+import { pauseOf, speciesArchive, type FeedState } from '../lib/station'
 import type { Species } from '../data/types'
 import { formatPlateNo, plateNumber } from '../data/load'
 import { formatInt } from '../lib/format'
@@ -122,7 +122,8 @@ export function SpeciesPage({ species, monthIndex, feed }: { species: Species; m
 /** 本站档案：电台真的听到过这种鸟时才出现——累计、首次、最近、几点常听到、近 30 天 */
 function StationArchive({ feed, speciesId }: { feed?: FeedState; speciesId: string }) {
   if (feed?.status !== 'ready') return null
-  const a = speciesArchive(feed.feed, speciesId, new Date())
+  const pause = pauseOf(feed.feed, new Date())
+  const a = speciesArchive(feed.feed, speciesId, pause ? pause.anchor : new Date())
   if (!a) return null
   const fmt = (iso: string) => {
     const t = new Date(iso)
@@ -133,8 +134,8 @@ function StationArchive({ feed, speciesId }: { feed?: FeedState; speciesId: stri
   return (
     <section className="archive" aria-labelledby="archive-title">
       <h2 id="archive-title" className="archive__title">
-        <span className="teaser__dot" aria-hidden="true" />
-        本站窗外电台听到过
+        {pause ? null : <span className="teaser__dot" aria-hidden="true" />}
+        本站窗外电台听到过{pause ? '（监测暂停）' : ''}
       </h2>
       <p className="heard">
         <Link href={`/station#det-${speciesId}`} className="heard__link">
@@ -151,12 +152,12 @@ function StationArchive({ feed, speciesId }: { feed?: FeedState; speciesId: stri
           <figcaption className="fine">一天中几点听到（0–24 点，本站时间）</figcaption>
         </figure>
         <figure className="mini">
-          <div className="mini__bars" role="img" aria-label="近 30 天每天次数">
+          <div className="mini__bars" role="img" aria-label={`${pause ? '停录前' : '近'} 30 天每天次数`}>
             {a.days.map((d) => (
               <span key={d.day} className="mini__bar" title={`${d.day}：${d.count} 次`} style={{ height: d.count ? `${Math.max(8, (d.count / dMax) * 100)}%` : '0' }} />
             ))}
           </div>
-          <figcaption className="fine">近 30 天每天听到几次</figcaption>
+          <figcaption className="fine">{pause ? '停录前' : '近'} 30 天每天听到几次</figcaption>
         </figure>
       </div>
     </section>

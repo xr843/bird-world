@@ -19,6 +19,36 @@ function renderStation(load: () => Promise<FeedState>) {
   render(<App species={FIXTURE} source="fixture" now={NOW} loadFeed={load} />)
 }
 
+describe('监测暂停', () => {
+  const END = new Date(2026, 11, 10, 12)
+  const LATER = new Date(2027, 0, 20, 12)
+  const at = (feedDay: Date, now: Date) => {
+    window.history.pushState(null, '', '/station')
+    render(<App species={FIXTURE} source="fixture" now={now} loadFeed={async () => ({ status: 'ready', feed: sampleFeed(feedDay) })} />)
+  }
+  it('停录后：显示暂停与起止日期，默认看全部，不再说「最近上墙」「今天」', async () => {
+    at(END, LATER)
+    expect(await screen.findByText('监测暂停')).toBeTruthy()
+    expect(screen.getByText(/没有录音。这里是 2026 年/).textContent).toMatch(/12\s*月\s*3\s*日至\s*12\s*月\s*10\s*日/)
+    expect(screen.getByRole('tab', { name: '全部' }).getAttribute('aria-selected')).toBe('true')
+    expect(screen.queryByText(/最近上墙|每分钟自动更新/)).toBeNull()
+    screen.getByRole('tab', { name: '最后 7 天' }).click()
+    expect(await screen.findByText(/最后 7 天 · \d+ 种/)).toBeTruthy()   // 一个月后也不会变空
+    screen.getByRole('tab', { name: '最后一天' }).click()
+    expect(await screen.findByRole('region', { name: new RegExp(`^${dayLabel(dayKey(END))}`) })).toBeTruthy()
+    expect(screen.queryByText('今天还没有新记录')).toBeNull()
+  })
+  it('恢复监测、收到新一天的记录 → 暂停提示自动消失', async () => {
+    at(LATER, LATER)
+    expect(await screen.findByText(/最近上墙/)).toBeTruthy()
+    expect(screen.queryByText('监测暂停')).toBeNull()
+  })
+  it('首页入口也说明暂停', async () => {
+    render(<App species={FIXTURE} source="fixture" now={LATER} loadFeed={async () => ({ status: 'ready', feed: sampleFeed(END) })} />)
+    expect(await screen.findByText(/窗外电台监测暂停/)).toBeTruthy()
+  })
+})
+
 describe('电台页', () => {
   it('没有监测站数据 → 诚实的空状态，不显示任何检测卡片', async () => {
     renderStation(async () => ({ status: 'empty' }))

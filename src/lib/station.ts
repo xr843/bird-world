@@ -307,3 +307,22 @@ export function ago(iso: string, now: Date): string {
   if (m < 24 * 60) return `${Math.floor(m / 60)} 小时前`
   return `${t.getMonth() + 1}月${t.getDate()}日 ${String(t.getHours()).padStart(2, '0')}:${String(t.getMinutes()).padStart(2, '0')}`
 }
+
+/** 监测起止日（本站日期，含首尾）。恢复监测后收到新一天的记录，暂停提示会自动消失；再次暂停时改这里 */
+export const STATION_PAUSE = { from: '2026-12-03', until: '2026-12-10' }
+
+export interface Pause {
+  from: string
+  until: string
+  /** 停录那天的中午：「最后 7 天」这类统计从这天往前数，免得时间一久全变成空的 */
+  anchor: Date
+}
+
+/** 监测是否处于暂停：已到停录日、而且停录日之后没有新记录。演示数据不算 */
+export function pauseOf(feed: StationFeed, now: Date, pause: { from: string; until: string } = STATION_PAUSE): Pause | null {
+  if (isDemoFeed(feed) || dayKey(now) < pause.until) return null
+  const last = latestDetection(feed)
+  if (!last || dayKey(new Date(last.time)) > pause.until) return null
+  const [y, m, d] = pause.until.split('-').map(Number)
+  return { ...pause, anchor: new Date(y, m - 1, d, 12) }
+}

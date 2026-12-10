@@ -18,6 +18,8 @@ import {
   rangeSummary,
   latestDetection,
   ago,
+  pauseOf,
+  type Pause,
   type Range,
   type DayBlock,
   type DetectionGroup,
@@ -145,27 +147,43 @@ const RANGES: { key: Range; label: string }[] = [
 ]
 
 function StationBody({ feed, species, now }: { feed: StationFeed; species: Species[]; now: Date }) {
-  const [range, setRange] = useState<Range>('today')
   const demo = isDemoFeed(feed)
+  const pause = pauseOf(feed, now)
+  const [range, setRange] = useState<Range>(pause ? 'all' : 'today')
   const byId = new Map(species.map((s) => [s.id, s]))
   return (
     <>
-      {demo ? null : <Latest feed={feed} byId={byId} />}
+      {pause ? <PauseNote pause={pause} /> : demo ? null : <Latest feed={feed} byId={byId} />}
       <div className="ranges" role="tablist" aria-label="时间范围">
         {RANGES.map((r) => (
           <button key={r.key} type="button" role="tab" aria-selected={range === r.key} className="ranges__btn" onClick={() => setRange(r.key)}>
-            {r.label}
+            {pause && r.key !== 'all' ? (r.key === 'today' ? '最后一天' : `最后 ${r.label}`) : r.label}
           </button>
         ))}
       </div>
       {range === 'today' ? (
-        <TodayBody feed={feed} species={species} now={now} />
+        <TodayBody feed={feed} species={species} now={now} paused={pause !== null} />
       ) : (
-        <RangeBody feed={feed} byId={byId} range={range} now={now} />
+        <RangeBody feed={feed} byId={byId} range={range} now={pause ? pause.anchor : now} paused={pause !== null} />
       )}
       {feed.speciesAccuracy.length > 0 ? <AccuracyTable feed={feed} byId={byId} demo={demo} /> : null}
     </>
   )
+}
+
+/** 监测暂停：说清楚停了、记录是哪段时间的 */
+function PauseNote({ pause }: { pause: Pause }) {
+  return (
+    <p className="demo-banner" role="note">
+      <strong>监测暂停</strong>
+      窗外麦克风目前没有录音。这里是 {pauseSpan(pause)} 的监测记录。
+    </p>
+  )
+}
+
+function pauseSpan(p: Pause): string {
+  const [y] = p.from.split('-')
+  return `${y} 年 ${dayLabel(p.from)}至 ${dayLabel(p.until)}`
 }
 
 /** 「最近上墙：北红尾鸲 · 3 分钟前」 */
@@ -184,9 +202,9 @@ function Latest({ feed, byId }: { feed: StationFeed; byId: Map<string, Species> 
 }
 
 /** 7 天 / 30 天 / 全部：按汇总次数排的图墙、每天的柱状图、每种鸟一行 */
-function RangeBody({ feed, byId, range, now }: { feed: StationFeed; byId: Map<string, Species>; range: Exclude<Range, 'today'>; now: Date }) {
+function RangeBody({ feed, byId, range, now, paused }: { feed: StationFeed; byId: Map<string, Species>; range: Exclude<Range, 'today'>; now: Date; paused: boolean }) {
   const { rows, total, daily } = rangeSummary(feed, range, now)
-  const label = range === 'all' ? '全部记录' : `近 ${range} 天`
+  const label = range === 'all' ? '全部记录' : `${paused ? '最后' : '近'} ${range} 天`
   if (rows.length === 0) return <p className="muted">{label}还没有上墙的记录。</p>
   const max = Math.max(...rows.map((r) => r.count))
   const hours = range === 'all' && feed.speciesStats ? feed.speciesStats.reduce((acc, s) => acc.map((v, i) => v + s.hours[i]), new Array(24).fill(0) as number[]) : null
@@ -222,7 +240,7 @@ function RangeBody({ feed, byId, range, now }: { feed: StationFeed; byId: Map<st
           })}
         </ul>
       </section>
-      {daily ? <DailyChart daily={daily} /> : null}
+      {daily ? <DailyChart daily={daily} endLabel={paused ? undefined : '今天'} /> : null}
       {hours ? <BarsChart counts={hours} title="一天中什么时候最热闹" caption="全部上墙记录按小时汇总，按本站时间。" /> : null}
       <section className="det-sec" aria-labelledby="rlist-title">
         <h2 id="rlist-title">各种鸟<span className="det-sec__n">{label}</span></h2>
@@ -259,7 +277,7 @@ function shortDate(iso: string): string {
   return `${d.getMonth() + 1}月${d.getDate()}日 ${hm(iso)}`
 }
 
-function DailyChart({ daily }: { daily: { day: string; count: number }[] }) {
+function DailyChart({ daily, endLabel }: { daily: { day: string; count: number }[]; endLabel?: string }) {
   const max = Math.max(1, ...daily.map((d) => d.count))
   const best = daily.reduce((a, b) => (b.count > a.count ? b : a))
   const caption = best.count ? `${dayLabel(best.day)}最多，上墙 ${best.count} 次。` : '这段时间没有记录。'
@@ -277,7 +295,7 @@ function DailyChart({ daily }: { daily: { day: string; count: number }[] }) {
         </div>
         <div className="hours__axis" aria-hidden="true">
           <span>{dayLabel(daily[0].day)}</span>
-          <span>今天</span>
+          <span>{endLabel ?? dayLabel(daily[daily.length - 1].day)}</span>
         </div>
         <figcaption className="fine">{caption}</figcaption>
       </figure>
@@ -312,11 +330,11 @@ function BarsChart({ counts, title, caption }: { counts: number[]; title: string
   )
 }
 
-function TodayBody({ feed, species, now }: { feed: StationFeed; species: Species[]; now: Date }) {
+function TodayBody({ feed, species, now, paused }: { feed: StationFeed; species: Species[]; now: Date; paused: boolean }) {
   const byId = new Map(species.map((s) => [s.id, s]))
   const acc = new Map(feed.speciesAccuracy.map((a) => [a.speciesId, a]))
   const demo = isDemoFeed(feed)
-  const today = dayKey(now)
+  const today = paused ? '' : dayKey(now)  // 暂停后一律显示日期，不说「今天」
   const days = daysOf(groupDetections(feed.detections))
   const shown = days.find((d) => d.day === today) ?? days[0]
   const older = days.filter((d) => d !== shown).slice(0, 6)
@@ -335,7 +353,7 @@ function TodayBody({ feed, species, now }: { feed: StationFeed; species: Species
         <p className="muted">监测站还没有推送任何复核过的记录。</p>
       ) : (
         <>
-          {!demo && shown.day !== today ? <p className="fine today-note">今天还没有新记录</p> : null}
+          {!demo && !paused && shown.day !== today ? <p className="fine today-note">今天还没有新记录</p> : null}
           <Overview block={shown} title={dayTitle(shown.day, today, demo)} byId={byId} />
           {demo ? null : <Tally feed={feed} day={shown.day} title={dayTitle(shown.day, today, demo)} />}
           <Why model={feed.station.model} />
